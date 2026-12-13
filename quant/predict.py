@@ -119,6 +119,9 @@ def run_one(args) -> int:
     todo = [k for k in keys if k not in done]
     print(f"\nrun {args.model} / {tag}: {len(keys)} images, {len(done)} already done, {len(todo)} to go")
 
+    if args.precision not in backend.PRECISIONS:
+        print(f"!!! {args.model} supports only {backend.PRECISIONS}")
+        return 2
     if args.precision == "fp16" and args.quantize_vision:
         print("!!! --quantize_vision has no effect in fp16; drop the flag.")
         return 2
@@ -267,7 +270,8 @@ def run_all(args) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", choices=("moondream", "fastvlm"), default="moondream")
-    ap.add_argument("--precision", choices=("fp16", "int8"), default="int8")
+    ap.add_argument("--precision", choices=("fp16", "int8", "int4"), default="int8",
+                    help="int4 = NF4 via bitsandbytes (Moondream only); not part of --all")
     ap.add_argument("--adapter", choices=common.ADAPTERS, default="lora")
     ap.add_argument("--all", action="store_true", help="run the five planned configurations in sequence")
     ap.add_argument("--data_dir", default="Disaster_VQA")

@@ -325,7 +325,7 @@ results incomparable with the original run.
 - **Retraining an adapter on the 8-bit model.** Both adapters are trained on
   the uncompressed model only.
 - **4-bit.** The loaders still accept it, but it is outside the current plan.
-- **Real edge hardware.** Everything here is measured on a cloud GPU.
+- **Real edge hardware.** Everything here was measured on a laptop GPU, not on edge hardware.
 
 ## Files in this folder
 

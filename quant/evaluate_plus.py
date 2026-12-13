@@ -279,8 +279,12 @@ ROW_NAMES = {
     "int8_none": "8-bit base (control)",
     "int8_lora": "8-bit, adapter un-merged (A)",
     "int8_merged": "merge, then 8-bit (B)",
+    "int4_none": "4-bit NF4 base",
+    "int4_lora": "4-bit NF4, adapter un-merged",
+    "int4_merged": "merge, then 4-bit NF4",
 }
-ORDER = ["fp16_none", "fp16_lora", "fp16_merged", "int8_none", "int8_lora", "int8_merged"]
+ORDER = ["fp16_none", "fp16_lora", "fp16_merged", "int8_none", "int8_lora", "int8_merged",
+         "int4_none", "int4_lora", "int4_merged"]
 
 
 def pct(x, digits=1):
@@ -360,7 +364,7 @@ def build_markdown(summary: dict) -> str:
     L.append("")
 
     if any(runs[t].get("meta") for t in tags):
-        L.append("## 6. Memory and speed (cloud GPU, batch size 1)\n")
+        L.append("## 6. Memory and speed (GPU, batch size 1)\n")
         gpus = sorted({runs[t]["meta"]["versions"].get("gpu", "?") for t in tags if runs[t].get("meta")})
         L.append(f"GPU: {', '.join(gpus)}. Time is for the five questions of one image. "
                  "These are not edge-device measurements.\n")

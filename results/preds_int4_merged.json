@@ -1,0 +1,1801 @@
+[
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large area with significant flooding, submerging houses, roads, and surrounding vegetation. Many structures appear partially underwater, indicating property and infrastructure damage. The floodwaters have likely caused extensive disruption and property loss in the affected region.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event affecting a rural area. Many houses and buildings are partially submerged in muddy water, indicating severe flooding. The surrounding landscape is heavily inundated, with water spreading over a wide area. The damage appears extensive, impacting infrastructure and property."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large area, including a river and a forested region, with significant flooding. Many trees, houses, and possibly roads are partially submerged or surrounded by water. The flooding has likely caused damage to property and infrastructure in the area, impacting the safety and wellbeing of the residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large river overflowing, submerging the surrounding area and homes. The floodwaters have spread across the landscape, with trees and houses partially underwater. The flood appears to have affected a rural or semi-rural community, indicating significant disruption and potential property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant flooding event with roads and infrastructure submerged under water. Buildings, vehicles, and infrastructure are all affected, indicating severe damage. The flooding has disrupted transportation and likely caused major disruptions to the local area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood with water submerging roads, parking lots, and commercial areas. The highway and surrounding infrastructure are completely underwater, making transportation impossible. The floodwater has spread over a wide area, indicating a significant natural disaster affecting a major urban region."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a town or industrial area. Many buildings, roads, and infrastructure appear to be submerged or surrounded by water. The flooding has likely caused significant property damage and disruption to transportation and operations in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event in an urban area. Water has inundated the streets and buildings, submerging most structures partially underwater. The floodwaters have spread over a wide area, indicating significant disruption and likely damage to infrastructure and property."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a commercial area. Many buildings, roads, and infrastructure appear to be submerged or surrounded by floodwaters. Commercial properties and vehicles are partially or fully submerged, indicating significant property damage and disruption to normal activities in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood in an urban area. Many buildings are partially submerged, and roads are impassable. The floodwaters have spread extensively, submerging commercial and residential areas. The scale of the flooding suggests significant property damage and possible evacuation of residents."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area severely affected by flooding. Many houses, roads, and yards are submerged in water, indicating significant property damage. Vehicles and infrastructure are also impacted, with some partially underwater. The extent of flooding suggests disruption to daily life and possible evacuation of residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area severely affected by flooding. Many houses and streets are submerged in water, indicating significant flooding. Trees and yards are partially underwater, and the water level is high, likely causing property damage and posing risks to residents. Emergency response may be challenging due to the widespread flooding."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event, with water submerging most of the area. Many houses, roads, and infrastructure are partially or completely underwater. Trees and vegetation are also affected, indicating significant property and environmental damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood affecting a residential area. Many houses and buildings are partially submerged in water, indicating severe flooding. The extent of the flooding suggests a significant natural disaster, likely caused by heavy rainfall or a storm. The surrounding vegetation is partially underwater."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant flooding event in a residential area. Many houses and streets are submerged under water, indicating property damage and possible evacuation. Trees and vegetation are also affected, with some standing partially underwater. The extent of flooding suggests disruption to daily life and possible infrastructure damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a residential area surrounded by water. Many houses are partially submerged, indicating significant flooding. The surrounding land and infrastructure are also affected, with roads and yards inundated. The extent of flooding suggests a major natural disaster, likely a severe storm or hurricane."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area where water has overflowed onto streets and yards, causing significant flooding. Several homes and vehicles are partially submerged, indicating property damage. The extent of flooding suggests disruption to daily life and potential safety hazards for residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant flooding. Water has inundated streets and properties, submerging vehicles and landscaping. Most houses appear to be surrounded by water, and the extent of flooding suggests a severe weather event or significant rainfall. Emergency response may be needed."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a residential area with several vehicles partially submerged in water. The cars are likely damaged due to the flooding. The water has reached the street level, making it difficult for vehicles to move or park. This indicates significant property damage and possible safety hazards in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant flooding. Water has overflowed onto the streets, covering parked vehicles and reaching up to the houses. The street appears impassable, and several cars are partially submerged. The flooding has likely caused property damage and disruption to daily life."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a residential and commercial area. Many buildings, roads, and infrastructure are submerged under water, indicating significant property and property damage. The extent of flooding suggests disruption to daily life and possible evacuation of residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event in an urban or suburban area. Water has inundated buildings, roads, and green spaces, submerging most structures partially or completely. The extent of flooding suggests significant disruption and possible property damage. No people are visible, but the area appears to be heavily impacted."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a flooded area with water covering most of the ground, submerging houses, trees, and other structures. The flooding has likely caused significant damage to property and infrastructure, impacting the lives of the residents in the affected area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a flooded area with water covering most of the ground, submerging houses and vegetation. The houses are partially underwater, and the surrounding area is heavily inundated. The presence of trees and greenery indicates that the floodwaters have spread over a wide area, affecting multiple structures."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a residential and commercial area. Many buildings, roads, and infrastructure appear to be damaged or submerged under water. The floodwaters have spread over a wide area, indicating significant property and property damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event in a residential and semi-urban area. Many buildings are partially submerged, and roads are impassable. The floodwaters have spread extensively, submerging large portions of the community. The extent of flooding suggests significant disruption and potential property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area severely affected by flooding. Many houses, yards, and trees are submerged in water, indicating significant property damage. The extent of flooding suggests disruption to daily life and possible evacuation of residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale flood in a rural or suburban area. Water has inundated homes, roads, and fields, submerging most structures and vegetation. The extent of flooding suggests significant disruption and potential property damage. The surrounding area appears to be heavily impacted, with no clear escape routes."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The area around the road is heavily flooded, with water covering the ground and reaching up to the sidewalk. The floodwater has likely caused damage to infrastructure, such as roads, sidewalks, and possibly the ground around the houses. The presence of trees and greenery indicates that the flooding has affected the natural environment as well.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant flooding event in a suburban or semi-rural area. Roads are submerged under water, and the surrounding land is inundated. The floodwater has encroached onto green spaces and possibly houses, indicating a major disruption. No vehicles are visible, suggesting evacuation or shelter-in-place."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with significant flooding. Streets and yards are submerged under water, and several houses appear partially underwater. Vehicles are also partially submerged, indicating property damage. Trees and vegetation are partially affected, but the structural integrity of the houses seems to be intact.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a residential area severely affected by flooding. Water has inundated streets, homes, and trees, submerging vehicles and infrastructure. The surrounding trees and houses are partially underwater, indicating significant flooding. Vehicles are partially submerged, suggesting evacuation or rescue efforts are underway."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a flooded street with water reaching up to the cars and the road surface. The water has partially submerged the vehicles, causing potential damage to the cars' interiors and exterior. The surrounding area appears to be affected, indicating property damage and possible disruption to transportation.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with a significant amount of water flooding the street. A car is partially submerged, indicating the severity of the flooding. The surrounding area is partially covered by water, and the street appears impassable. No people are visible, suggesting evacuation or avoidance of the flooded area."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows several residential homes and vehicles surrounded by floodwater. The water has likely caused damage to property and infrastructure, with some homes and vehicles partially submerged. The extent of flooding suggests significant disruption and possible property loss in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant flooding. Water has inundated the streets and yards, submerging vehicles and trailers. Several homes and buildings are partially surrounded by water, indicating a widespread flood event. Emergency vehicles are present, suggesting an active response to the situation."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a coastal town with significant flooding. Many houses, roads, and possibly some infrastructure appear to be affected by the floodwaters. The water covers large portions of the streets and reaches up to the houses, indicating severe property damage and disruption to the community.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a coastal town with significant flooding. Many streets and properties are submerged under water, indicating a recent or ongoing severe weather event. Most buildings appear to be intact, but the flooding has caused major disruption and likely damage to infrastructure. The surrounding area is mostly covered by water."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows significant flooding in an urban area, with water submerging roads, buildings, and infrastructure. The main road is impassable, and several structures appear to be partially damaged or surrounded by floodwaters.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant flooding event with water submerging roads and infrastructure. Major roads are impassable, and several buildings appear partially underwater. The flooding has disrupted transportation and likely caused damage to property and infrastructure. Emergency response may be underway, but visibility is limited."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "Several cars are partially submerged in the floodwater, indicating property damage. The water has reached up to the windows and interiors of the vehicles, suggesting significant impact. The flooding has likely caused disruption and property damage to the residential area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area experiencing significant flooding. Water has inundated the streets and reached up to the houses, submerging cars and property. The extent of the flooding suggests a severe weather event, possibly a storm. The neighborhood appears to be at risk, and access is likely severely restricted."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a flooded road intersection with multiple vehicles partially submerged in the water. The flooding has caused significant disruption to traffic and likely damaged vehicles and infrastructure. The presence of multiple cars and trucks indicates that several vehicles are affected, and the area is likely in the aftermath of a flood or storm.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a flooded road intersection with significant water accumulation, making it difficult for vehicles to pass. Several cars are partially submerged, and the road is impassable. Emergency vehicles and people are present, likely responding to the flooding. The surrounding area is also affected, indicating a large-scale flood event."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows several objects and vehicles affected by flooding in a residential or semi-rural area. Water has inundated the streets and surrounding properties, causing potential damage to property and vehicles. The presence of water has disrupted mobility and access to the area, indicating significant impact on the local community.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant flooding. Water has inundated the streets and surrounding properties, submerging vehicles and trailers. Several homes and buildings are partially covered by water, indicating a severe flood event. Emergency vehicles are present, suggesting an active response to the disaster."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows significant flooding in an urban area, with water levels reaching up to the streets and possibly affecting buildings and infrastructure. There are also fallen utility poles visible, indicating damage to electrical infrastructure. The flooding has likely caused disruption and property damage in the neighborhood.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant flooding event in an urban area. Large portions of roads and green spaces are submerged under water, with infrastructure partially exposed. Residential buildings are surrounded by floodwaters, and street lights are visible above the waterline. Emergency response may be underway or needed."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event, with significant portions of land, fields, and possibly infrastructure submerged under water. The extent of flooding suggests damage to property, crops, and possibly roads. The area appears to be heavily impacted, and recovery efforts may be required.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event, with extensive water covering fields, farmlands, and possibly reaching into nearby settlements. The landscape is heavily inundated, submerging trees and farm structures. The water covers a significant portion of the area, indicating a severe flood event."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a residential area. Many houses, roads, and infrastructure are submerged under water, indicating significant property and property damage. The floodwaters have likely caused disruption to transportation and access, and the area is likely to be affected for recovery and cleanup.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood affecting a residential area. Many houses and buildings are partially submerged in muddy water, indicating significant flooding. The floodwaters have spread over a large area, submerging roads and infrastructure. The scale of flooding suggests a major disaster impacting a large number of people and properties."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a river overflowing, causing significant flooding in the area. The water has risen to the level of a bridge or footpath, damaging infrastructure and possibly causing erosion. Trees and park areas are partially submerged, indicating potential property damage and disruption to recreational spaces.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a river overflowing, submerging a bridge and part of the surrounding area. The water level is high, with visible debris and damage to infrastructure. The park area and trees are partially underwater, indicating significant flooding. The scene suggests a recent or ongoing natural disaster affecting a recreational area."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event affecting a commercial area. Buildings, roads, and infrastructure are submerged under water, indicating significant property and property damage. The extent of flooding suggests disruption to normal activities and possible evacuation of residents and businesses in the vicinity.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood in an urban area. Water has inundated buildings, roads, and green spaces, submerging most structures partially or completely. The floodwaters cover a significant portion of the landscape, indicating severe disruption and likely damage to infrastructure and property."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a town with significant flooding. Water has inundated streets, yards, and possibly some buildings. Several structures appear partially submerged, indicating property damage. The flooding has disrupted normal activity and likely caused further damage to infrastructure and property in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a town surrounded by floodwaters. Several buildings and streets are submerged, indicating significant flooding. Most structures appear to be at risk, with water levels high enough to reach the ground. The flooding has likely caused disruption and damage to property and infrastructure."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential neighborhood with significant flooding. Streets and yards are submerged under water, indicating property and infrastructure damage. Vehicles and homes are surrounded by floodwaters, and the area appears to be heavily affected by the flood.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential neighborhood experiencing significant flooding. Water has inundated streets and properties, with several homes partially submerged. The surrounding area is also affected, indicating a widespread flood event. No immediate danger is visible, but evacuation and rescue efforts may be necessary."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant urban area with widespread flooding. Streets, homes, and infrastructure are submerged under water, indicating severe property damage. The flooding has likely disrupted transportation and caused major disruptions to the community.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale urban area severely affected by flooding. Water has inundated streets, homes, and infrastructure, submerging large portions of the city. The floodwaters cover roads and buildings, indicating significant disruption and likely property damage. The surrounding area is mostly surrounded by trees and open land."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a cityscape with rivers and water levels significantly higher than normal. Several areas appear to be inundated, including parks, open spaces, and possibly some buildings. Infrastructure such as roads and bridges may have been damaged or partially submerged. The extent of flooding suggests significant disruption and possible property damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a city with significant flooding. Large areas of land, including parks and urban zones, are submerged under water. Infrastructure such as roads and buildings are partially or fully underwater, indicating severe flooding. The city appears to be affected, but buildings and structures are not completely destroyed."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large urban area with significant flooding. Many streets, trees, and possibly some buildings are submerged under water. The flooding appears to have caused extensive damage to infrastructure and vegetation, indicating a major urban flood event.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large urban area with significant flooding. Water covers streets and green spaces, submerging trees and infrastructure. Tall buildings are surrounded by water, and the city appears to be affected by a major flood. The scene suggests a disruption in normal city life and potential property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant flooding event, with water levels rising above the ground and submerging several objects and structures. Buildings, fences, and possibly some vehicles are partially or fully underwater. The flooding appears to have caused considerable damage to the property and infrastructure in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a rural area with significant flooding. Water has inundated the land, submerging houses, buildings, and farm equipment. The farm buildings are partially underwater, and the ground is covered with water. The overall scene suggests a severe weather event causing disruption and property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area severely affected by flooding. Many houses and streets are submerged under water, indicating significant property damage. The floodwaters have likely caused structural and property damage to multiple homes. The extent of flooding suggests a major disaster impacting the community.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood affecting a residential area. Water has inundated homes, roads, and green spaces, submerging most structures partially underwater. The floodwaters have spread over a wide area, indicating significant disruption and likely property damage. The extent of flooding suggests a severe weather event."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a bridge over a river that appears to be damaged, with significant flooding and water spreading across the area. The bridge structure is visibly compromised, and the surrounding land seems to be affected. There are no visible signs of immediate danger, but the damage to the bridge is severe and likely requires urgent repair.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large urban area with a significant river flowing over a bridge, causing flooding in the surrounding area. Roads are impassable, and industrial facilities appear to be affected. The flooding has disrupted transportation and infrastructure, indicating a major incident impacting multiple locations."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a flooded area with water reaching up to the houses and boats. Several structures, including houses and possibly boats, appear to be partially submerged or damaged by the floodwaters. The flooding has caused significant property damage and likely disrupted the lives of the residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a severe flooding event, with water levels rising significantly near residential buildings and trees. Several structures are partially submerged, and a car is stranded in the water. The surrounding area is heavily inundated, indicating a high level of flooding and likely property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant flooding event in a residential and suburban area. Many trees, yards, and possibly homes are partially submerged in water. The flooding has caused extensive damage to the landscape and property, with water encroaching into streets and yards.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event, with water submerging large portions of land, including residential areas and green spaces. The floodwaters have spread over a wide area, indicating significant disruption. Trees and infrastructure are partially underwater, and the damage appears extensive, affecting both property and recreational spaces."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a city area with significant flooding. Many streets, buildings, and infrastructure are submerged under water, indicating property and property damage. The flooding appears to have disrupted transportation and access to the city center, affecting numerous structures and likely causing further damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a cityscape with significant flooding. Large areas of land, including roads and buildings, are submerged under water. The floodwaters have spread over multiple routes, indicating a widespread flood event. Infrastructure and property are affected, and the city appears to be in a state of emergency."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The area around the town is heavily flooded, submerging roads, houses, and fields. The floodwaters have caused significant disruption and likely damaged infrastructure and property. The presence of residential homes and farmland indicates that the flooding has affected multiple properties and agricultural land.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood affecting a residential area. The water has submerged roads, houses, and green spaces, indicating significant flooding. The surrounding land is mostly covered by water, with only a few structures visible. The aerial perspective provides a comprehensive view of the extent of the flooding."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area surrounded by water, indicating significant flooding. Houses, roads, and possibly infrastructure are partially submerged or affected by the floodwaters. The extent of flooding suggests property damage and possible displacement of residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flooding event, with significant portions of land and houses submerged under water. The affected area is a residential neighborhood, and the surrounding land is also inundated. The water covers roads and properties, indicating severe disruption and potential property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a baseball field and surrounding areas that are heavily flooded. The water has submerged the field and possibly parts of nearby infrastructure. There are also cars visible in the flooded area, indicating property damage and disruption.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood in an urban baseball field. Water has inundated the field, surrounding infrastructure, and reaching up to the nearby streets. Several parked cars are partially submerged, and the area appears to be heavily impacted by flooding. The extent of the flooding suggests significant disruption."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale flooding event in an urban area. Streets, buildings, and infrastructure are submerged under water, indicating significant property and property damage. The flooding has likely disrupted transportation and access to the area, causing major disruptions and possible evacuation of residents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale urban flooding event. Streets and buildings are submerged under water, indicating significant flooding. The floodwaters have spread over a wide area, submerging infrastructure and causing disruption. The city appears to be heavily affected, with major structures partially underwater."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with water levels significantly higher than usual, submerging houses and surrounding land. The flooding has likely caused damage to property, infrastructure, and possibly crops. The presence of water near houses indicates potential risk to property and safety.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant flooding event, with water levels rising near houses and reaching up to the property lines. The surrounding area is inundated, and some structures are partially submerged. The landscape is predominantly residential with trees and houses, but the flooding poses a risk to property and safety."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a road with visible damage, likely caused by a collision or debris. The road appears to be in a state of disrepair, with visible signs of impact or disturbance. There are no visible signs of immediate danger to vehicles or pedestrians, but the damage to the road is significant.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a satellite view of a road with visible dust or sand covering the surface. The road appears to be a highway, and the dust is spreading along the lanes, indicating possible recent or ongoing transportation activity. There are no visible signs of accidents or obstructions."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large area with significant flooding, submerging houses, trees, and infrastructure. The water level is high, reaching close to the houses, which indicates property damage. The flooding has likely caused disruption and destruction to the community, affecting both residential and possibly commercial properties.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale flood in a residential area. Water has inundated streets and properties, submerging trees and houses partially underwater. The city skyline is visible in the background, but the flooding has spread extensively, affecting most of the area. Emergency response may be needed."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area severely affected by flooding. Many houses are partially submerged in water, indicating significant property damage. Infrastructure such as roads, utility poles, and possibly vehicles are also impacted. The flooding has likely caused extensive disruption and property loss in the community.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area severely affected by flooding. Many houses are partially submerged in water, with streets and infrastructure also under water. The floodwaters have spread over a large area, indicating significant disruption and likely property damage. Emergency response may be needed to assist residents."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with water levels significantly higher than usual, submerging parts of the street and surrounding properties. The flooding has likely caused damage to vehicles, property, and infrastructure. The presence of a car partially submerged in the water indicates potential property damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with water levels significantly higher than usual, submerging cars and parts of the property. The flooding appears to have caused significant disruption, with water encroaching into the streets and yards. The houses are surrounded by water, and the situation looks hazardous and likely requires emergency response."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area where water has overflowed onto the streets and properties, indicating significant flooding. Several houses and buildings appear partially submerged or surrounded by water, suggesting property damage and possible evacuation. Trees and infrastructure are also affected, indicating a major natural disaster.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area surrounded by a river that has overflowed, flooding many homes and buildings. The floodwaters have spread across the landscape, submerging roads and properties. The extent of flooding suggests significant impact, likely causing property damage and displacement."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows significant flooding in an urban area, with water covering streets, sidewalks, and possibly reaching into buildings. Several objects appear to be damaged, including vehicles, street furniture, and possibly some building structures. The flooding has likely caused disruption and property damage in the area.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a significant flooding event in an urban area. Water has inundated streets and commercial buildings, with some people and vehicles visible. The flooding appears to be widespread, affecting multiple structures. The surrounding area is urban, and the flooding has likely caused disruption and property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a significant flooding event in a residential area. Water has inundated streets, parks, and possibly some buildings. Trees and infrastructure are partially submerged, indicating property and infrastructure damage. The flooding appears to have caused disruption and possible property loss in the neighborhood.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant flooding. Water covers streets and reaches up to buildings, indicating a major flood event. The park and playgrounds are partially submerged, and some structures are partially under water. The overall scene suggests a severe weather event causing disruption and potential property damage."
+  },
+  {
+    "incident_class": "flood",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows several vehicles, including cars and a truck, partially submerged in muddy water. The water level is high, and the vehicles appear to be affected by flooding. The damage to the vehicles is likely due to the water level, and the affected cars may require cleaning and possible repairs.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a parking lot area after a rain shower, with water visibly covering the ground. Two cars are partially submerged, indicating recent rainfall. The surrounding area is muddy, and a palm tree is present, adding a natural element to the scene. The overall environment appears to be affected by flooding."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The forest appears healthy and undisturbed, with lush green trees and a clear sky in the background. The scene depicts a natural, undisturbed environment, possibly a rainforest, with no signs of deforestation or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest landscape with a variety of green trees and foliage. The sky is partly cloudy, and the sun is shining through the leaves, casting dappled shadows and highlighting the natural beauty of the scene. The forest appears untouched and thriving, indicating a healthy ecosystem."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a forest covered in heavy snow, indicating a harsh winter environment. There are no visible signs of damage to objects in the scene, such as trees, shrubs, or any man-made structures. The snow appears to be evenly distributed, and the trees and vegetation look healthy and undisturbed.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in a thick layer of snow, creating a winter wonderland scene. Trees are heavily laden with snow, and the ground is blanketed, indicating a cold and snowy environment. The overall atmosphere is serene and tranquil, with no visible signs of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a train car that appears to be damaged or overturned, with the railcarring structure visibly broken. There is graffiti on the railcar, and the surrounding area seems to be a forested or mountainous region. The damage to the railcarring is significant, and it is unclear if any passengers are inside the car.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train car that has tipped over, with the railcarring structure visibly damaged and exposed. The surrounding area appears to be a forested or mountainous region, and there is graffiti visible on the railcar. The scene suggests a derailment or accident, with significant structural damage."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The natural landscape, including the river and surrounding forest, appears undisturbed and in good condition. The environment looks pristine and untouched, with no visible human activity or structures present.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene river winding through a dense forest, with lush greenery and towering trees visible on both sides. The sky is partly cloudy, and the sun is peeking through, casting a soft light over the scene. The landscape appears untouched and natural, indicating a remote or protected area."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage to the Great Wall of China. The structure appears to be in good condition and intact, with no cracks or structural issues observed. The surrounding area is lush with greenery, and there are no immediate threats or hazards present.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a section of the Great Wall of China stretching across lush green mountains. The wall is made of stone and is being walked by numerous people, indicating a popular tourist site. The surrounding landscape is dense with greenery, and the sky is partly cloudy, creating a serene and historic atmosphere."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The building appears to be well-maintained and undamaged, with no visible cracks, leaks, or structural issues. The nighttime lighting and surroundings look intact, with no apparent hazards or incidents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a well-lit building, likely a railway station or government building, at night. The structure is illuminated, making it easily visible. Surrounding areas are also illuminated, indicating a well-maintained urban environment. The scene appears calm and orderly, with no signs of any emergency or chaos."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a large building with a damaged or partially missing section, likely due to structural issues or an accident. The surrounding area appears to be intact, but the damaged section of the building is clearly visible. There are no visible signs of fire or other disasters.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an urban waterfront area with a modern building featuring a glass and steel structure, likely a museum or contemporary structure. The surrounding area is clean and well-maintained, with no visible signs of damage or debris. The building is surrounded by high-rise structures, and the water reflects the cityscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a red car that appears to have experienced a minor accident, with several objects on the road knocked over or damaged. There are also some signs of damage to the road surface, possibly due to debris or impact.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a wide, empty road with a red car driving on the left side. There are several cones placed on the right side, possibly indicating a practice or assessment area. The road appears to be in a rural or semi-rural setting with sparse vegetation and no visible traffic."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a section of the Great Wall of China with significant damage. The wall appears to be partially collapsed or heavily eroded, especially in the lower part. There are no visible signs of immediate destruction, but the structure is clearly compromised, making it unsafe and unstable.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a section of the Great Wall of China stretching across lush green mountains. The wall is surrounded by dense forest and the sky is hazy, indicating a possibly overcast or foggy day. There are no visible people, but the structure and natural surroundings appear undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a nighttime beachside with fireworks lighting up the sky. The environment appears calm and undisturbed, with no signs of any accidents or damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a vibrant fireworks display over a beach at night. The fireworks are exploding in various colors, creating a festive atmosphere. The beach is illuminated by lights, and boats can be seen in the distance. The overall scene is celebratory and leisurely, likely taken during a special event."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The ship's mast and rigging appear to be in good condition, and the surrounding area looks undamaged. The buildings and surroundings are intact, with no signs of any incident or damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a serene waterfront scene with a tall ship's mast visible in the foreground. The sun is setting, casting a warm glow over the area. Surrounding buildings appear to be modern, and the overall atmosphere is calm and peaceful, with no signs of activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a serene, snow-covered forest with trees coated in frost or snow. The environment appears undisturbed and natural, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in a thick layer of snow, creating a winter wonderland scene. The trees are heavily laden with frost, indicating a cold climate. The aerial perspective provides a comprehensive view of the entire forest, showcasing the serene and tranquil winter landscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The train car is damaged, with one of its cars visibly tilted and off the track. This indicates that the train has experienced an accident, possibly a derailment or collision with a barrier. The surrounding area appears to be clear of immediate danger, but the damage to the train car is significant.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train car moving along a railway track in a rural, mountainous landscape. The train car is painted with graffiti and appears to be derailing, causing it to tilt to one side. The surrounding area is sparse with trees and a clear sky, but the scene is quite dangerous."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a train moving along a railway track in a mountainous area. There is visible damage to the train cars, with some of them missing cargo or cargo containers. This suggests that the train may have experienced a derailment or collision, causing damage to the cargo.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a freight train moving through a mountainous, forested area. The train is composed of multiple cars, with one visibly damaged or off-load. The surrounding landscape is rugged and natural, with trees and hills visible on both sides. The scene appears to be captured from a higher vantage point."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a peaceful lake at sunset, with calm water and a clear sky. The environment looks undisturbed and serene, with no signs of any damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene lakeside scene at sunset. The sun is setting behind a landscape of hills, with the water reflecting the sky's colors. There are no visible people or vehicles, and the overall atmosphere is peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The cityscape appears intact and undisturbed, with illuminated buildings and a well-lit night view. The city looks vibrant and thriving, with no apparent incidents or emergencies.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a cityscape at night, with numerous high-rise buildings illuminated by streetlights and city lights. The city appears to be a major urban center, possibly in New York or London. The lights are bright and vibrant, creating a lively and energetic atmosphere."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene shows a boat towing a person on a wakeboard, with clear water and a waterfront area. The environment looks calm and recreational, with no signs of any accidents or damage.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a small boat being pulled by a motorboat along a calm body of water, likely a marina or waterfront area. There are three people on the boat, possibly enjoying a water activity. The surrounding environment includes a building and greenery, indicating a recreational or leisure setting."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The landscape appears to be in a natural, undisturbed state with healthy trees, green fields, and a river running through the area. There are no indications of human activity or any damage to the environment.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a scenic landscape with a river winding through a valley surrounded by lush greenery and trees. The sky is clear and blue, and there are no signs of human activity. The terrain is mostly flat with gentle slopes, and the overall environment appears peaceful and untouched."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a beautiful natural landscape with mountains, a lake, and a lush green valley. The area appears to be in pristine condition, with no signs of any damage or destruction.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a serene mountainous landscape with a large lake in the foreground, surrounded by lush greenery and snow-capped mountains. A boat is visible on the water, suggesting possible tourism or recreational activity. The sky is partly cloudy, and the overall scene conveys a peaceful, natural environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows an overhead view of several buildings with visible damage to one of them. The structure appears to have suffered a significant roof collapse, causing significant structural damage. This damage is likely to be severe, affecting multiple floors.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a building complex with multiple buildings and parked cars. The ground is covered with gravel, and the buildings have pitched roofs. There are several vehicles parked in the lot, and the area appears to be a commercial or residential zone."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows an aerial view of a forested area with visible signs of damage. Some trees appear to be partially cut down or cleared, and the landscape shows signs of deforestation or clearing. This could indicate habitat loss or the impact of human activities on the environment.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a forested area with dense green vegetation and a visible road or path running through the center. The forest cover is extensive, and there are no visible signs of human activity or infrastructure. The scene appears to be undisturbed and natural."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The area around the lighthouse and nearby buildings appears to be well-maintained and undamaged. The surroundings, including the grass, trees, and walkway, look intact and in good condition.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a serene coastal scene featuring a lighthouse and a nearby house. The lighthouse is tall and white, with a red roof and a green top, while the house is white with a green roof. The area is surrounded by trees and a well-maintained green lawn. The weather appears calm and clear."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The area appears to be well-maintained with parked cars, a parking lot, and a few small structures such as a monument or memorial. The surroundings, including the trees and buildings, look intact and undamaged.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a peaceful park area with a lighthouse in the background and several buildings, including a few parked cars. The park is surrounded by trees and a parking lot, indicating a recreational or historical site. The flagpole in the foreground displays the American flag, suggesting a connection to the United States."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a well-maintained lighthouse near the shoreline, with surrounding greenery and a house nearby. There are no visible signs of damage, but the shoreline appears to be eroding, indicating possible environmental impact or a natural disaster.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows an aerial view of a lighthouse near the shoreline. The lighthouse is painted white with red accents and is surrounded by a well-maintained lawn and some rocks. Adjacent to the lighthouse is a house, and there are benches nearby. The area appears serene and peaceful, with water and greenery in the background."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The natural landscape, including the river and surrounding forest, appears undisturbed and in good condition. There are no visible human-made structures or signs of pollution.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene river winding through a lush, green forested area. The water is clear and calm, reflecting the sky and surrounding vegetation. Clouds are present in the sky, but the overall atmosphere is peaceful and undisturbed, with no visible signs of human activity or pollution."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a rocky, mountainous terrain with significant erosion and damage to the landscape. Large chunks of rock and soil have been dislodged and carried downhill, likely due to melting ice from a glacier or similar natural processes. The area appears to be a part of a glacial retreat, causing environmental degradation and loss of natural habitat.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a rocky, mountainous landscape with significant erosion and melting ice visible in the background. The ground is covered with small rocks and patches of green vegetation. The scene suggests a dynamic environment, possibly a glacier melting and leaving behind debris, indicating a possible change in the landscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The area appears to be well-maintained and undamaged, with no visible destruction or incidents. The surroundings, including roads, buildings, and open green spaces, look intact and in good condition.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a large, modern-looking complex with a curved roof and clean surroundings. The area is surrounded by urban infrastructure, including roads and buildings. There is a significant amount of fog in the background, but the overall scene appears orderly and well-maintained."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The area appears to be a natural, undisturbed forested or grassy field with a few small trees and a dirt path running through it. The environment looks healthy and intact, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows an aerial view of a forested area with scattered trees and a dirt path running through the middle. The vegetation is dense, and the path appears clear and undisturbed, suggesting a peaceful and undisturbed natural environment. There are no visible signs of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a river with significantly reduced water levels, indicating possible drought or water scarcity. The surrounding landscape appears to be affected, with exposed soil and sparse vegetation visible. There are no visible signs of human activity or infrastructure damage, but the environmental conditions suggest potential impact on the local ecosystem.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a river with significantly reduced water levels, exposing large patches of sand and mud. The surrounding area appears to be a dry, barren landscape with sparse vegetation. The sky is partly cloudy, and there are trees visible on the far side of the river. The overall scene suggests a dry, possibly drought-stricken environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a satellite view of a large area with green fields, mountains, and a road. There are no visible signs of damage, but the terrain appears to be undisturbed and natural. No structures, vehicles, or objects are clearly visible in the image.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a satellite view of a large, vegetated area with green patches and agricultural fields. There are roads and infrastructure visible, indicating a region with both rural and urban development. The terrain is hilly, and the vegetation covers a significant portion of the landscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a herd of animals, likely wildebeest, crossing a river with visible damage to the riverbank. The water appears muddy and the bank is eroded, indicating possible recent or ongoing environmental stress. This could be a part of a natural process or possibly caused by human activities.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large herd of animals, likely wildebeest, crossing a river in a savanna landscape. The riverbank is lined with dense vegetation and trees, and the landscape is expansive with open plains and scattered trees. The sky is clear and bright, indicating a sunny day."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The area appears to be a peaceful, undamaged rural landscape with a railway bridge or viaduct running through green fields. The surrounding fields and infrastructure look intact and undisturbed.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a long railway bridge stretching across a green landscape. Surrounding the bridge are fields and a few buildings, indicating a rural or semi-rural area. The sky is partly cloudy, and there are trees visible in the background. The scene appears peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The road, cars, and surrounding area appear to be in good condition. The environment looks clean and well-maintained, with no signs of debris or damage to infrastructure.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a roundabout with a single car driving through it. The roundabout is surrounded by palm trees and well-maintained greenery. There are no visible pedestrians or traffic signals. The area appears to be a peaceful, urbanized environment with landscaped paths and clear signage."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The trees are covered in snow, indicating a cold winter environment. The scene appears peaceful and undisturbed, with no signs of any damage to the natural surroundings.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with trees heavily covered in snow and frost. The trees are almost entirely blanketed in white, creating a peaceful and tranquil atmosphere. The snowfall appears to be continuous, indicating a cold and snowy environment. There are no visible signs of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a section of the Great Wall of China with significant damage, particularly to the top section. Some of the stones appear to be missing or broken, making the structure unstable. The damage is extensive, and the overall integrity of the wall is compromised.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a group of people walking along the Great Wall of China, which is elevated above the surrounding landscape. The wall is made of stone and is surrounded by lush greenery. The perspective is from above, providing a clear view of the structure and the hikers' progress."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a tree covered in heavy snow and frost, indicating significant winter damage. The tree appears to be heavily laden with snow and frost, which can cause stress and potential harm to the tree's health. The surrounding trees also seem to be affected by the harsh winter conditions.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with trees heavily covered in snow and frost. The trees are almost entirely blanketed in white, creating a beautiful and tranquil winter scene. The sky is partly cloudy, and the overall atmosphere is calm and peaceful, likely in a remote, cold environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a nighttime cityscape with a fireworks display, lighting up the sky. The city appears intact and undamaged, with no signs of destruction or emergency.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a nighttime cityscape with a large fireworks display lighting up the sky. The city lights are visible in the background, creating a festive atmosphere. The fireworks are scattered across the sky, with a bright and colorful spectacle, possibly signaling a celebration or event."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The street appears clean and undisturbed, with no signs of accidents, vandalism, or debris. The area looks well-maintained and intact, with no immediate damage to property or infrastructure.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a busy urban street at night, with bright lights and commercial signs. The street is nearly empty, with only a few cars visible, and the sidewalks are nearly clear. The scene suggests a late-night city environment, possibly a popular tourist spot."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows an aerial view of a landscape with a lake, green fields, and some built-up areas. There is no visible damage to the environment or structures. The area appears to be in a natural state with no signs of deforestation, erosion, or any visible destruction.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a landscape with a large body of water and a forested area surrounding it. The area appears to be a natural park or recreational site, as indicated by the presence of a map or label. Surrounding the water is a mix of green and brown, with buildings and roads visible in the vicinity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest covered in heavy snow, with trees heavily laden with frost or snow. There is visible damage to the trees, as some of them have lost a significant amount of branches and foliage. This indicates the impact of harsh winter conditions on the forest ecosystem.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in a thick layer of snow, creating a winter wonderland scene. Trees are heavily laden with frost, and the ground is blanketed in snow, indicating a cold and snowy environment. The overall atmosphere is serene and tranquil, with no visible signs of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a nighttime fireworks display over a beach or waterfront area. The environment appears to be calm and undisturbed, with no signs of fire, destruction, or damage.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a vibrant fireworks display over a body of water at night. The fireworks are lighting up the sky with bright colors and patterns, creating a festive atmosphere. The background shows a beach or waterfront setting, possibly part of a celebration or event."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a train car filled with scrap metal and debris, indicating that the train has experienced a derailment or collision. The damaged objects are the train car and possibly the train itself. The surrounding area appears to be a rural or mountainous region.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train with a freight car traveling over a railway bridge in a mountainous, rural area. The bridge is elevated above the train, and the surrounding landscape is natural with trees and a river visible in the background. The scene appears to be captured from a distance, possibly at sunset or early morning."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a train moving along a track, and there is visible damage to the front of the train. This damage could be due to a collision or derailment. The surrounding area appears to be clear, and there are no immediate threats to safety.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a train moving along a curved railway track in a hilly, rural area. The train is yellow and has a graffiti-covered side, and the surrounding landscape is natural with trees and hills. The image is slightly blurry, making it difficult to discern details."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a peaceful coastal area with a beach, water, and green vegetation. The sky is partly cloudy, but there are no signs of any disaster or damage. The environment appears calm and undisturbed.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a coastal landscape with a sandy beach and a body of water. The sky is partly cloudy, and a storm is approaching, indicated by the darkening sky and gathering clouds. Nearby, there are several buildings, possibly residential or commercial structures."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The road and the car appear undamaged, and the area looks clear and undisturbed. The road is well-maintained with no signs of cracks, debris, or accidents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a road with a single red car driving through an empty intersection. There are numerous orange cones scattered across the road, indicating a training or practice session. The surrounding area appears to be barren with no visible buildings or vehicles. The scene suggests a controlled environment for vehicle training."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The roof of the house appears to be damaged, with several shingles missing or damaged. This damage could have been caused by a storm or other external factors. The surrounding area seems undisturbed, with no visible signs of fire or structural collapse.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a residential property with a red-tiled roof and a white car parked in the driveway. The property is surrounded by greenery and a road, with no visible signs of damage or emergency. The scene appears calm and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest covered in snow, with trees and branches heavily laden with snow and frost. There are no visible signs of damage to the trees or the environment. The snow appears to have fallen heavily, but the trees and ground remain intact and undisturbed.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with trees covered in heavy snow. The ground is blanketed in white, indicating a cold and snowy environment. The trees appear to be in a state of dormancy, with no leaves visible. The overall scene conveys a peaceful, wintry atmosphere."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The area appears to be clean and undamaged, with no signs of fire, vandalism, or structural issues. The surroundings, including the waterfront and nearby buildings, look intact and well-maintained.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a nighttime cityscape with a waterfront and a brightly lit sign for \"Circles\" in the foreground. The area appears calm with no visible activity, and the lights from the sign and the water are clearly visible. The overall scene suggests a peaceful, urban waterfront at night."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a large herd of animals, likely wildebeest, migrating across a dry, open landscape. There are no signs of destruction or damage to the environment.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large herd of wildebeest migrating across a dry, dusty plain under a clear blue sky. The landscape is expansive, with no visible obstacles, and the animals are moving in a single direction, suggesting a traditional migration pattern. The scene is peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The city appears to be well-lit and undamaged, with no indication of any incidents or destruction. The nighttime cityscape looks calm and undisturbed, with no visible emergency or disaster.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a nighttime cityscape with illuminated buildings and streets. The city is illuminated by streetlights and building lights, creating a vibrant and lively atmosphere. There are several cars visible, indicating a busy urban area. The scene appears to be taken from an aerial perspective, showing a large urban expanse."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a large stone structure, likely a historical or ancient fortification, situated near the shoreline. There are no visible signs of immediate damage, but the structure appears to be in a state of preservation. The surrounding area consists of sand and water, with no obvious threats or incidents present.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large stone structure, likely a fort or castle, situated near the edge of a beach. The surrounding area is sandy, with water meeting the shoreline. There are no visible people in the immediate vicinity, but the structure appears to be a popular spot for visitors or tourists."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a train derailment with at least one freight car visibly damaged. The derailment appears to have occurred due to a collision with a barrier or object, causing significant damage to the train and its cargo. The surrounding area seems to be a rural or remote location.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train derailment with several freight cars off the track and onto the ground. The derailment appears severe, with graffiti and graffitied freight cars visible on the derailment cars. The surrounding area is a rocky, open landscape with hills in the background."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a serene, snow-covered forest landscape with trees covered in frost or snow. The environment appears undisturbed and natural, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with a dense forest blanketed in snow and frost. The trees are heavily laden with snow, creating a beautiful, tranquil scene. There are no visible signs of human activity, and the landscape appears undisturbed and peaceful."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a satellite view of a mountainous area with visible signs of erosion and damage to the landscape. Some parts of the terrain appear to be unstable, likely due to natural forces such as landslides or heavy rainfall. There are no visible signs of human-made damage, but the area looks significantly impacted by environmental changes.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a satellite view of a mountainous landscape with winding paths and settlements. The terrain is rugged with dense forest and green patches, and the roads are clearly visible. The image appears to be taken from above, providing a comprehensive view of the area and its features."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest covered in snow, with trees heavily laden with frost or snow. There are no visible signs of damage to the trees or the surrounding area. The snow appears to have fallen evenly, and the trees look undisturbed and healthy.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in a thick layer of snow, creating a winter wonderland scene. The trees are heavily laden with frost, indicating a cold climate. The landscape is tranquil and untouched, with no visible human activity or structures."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest covered in heavy snow, with trees heavily laden with frost or snow. There are no visible signs of damage to the trees, but the snow accumulation can potentially cause damage to branches and lower parts of the trees over time. This is a typical winter scene in a forested area.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in heavy snow, creating a winter wonderland scene. Trees are heavily laden with snow, and the entire landscape is blanketed in white. The scene is tranquil and serene, with no visible signs of human activity or disturbance."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a large area covered with vegetation and farmland, but there is noticeable damage to the land. Some regions appear to be burned or cleared, indicating possible wildfires or deforestation. The overall landscape looks disturbed, and the damage is widespread across the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a large, undulating landscape with patches of green and brown. The terrain appears to be a mix of rural and urban areas, with water bodies visible in the distance. The sky is clear and blue, and there are no visible signs of fire or disaster."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The area appears to be a well-maintained urban or suburban campus situated on a hillside with lush greenery and trees. The buildings and infrastructure look intact and undamaged.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large, modern building situated on a hillside with lush greenery and trees surrounding it. The building appears to be a high-rise complex, possibly a hospital or research facility. A winding road runs through the area, and the sky is clear and bright."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a railway track with a train traveling along it. There is no visible damage to the train or the track, but the surrounding area appears to be somewhat rugged with trees and hills. There are no signs of immediate disaster or accidents in the scene.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a scenic landscape with a train traveling through a forested area on a railway track. The surrounding terrain is a mix of forest and hills, with a clear sky overhead. The image is taken from a high angle, providing a comprehensive view of the train and the natural environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a serene, undisturbed winter landscape with snow-covered trees and hills. The environment appears calm and untouched, with no signs of any damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with a dense forest blanketed in snow and frost. The sky is partly cloudy, and the sun is shining brightly, casting long shadows and highlighting the beauty of the landscape. The hills in the background are also covered in snow, creating a picturesque, tranquil winter scene."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a peaceful river with a boat moving through the water, reflecting the setting sun and surrounding forest. The environment looks undisturbed and natural, with no signs of damage or human intervention.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a river at sunset, with a boat moving through the water. The sun is setting behind the trees, casting a warm glow and creating a beautiful reflection in the water. The sky is partly cloudy, and the overall atmosphere is peaceful and serene."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest covered in snow, with trees heavily laden with snow and frost. The trees appear to be heavily damaged, possibly due to strong winds or heavy snow accumulation. The ground is also covered in snow, indicating a harsh winter environment. There are no visible signs of human activity or structures in the scene.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with a dense forest blanketed in snow and frost. The trees are heavily laden with snow, creating a winter wonderland atmosphere. A path winds through the trees, and the sky is clear and bright, indicating a calm and undisturbed winter scene."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a train car with visible damage, particularly to the roof. This damage could have resulted from an accident or collision. The surrounding environment, including trees and a mountainous landscape, appears undisturbed otherwise. There are no signs of fire, explosion, or structural failure.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train car moving through a scenic landscape with trees and mountains in the background. The train car is angled, and the view is clear, indicating movement. There is no visible text in the image, and the overall atmosphere appears calm and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a river with animals, likely wildebeest, crossing it. The vehicles parked nearby appear undamaged, and the environment looks undisturbed and natural.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a river with several animals, likely wildebeest, crossing the water. Vehicles are parked on the bank, possibly for wildlife observation or safari. The weather is clear and sunny, and the landscape is natural with greenery and open sky."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a well-maintained lighthouse situated near a rocky shoreline. There are no visible signs of damage to the structure or surrounding area. The environment appears to be in good condition, with no immediate threats or hazards.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows an aerial view of a lighthouse situated on a rocky shoreline. The lighthouse is painted red with a white roof and surrounded by large rocks. There are walking paths and benches nearby, indicating a recreational area. The surrounding area appears calm and undisturbed, with clear skies and water in the background."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The trees in the image are heavily covered with snow and frost, indicating a severe winter condition. There is no visible damage to the trees, but the accumulation of snow can potentially harm the branches and lower parts of the trees. The environment appears to be in a state of winter dormancy, and any damage would be limited to the trees' natural structure.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with trees heavily covered in snow and frost. The trees are almost entirely blanketed in white, creating a beautiful and tranquil winter scene. The sky is partially obscured by the trees, but the overall atmosphere is peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a serene, snow-covered forest with trees blanketed in frost. The environment appears undisturbed and natural, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with trees heavily covered in snow and frost. The trees are tall and undisturbed, creating a dense forest-like environment. The sky is partially visible in the top left corner, and the overall scene conveys a peaceful, cold, and tranquil winter setting."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a peaceful and undamaged stone building, possibly a small hut or monument, situated near a body of water at sunset. The environment looks serene and undisturbed, with no signs of wear or damage.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene scene at sunset, with a stone building or hut perched on a rocky shore. The sky is painted with vibrant colors, and a lamp post is attached to a metal cage, possibly for birdwatching. The setting is peaceful, with no signs of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a rocky hillside with patches of grass and a small trail or path running through it. There are no visible signs of significant damage, but the terrain appears uneven and rugged, with scattered rocks and debris. The environment looks untouched and natural, with no obvious human activity or structures present.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a hilly landscape with patches of green grass and scattered large rocks. A winding path or trail is visible, suggesting human activity or movement. The terrain appears to be a mix of natural and man-made elements, with a mountainous backdrop and clear visibility of the path."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a cityscape at night with fireworks lighting up the sky. Buildings and the city appear intact and undamaged.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a cityscape at night with a large fireworks display lighting up the sky. The fireworks are visible from a distance, indicating a celebration or special event. The city lights and smoke from the fireworks create a festive atmosphere. The buildings are illuminated, and the scene is captured from a high vantage point."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage to the Great Wall of China. The structure appears to be in good condition and undamaged, with no visible cracks or structural issues. The surrounding landscape is lush with greenery, and the overall environment looks pristine and well-preserved.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a section of the Great Wall of China stretching across lush green hills. The wall is clearly visible, with no obstructions, and the surrounding landscape is dense with vegetation. There are no visible signs of people or vehicles, and the scene appears peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a red car that appears to be damaged, with noticeable scratches or dents on its exterior. There are no visible signs of fire or explosion, and the road is clear and undisturbed. The surrounding area looks undisturbed and there are no immediate hazards or incidents.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a red car driving on a wide, empty road with traffic cones placed on the lanes. There are no other vehicles visible, and the road appears to be a practice area or a demonstration site. The surrounding area is mostly open land with some buildings in the background."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The boat appears to be in good condition, and the surroundings look undisturbed. The scene shows a peaceful river or lake with a boat moving across the water, and the sky is partly cloudy.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a small boat moving across a body of water under a sunset or sunrise sky. There are several people on the boat, possibly tourists or friends. The surrounding area appears calm and undisturbed, with no visible signs of distress or danger."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a lush, green forested area with a river flowing through it. The environment appears untouched and natural, with no signs of deforestation, pollution, or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a river winding through a dense forest, with lush green vegetation and towering trees visible on both sides. The sky is partly cloudy, and the sun is setting, casting a warm, golden glow over the landscape. The scene appears to be a serene, untouched natural environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a serene, snow-covered forest landscape with trees blanketed in frost. The environment appears undisturbed and natural, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter landscape with a dense forest blanketed in snow and frost. The trees are heavily laden with snow, creating a beautiful, tranquil scene. The sky is partly cloudy, and the sun is shining through, casting long shadows and highlighting the frosty landscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene shows a boat towing a person on a wakeboard, and the water appears calm and undisturbed. The environment looks safe and recreational, with no signs of damage or accidents.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a boat with a person water skiing on a bright green body of water. The boat is moving quickly, leaving a wake behind it. The surrounding area includes modern buildings and palm trees, indicating a waterfront in an urban or upscale environment. The activity appears recreational and leisurely."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a train traveling through a mountainous landscape. There are no visible signs of immediate damage to the train or the surrounding environment. The train appears to be in good condition, with no apparent issues or accidents visible in the scene.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a train traveling through a scenic landscape with mountains and a river in the background. The train is moving from left to right, with the tracks clearly visible. The overall environment appears peaceful and undisturbed, with no visible signs of distress or danger."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The train car is heavily graffitied, indicating possible vandalism or previous damage. There is no visible damage to the train car itself, but the graffiti on it suggests that it has been affected by some form of vandalism or unauthorized marking.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train traveling through a mountainous landscape. The train is covered in graffiti, and the surrounding area is covered with trees and forest. The sky is clear and bright, and the sun is shining, creating a scenic and peaceful environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene shows a person water skiing behind a speedboat on a calm body of water. The activity appears to be recreational and there are no signs of any accidents or damage to property.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a person wakeboarding on a boat in a calm, clear body of water. The boat is moving at a moderate speed, leaving a noticeable wake behind it. The person is skillfully balancing on a wakeboard, and the surrounding environment appears serene and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The road appears to be in good condition, and there are no signs of accidents, damage, or debris. The area looks undisturbed and clear, with no immediate hazards or issues.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows an aerial view of an empty, wide road winding through a dry, barren landscape. There are no visible vehicles or buildings, and the area appears to be a desert or semi-rural region. The road is well-maintained and appears to be in a state of quiet repose."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The area appears to be a natural landscape with some dust or sand, possibly caused by wind or movement. The environment looks undisturbed and typical for a desert or open field setting.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dusty, open landscape with sparse vegetation and a dirt path. There is a noticeable dust cloud in the foreground, indicating movement or activity. The terrain is arid, and the sky is partly cloudy, suggesting a dry, possibly early morning or late afternoon, with no signs of rain."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a snowy landscape with trees heavily covered in snow and frost. There are no visible signs of damage to buildings or objects, but the trees appear to be heavily laden with snow, which could potentially cause damage to branches or lower parts of the trees.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene winter scene with trees heavily covered in snow and frost. The ground is blanketed in snow, and a building is visible in the background. The overall atmosphere is calm and peaceful, with the snow-laden trees creating a beautiful, wintry landscape."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a satellite view of a city with visible signs of urban damage. There are several roads and infrastructure elements that appear to be damaged or altered, likely due to natural disasters or accidents. The damage is widespread across the city, indicating significant disruption and potential recovery needs.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a satellite view of a large urban area with streets, residential and commercial zones, and green spaces. The map is oriented with north at the top, and various locations are clearly labeled. There are no visible signs of disaster or damage, and the city appears to be in good condition."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a lighthouse situated on a rocky shoreline. There are no visible signs of damage to the structure, but the surrounding area appears to be rocky and rugged. The presence of rocks and uneven terrain suggests that the environment may be prone to erosion or natural hazards.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows an aerial view of a lighthouse situated on a rocky shoreline. The lighthouse is painted red with a white roof and surrounded by large rocks. There are walking paths and benches nearby, indicating a recreational area. The surrounding landscape appears calm and undisturbed, with clear skies and water in the background."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a train moving along a railway track near a river and forested area. There is no visible damage to the train, but the surrounding environment appears to be affected by erosion or some natural wear. The riverbank and vegetation may be impacted by the movement of the train, but there are no immediate signs of structural damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a train moving along a railway track through a scenic landscape. The train is composed of multiple cars, and the surrounding area includes a river, forest, and mountains. The lighting is bright, suggesting either early morning or late afternoon, and the environment appears peaceful and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The train appears to be in good condition, with intact train cars and railway tracks. The environment looks undisturbed, with no signs of accidents, derailments, or other issues.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a train moving along a curved railway track in a mountainous, rural area. The train consists of several large cylindrical containers, likely oil or coal cars, with yellow markings. The surrounding landscape includes hills and trees, and the sky is clear and bright."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The forest appears healthy and undisturbed, with lush green trees and a clear sky in the background. The scene depicts a natural and undamaged environment, possibly a rainforest.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest landscape with a variety of green trees and foliage. The sky is partly cloudy, and the sun is shining through the leaves, casting dappled shadows and highlighting the natural beauty of the scene. The forest appears untouched and thriving, indicating a healthy and undisturbed environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a construction site with several damaged objects. There are multiple vehicles, including trucks and cars, parked or partially buried in the dirt. Some construction materials and equipment are scattered around, indicating possible damage or disorganization. The overall scene suggests ongoing construction work with some setbacks or accidents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an aerial view of a construction site with several buildings under construction. There are construction vehicles and materials visible, indicating ongoing work. The site is surrounded by dirt and some vehicles are parked nearby. The overall scene suggests a large-scale construction project in progress."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a healthy, snow-covered forest with trees coated in frost or snow. There is no indication of any damage to the environment or the trees. The area appears undisturbed and serene, with no signs of human activity or intervention.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a dense forest covered in a thick layer of snow and frost, indicating a cold winter season. The trees are heavily laden with snow, creating a serene and tranquil winter landscape. The sky is clear and bright, providing a beautiful contrast to the wintry scene."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage to the bridge in the image. The structure appears to be in good condition, with intact spans and metal railings. There are no indications of structural failure, accidents, or any external damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows an overhead view of a large, multi-lane bridge spanning over water. The bridge is made of metal with evenly spaced rails, and a car is visible on the right side. The surrounding water is calm, and the sunlight reflects off the surface, indicating a clear day."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the scene. The area appears clean and undamaged, with no signs of vandalism or accidents. The environment looks peaceful and well-maintained, with no immediate hazards or issues.",
+    "human_presence": "none",
+    "scene_analysis": "The scene shows a peaceful urban area with a cobblestone walkway and a few benches. The sun is shining brightly, casting long shadows and highlighting the surroundings. There are buildings and a covered structure in the background, and parked cars are visible. The overall atmosphere is calm and undisturbed."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a fireworks display over a beach or coastal area at night. The environment appears to be intact and undisturbed, with no signs of fire, destruction, or damage to property.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a vibrant fireworks display over a beach at night. The fireworks are exploding in the sky, creating a colorful spectacle. The dark background contrasts with the bright lights, making the fireworks the central focus. The event appears to be a celebration or special occasion, possibly a festival or holiday."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene shows a cityscape at night with fireworks being launched over the water. The city appears intact and undamaged, with no signs of destruction or emergency.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a nighttime cityscape with a waterfront and a pier illuminated by lights. Fireworks are being launched, creating a festive atmosphere. The city lights and reflections on the water create a vibrant and celebratory scene, likely part of a special event or gathering."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a car with six wheels, which is an unusual and odd-looking vehicle. There is no visible damage to the car, but the design is certainly unconventional. The surrounding environment, including the road and some puddles, appears undisturbed.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a modern, elongated car with six wheels, driving on a road surrounded by greenery. The car appears to be a prototype or concept vehicle, with a unique design and unusual number of wheels. The scene captures the vehicle in motion, with no visible signs of distress or damage."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The iconic Hollywood sign on the hillside appears intact and undamaged, with no cracks or missing letters. The surrounding area looks natural and undisturbed, with no apparent hazards or incidents.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the iconic Hollywood sign on a hillside in Los Angeles. The sign is prominently displayed with the word \"Hollywood\" written in large letters. There are radio towers visible in the background, indicating a busy urban area. The scene appears to be captured from a high angle, highlighting the sign and surroundings."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The area appears to be peaceful and undisturbed, with a railway bridge or viaduct running through a green, rural landscape. There are no indications of accidents, structural issues, or any form of damage to the environment or infrastructure.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a long railway viaduct running through a rural landscape. The surrounding area is lush with green fields and trees, and several houses are visible in the distance. The sky is partly cloudy, and the scene appears peaceful and undisturbed, with no signs of activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "The image shows a rural area with a sunset over a green, forested hill. There are no visible signs of damage to buildings, infrastructure, or the environment. The scene appears peaceful and undisturbed, with no immediate threats or incidents present.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a vibrant village nestled in a hilly, forested area. The sun is setting, casting a warm glow over the landscape. Buildings and open fields are visible, suggesting a mix of residential and recreational areas. The overall atmosphere is peaceful and serene, with the natural surroundings and sunset lighting creating a picturesque scene."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The bridge appears to be in good condition, and the surrounding environment looks undisturbed. The landscape consists of a hill with trees and a clear blue sky, suggesting a peaceful and undamaged natural setting.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a bridge spanning over a river or stream in a mountainous, rural landscape. The sky is clear and bright, and the sun is shining brightly. The surrounding area is sparse, with trees and hills visible in the background. There is no visible sign of human activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a peaceful landscape with trees, grass, and a hillside with colorful autumn foliage. The environment appears undisturbed and natural, with no signs of damage or human activity.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a serene autumn landscape with a lush green hillside, colorful trees, and a body of water. The sky is partly cloudy, and the sun is shining through the foliage, creating a peaceful and picturesque scene. The landscape is undisturbed, suggesting a calm and undisturbed natural environment."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene shows a boat with people engaged in water sports, likely wakeboarding or waterskiing, and the water appears calm and undisturbed. The environment looks safe and recreational, with no signs of damage or accidents.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a speedboat with people engaged in water sports, likely wakeboarding or waterskiing, being towed by a motorboat. The boat is moving quickly across the water, leaving a wake behind. The scene is captured from an aerial perspective, showing the excitement and energy of the activity."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible damaged objects in the image. The scene depicts a nighttime city waterfront with fireworks lighting up the sky. The city lights and fireworks display appear to be a celebration or event, not an incident of damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a nighttime cityscape with a vibrant fireworks display lighting up the sky above a waterfront. The city lights and reflections on the water create a festive atmosphere. The scene is captured from a high vantage point, possibly from a balcony or rooftop, with the text \"B. CHAMPAGNE\" visible."
+  },
+  {
+    "incident_class": "normal",
+    "damage_level": "none",
+    "damaged_objects": "There are no visible signs of damage in the image. The area appears to be a lush, green rice field with several small houses and thatched roofs. The landscape looks undisturbed and well-maintained, with no apparent harm to the environment or property.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a serene rural landscape with rice terraces and green fields. Several small houses are scattered across the terraces, and the area appears to be a peaceful farming community. The landscape is lush and undisturbed, with clear skies and no visible signs of distress or damage."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large industrial building that has suffered significant structural damage, with large sections of the building collapsed or destroyed. Debris and twisted metal are scattered around the site, indicating a major structural failure or explosion.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale destruction of a building, likely due to an explosion or structural failure. Debris, including broken walls and twisted metal, is scattered across the area. There are two large industrial structures nearby, possibly damaged by the incident. The scene suggests a significant industrial accident."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings, with most structures completely collapsed or heavily damaged. The area appears to be a war-ravaged urban landscape, indicating significant destruction and likely a recent conflict or attack.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale urban area with extensive destruction. Many buildings have suffered severe structural damage, with roofs and walls collapsed or heavily damaged. Debris is scattered throughout the scene, indicating a recent or ongoing conflict. The area appears to be in a state of post-war devastation, likely from a recent conflict."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings and infrastructure, with debris scattered throughout the area. The structures appear to be severely damaged or completely destroyed, indicating a significant disaster such as an earthquake or explosion.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale destruction of buildings and infrastructure, likely caused by a natural disaster or explosion. The structures are in a state of total devastation, with debris scattered across the area. The scene is predominantly black and white, emphasizing the scale of the destruction."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building that has suffered a significant collapse, with large amounts of concrete and debris scattered around. The structure appears to be in a state of total destruction, likely due to an earthquake or structural failure. Surrounding buildings and vegetation are undamaged.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a large-scale demolition or destruction of buildings, with significant amounts of concrete and debris scattered across the area. The destruction appears to be extensive, likely due to an earthquake or similar disaster. Surrounding structures and vegetation are undamaged, indicating a relatively safe environment."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a scene of significant destruction, with debris and rubble scattered around. Structures appear to be completely destroyed, and there is a large amount of debris, including broken materials and possibly firefighting foam. Emergency response equipment is also visible, indicating an ongoing rescue or recovery operation.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the aftermath of a building collapse, with large piles of debris and structural materials scattered around. A fire hose is spraying water over the debris, likely to prevent further collapse or fire. Emergency response equipment is visible, indicating ongoing rescue or recovery operations."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The roof of the building has collapsed, causing significant structural damage. The interior of the building is exposed, and debris is scattered across the area. There are no visible signs of fire, but the structural damage is severe enough to require immediate repair.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a severe structural collapse of a building, with significant portions of the roof and walls caved in. Debris is scattered across the ground, and the roof has partially caved in, exposing the interior. The surrounding area appears to be a parking lot with no visible damage to vehicles."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large area with significant destruction, including broken structures and debris. There are no clearly visible human beings in the scene, but the damage appears extensive, likely due to a natural disaster such as an earthquake. The surrounding vegetation is partially damaged, but there is no visible fire or flooding.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale destruction of buildings, with debris scattered across the area. The structures appear to have suffered severe structural failure, likely due to an earthquake or similar disaster. Surrounding vegetation is visible, providing a natural contrast to the devastation. The scene suggests significant damage and loss."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large pile of debris and ruins, indicating significant destruction. There are no clearly visible objects such as buildings or vehicles, but the area appears to be a site of structural failure or an accident. The surrounding vegetation is undisturbed, and the scene suggests a recent disaster or significant structural collapse.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large pile of debris and rubble, likely the remains of a collapsed building. Surrounding the site is greenery, including trees and bushes. The structure appears to be in a state of total destruction, with no clear signs of rescue or emergency response."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The building shown in the image appears to be severely damaged, with significant portions of the roof and walls collapsed or destroyed. The structure is surrounded by vegetation, and the damage is extensive, indicating a possible abandonment or historical site in a state of disrepair.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows an old, dilapidated building with a partially collapsed roof and significant structural damage. The walls and roof are in a state of disrepair, and debris is scattered around. The surrounding area is lush with green grass, and the structure appears to be isolated and abandoned."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the aftermath of a building collapse, with significant structural debris scattered around. The building appears to be in a state of total destruction, with most of its walls and floors caved in. There is no clear indication of any fire or explosion in the scene.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the aftermath of a building collapse, with extensive debris and structural remains scattered across the area. The collapse appears to have caused significant destruction, with broken walls and wooden beams visible. The scene is dark, indicating poor lighting or the photo was taken at dusk."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the aftermath of a fire incident, with significant structural damage visible. Debris and rubble are scattered throughout the scene, and a fire hose is being used to control the situation. The extent of the damage suggests a major incident, possibly involving a large building or warehouse.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows the aftermath of a fire incident, with significant structural damage visible. Large amounts of debris and rubble are scattered across the scene, and a fire hose is in operation, spraying water to control the situation. Emergency response equipment is present, indicating an ongoing rescue or recovery operation."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a major road collapse, with the road surface and infrastructure severely damaged. There are fallen signs, street posts, and possibly utility poles. The area appears to be a rural or remote location, and the damage is extensive, making it difficult for vehicles or pedestrians to access the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a severe road collapse, likely due to a landslide or similar geological event. The road is completely destroyed, with large sections of pavement and infrastructure scattered across the area. Surrounding infrastructure, including street lamps, is also damaged. The scene suggests a significant disaster impacting transportation."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building with significant structural damage, including a collapsed roof and broken walls. The surrounding area appears to be affected, as several adjacent buildings seem to be partially destroyed or in a state of disrepair. The damage is extensive, indicating a major incident such as an earthquake or structural failure.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a building with significant structural damage, particularly to the roof and walls. Debris is scattered across the site, indicating a recent collapse or structural failure. Surrounding buildings appear intact, but the central structure is severely compromised. The scene suggests a major structural incident."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building with significant structural damage, including collapsed walls and roofs. Many building materials, such as corrugated metal and concrete, are scattered and broken. The interior appears to be in a state of disarray, indicating severe destruction and likely a recent disaster or structural failure.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a building that has suffered a significant structural collapse. The roof and walls are heavily damaged, with debris scattered throughout. The interior appears to be in ruins, with some objects partially visible. The scene suggests a recent disaster, possibly an earthquake or explosion, causing extensive destruction."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The building in the image has suffered significant structural damage, with parts of its roof and walls collapsed or destroyed. Debris is scattered around the site, and the area appears to be in the aftermath of a destructive event, such as a tornado or explosion.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large building with significant structural damage, likely due to a tornado or similar disaster. The roof has caved in, and debris is scattered around the perimeter. The surrounding area appears to be a parking lot and nearby greenery, but the damage is extensive. Emergency response is not clearly visible."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a coastal area with significant structural damage to several buildings. Roofs and walls have collapsed, and debris is scattered across the shoreline. The damage appears to be extensive, likely due to a natural disaster such as a storm or earthquake.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a coastal area with significant structural collapse. Multiple buildings have suffered major damage, with roofs and walls caved in. Debris is scattered along the shoreline, indicating a recent disaster. The surrounding environment appears to be calm, with no immediate danger visible."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building collapse with significant structural damage. Multiple buildings and their interiors are visible, along with debris scattered throughout the scene. Emergency personnel are present, likely assessing the situation and searching for survivors. The damage appears extensive, affecting most of the structure.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large-scale structural collapse, likely due to an earthquake or similar disaster. Debris and broken materials are scattered across the scene, with significant portions of a building destroyed. Emergency personnel are visible, possibly involved in rescue or recovery operations. The area appears to be heavily damaged and unsafe."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "Multiple buildings have suffered severe structural damage, with large amounts of rubble and debris scattered across the scene. The destruction appears extensive, with significant destruction to both the roofs and walls of the buildings.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a large-scale destruction of buildings, likely due to an earthquake or similar disaster. Debris and rubble cover the area, with many people and rescue workers visible, possibly conducting search and rescue operations. The scene shows significant structural damage and a high level of human activity in response to the disaster."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The house shown in the image has suffered significant structural damage. The roof has caved in, and the walls have been destroyed, leaving the interior in ruins. Furniture and household items are scattered and broken, indicating a total loss of property. The surrounding area appears to be affected by the destruction.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential house severely damaged by a tornado. The roof has caved in, and significant structural destruction is visible throughout the building. Furniture and household items are scattered and broken, with debris on the ground. The surrounding area appears to be a grassy field, and the damage is extensive."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings, with most structures reduced to rubble. There are no visible signs of fire or water damage. The area appears to be a disaster site, possibly due to an earthquake or similar event.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a severe destruction scene, likely caused by an earthquake or similar disaster. Multiple buildings are heavily damaged, with debris scattered everywhere. Many people are visible in the area, possibly survivors or rescue workers, indicating ongoing search and rescue operations. The overall environment is chaotic and unsafe."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building that has suffered a significant structural collapse. Multiple floors have caved in, and debris is scattered throughout the site. Emergency vehicles and personnel are present, indicating an ongoing rescue or recovery operation. The surrounding area appears to be affected by the collapse, with significant structural damage visible in the vicinity.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale building collapse, with multiple floors and sections of the structure severely damaged or destroyed. Emergency vehicles and personnel are present, likely involved in rescue or recovery operations. The surrounding area is active with emergency vehicles and cars, indicating ongoing response efforts."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The roof of the building has collapsed, causing significant structural damage. There is debris scattered around the area, and the interior appears to be exposed. No people are visible in the image, but the damage is severe enough to require emergency response.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a building with significant structural damage, likely due to an explosion or collapse. The roof has caved in, and debris is scattered around the structure. There are people visible on the rooftop, possibly rescue workers or bystanders, indicating ongoing emergency response. The surrounding area appears to be a busy urban street."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a collapsed section of a bridge or overpass, with significant structural damage visible. Surrounding buildings appear undamaged, but the collapse has caused major disruption and likely property damage. Emergency personnel are present at the scene, indicating an ongoing response to the incident.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a significant structural collapse of a bridge or part of a building, with debris scattered across the street. Emergency personnel are present, likely responding to the incident. Surrounding buildings appear undamaged, and the scene suggests a recent incident with emergency response underway."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building with a significant structural collapse, where the roof has caved in and debris is scattered around. The damage appears extensive, affecting multiple floors. Nearby structures are also affected, indicating a major structural failure in the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant structural collapse in a building, with large portions of the roof and walls caved in. Debris is scattered around the site, indicating a recent or ongoing disaster. Surrounding buildings appear undamaged, but the central structure is severely compromised."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building that has suffered significant structural damage, with debris and rubble covering the rooftop. The building appears to be in a state of total collapse, with broken walls and structural elements visible. There are no visible signs of fire or active destruction, but the damage is extensive and severe.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a building that has suffered a major structural failure, with debris and rubble scattered across the site. The building appears to be in a state of total collapse, with most of its walls and roof destroyed. Surrounding vegetation is visible, but the debris is clearly visible in the foreground."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The building shown in the image appears to be severely damaged, with a significant portion of the roof missing and structural elements destroyed. The surrounding area is overgrown with vegetation, and the property is surrounded by trees and grass. There are no visible signs of human activity or intervention in the scene.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows an abandoned building with a partially collapsed roof and significant structural damage. Surrounding the structure are overgrown vegetation and trees, indicating a rural or semi-rural setting. There is no visible sign of human activity, and the property appears to be in a state of disrepair."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings and infrastructure, with debris scattered across the site. The remains of structures, including what appears to be a factory or industrial facility, are visible. The damage is extensive, indicating a significant incident such as an explosion or structural failure.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale destruction at an industrial site, with significant structural collapse and debris scattered across the area. Heavy machinery and equipment are present, possibly involved in rescue or debris removal. The site appears to be a hazardous industrial area, likely after a major incident or disaster."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building collapse with significant structural damage. Large sections of metal panels and building materials are scattered, and a ladder is being used by a firefighter. The debris and damaged materials indicate a severe structural failure, possibly due to an explosion or structural failure.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a building collapse with significant structural debris scattered on the ground. Emergency responders, including a firefighter on a ladder, are present, likely assessing the situation. The ladder is being used by a firefighter to access the upper floors, indicating an ongoing rescue operation."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a collapsed building in an urban area, with significant structural damage visible. Surrounding buildings appear undamaged, but the collapsed building has caused a major incident. Emergency response teams and many people are present, indicating an ongoing rescue or recovery operation.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a major collapse of a multi-story building in an urban area. The structure has suffered a significant earthquake, resulting in extensive debris. Many people are gathered around the site, possibly involved in rescue or recovery efforts. Surrounding buildings appear intact, but the collapsed structure is highly destructive."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the remains of a large building that has suffered a significant structural collapse. Debris is scattered around the site, and the building is in a state of total destruction. There are also construction vehicles present, possibly used for rescue or debris removal.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the aftermath of a building collapse, with large sections of the structure reduced to rubble. Debris is scattered around, and heavy machinery is present, likely for rescue or debris removal. The area appears to be a demolition or cleanup site, with significant structural damage visible."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows extensive destruction of buildings and infrastructure, with debris scattered everywhere. Many structures have collapsed or suffered severe damage, indicating a major disaster such as an earthquake. The area appears to be a densely built-up urban region with significant property loss and structural damage.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a large-scale destruction of residential buildings, likely due to an earthquake or similar disaster. The structures are heavily damaged, with debris scattered everywhere. Many roofs have collapsed or caved in, and the area appears to be in ruins. Vegetation is visible in the background."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings, with most structures reduced to rubble and debris scattered across the area. The roofs and walls of the buildings have been severely damaged or collapsed, indicating a significant earthquake or similar disaster.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale building collapse, with extensive structural damage and debris scattered across the area. Many buildings have suffered severe destruction, with roofs and walls caved in. The debris is widespread, indicating a significant disaster. There are no visible signs of people in the immediate debris."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale destruction of buildings, with significant structural damage evident. Debris and rubble are scattered across the area, indicating a recent earthquake or similar disaster. The buildings appear to be heavily compromised, with parts of the roofs and walls collapsed or severely damaged.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a severe building collapse, with large amounts of rubble and debris scattered across the area. Structures have suffered significant damage, with parts of the buildings tilted and destroyed. Heavy machinery is present, possibly for rescue or debris removal. The surrounding buildings appear mostly intact, but the central area is the most affected."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a scene of severe destruction, with debris, broken furniture, and various household items scattered throughout the area. The structural integrity of the building appears compromised, and there is significant damage to both the interior and exterior surfaces.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a scene of severe destruction, likely from an earthquake or structural failure. The area is covered with rubble and debris, including broken furniture and scattered household items. The damage appears extensive, with significant structural failure visible, indicating a high level of devastation."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the aftermath of a building collapse, with significant debris and structural remains. Emergency response equipment is present, and a vehicle is nearby. The damage appears extensive, affecting multiple floors and parts of the building.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale structural collapse, with debris scattered everywhere. Emergency response is visible, with a fire hose being sprayed, likely to prevent further damage. Nearby vehicles are parked, and a building adjacent to the collapse shows signs of structural failure. The scene suggests a significant incident with potential risks."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building with significant structural damage, including collapsed roofs and walls. Debris is scattered throughout the site, indicating a recent or severe incident such as a fire or explosion. The damage appears extensive, affecting multiple floors and parts of the building.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large industrial or warehouse facility with significant structural damage. The roof has caved in, and debris is scattered across the site. Several large containers and machinery are partially destroyed or missing parts. The damage appears extensive, likely due to a recent disaster or explosion."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the aftermath of a building demolition or destruction. Large amounts of structural materials, such as beams and concrete, are scattered and broken, indicating significant damage to the building. There are also piles of debris, suggesting a recent or ongoing demolition.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows the aftermath of a building demolition or destruction. Large amounts of debris, including wooden planks and concrete, are scattered across the site. Heavy machinery is present, likely for cleanup or further demolition. The destruction appears significant, with the structure almost entirely collapsed."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a collapsed building with debris scattered around. There is a red vehicle that appears to have been involved in the collapse, and several people in rescue gear are present, likely involved in search and rescue operations. The structural damage is extensive, affecting multiple floors of the building.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a severe building collapse, with multiple structures reduced to rubble. Rescue workers in protective gear are actively engaged in search and rescue operations. A vehicle is involved in the collapse, possibly hindering rescue efforts. The scene is chaotic and dangerous, with significant structural damage evident."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the remains of a large building that has suffered significant structural damage. Debris and broken sections are visible, indicating a recent or ongoing disaster. There is smoke in the background, possibly from the fire that caused the destruction. The damage appears extensive, affecting multiple floors and large sections of the building.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the aftermath of a major structural collapse, likely due to an explosion or fire. Multiple buildings have suffered significant damage, with debris scattered across the scene. One building has a visible hand pointing to the destruction. The smoke in the background indicates recent or ongoing damage."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "Multiple apartment buildings have suffered severe structural damage, with some completely collapsed and others tilted at an extreme angle. The destruction appears extensive, indicating a significant incident such as an earthquake or structural failure.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale demolition of multiple apartment buildings at night. The structures have been severely damaged, with debris scattered across the scene. Emergency response is visible, likely involved in rescue or cleanup operations. The surrounding area appears to be a commercial or urban setting with visible signs of destruction."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the destruction of a large building, with significant structural damage visible. The building has suffered major collapse, with large portions of the facade and internal framework destroyed. Debris is scattered throughout the site, and there is smoke rising from the rubble, indicating recent or ongoing destruction.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows the aftermath of a major building collapse, with extensive structural damage visible. Large portions of the building, including the facade and internal framework, have crumbled. Debris is scattered everywhere, and smoke rises from the site, indicating recent destruction. The scene is chaotic and severe."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The main structure of the cathedral, particularly the roof, appears to be severely damaged. There is significant destruction visible, with parts of the roof missing or charred. This damage is likely due to a fire incident, as the scaffolding surrounding the site is still up, but the structure is in a state of recovery and restoration.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large cathedral or historical building under construction, with significant damage visible on the roof. Emergency response equipment is present, indicating ongoing rescue or restoration efforts. A crowd of people is visible on the riverbank, possibly observing the work. The structure is surrounded by scaffolding and metal, suggesting a controlled construction site."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building that has suffered a major structural collapse, with debris scattered everywhere. The building has suffered extensive damage, likely due to an earthquake or similar disaster. The surrounding area appears to be affected, with many structures partially or completely destroyed.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a large-scale destruction of multiple buildings, likely due to an earthquake or similar disaster. Debris and rubble cover the area, with roofs and walls collapsed. The cityscape is visible in the background, and the destruction appears extensive, affecting a large urban area."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows extensive destruction of multiple buildings, with most of them heavily damaged or completely collapsed. The debris and rubble indicate a severe structural failure, likely due to an earthquake or similar disaster. The area appears to be in the aftermath of a significant incident.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a severe destruction of buildings, likely due to an earthquake or similar disaster. The structures are heavily damaged, with roofs and walls collapsed or caved in. Debris is scattered across the area, indicating significant structural failure. The scene shows widespread devastation, with no visible signs of rescue or recovery efforts."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows significant structural damage to buildings, with large amounts of debris and broken walls visible. The roofs and walls appear to be partially collapsed or destroyed, indicating a recent structural failure or disaster, such as an earthquake.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows the aftermath of a building collapse, with significant structural damage and debris scattered across the area. The roof and walls have caved in, and there are broken windows and doors. Nearby structures appear partially affected, indicating a recent disaster. The scene is chaotic and unsafe."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with significant destruction. Many buildings have collapsed or suffered structural damage, and debris is scattered throughout the scene. There are also several vehicles present, possibly involved in the destruction. The overall environment appears to be in a state of emergency or aftermath.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant destruction. Many buildings have collapsed or suffered structural damage, and debris is scattered throughout the scene. The area appears to have been affected by a natural disaster or explosion, causing extensive property loss and likely displacing residents."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows significant destruction to multiple buildings, with large amounts of rubble and debris scattered around. Structures have suffered severe damage, likely due to an earthquake or similar disaster. There are also some people visible in the scene, possibly involved in rescue or recovery efforts.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a severe building collapse, likely due to an earthquake or structural failure. Debris is scattered across the area, with significant structural damage visible. Several buildings have caved in, and rescue workers are present, indicating ongoing search and rescue operations. The scene suggests a high level of destruction and emergency response."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows several buildings with collapsed roofs and significant structural damage. Debris is scattered across the scene, indicating a severe destruction event, likely an earthquake or similar disaster. The roofs and walls of the buildings are heavily damaged, and some objects are missing or broken.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a severe destruction of buildings, likely due to an earthquake or similar disaster. Roofs and walls have collapsed, leaving debris scattered across the area. The structures appear to be heavily damaged, with significant structural failure visible. There is no visible human presence in the scene."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows the aftermath of a building collapse, with debris scattered everywhere. Heavy machinery, likely a fire truck with a ladder, is spraying water to control the fire and possibly clear the wreckage. The structural damage is extensive, indicating a severe incident such as a fire or explosion.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a large-scale fire incident with extensive debris and structural remains. A fire truck is actively spraying water to control the blaze, while a ladder is being lowered. The scene shows significant destruction, likely from a high-rise building collapse, with heavy equipment being used for firefighting."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large area with significant destruction, including debris, broken building materials, and structural remains. The destruction appears to be caused by a building collapse, possibly due to an earthquake or structural failure. The surrounding area is covered with rubble, indicating severe damage to the structures nearby.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale destruction of buildings, with debris and rubble scattered across the area. The structures appear to have suffered severe structural failure, possibly due to an earthquake or similar disaster. Surrounding trees and a building are visible, but the main focus is on the destruction in the foreground."
+  },
+  {
+    "incident_class": "collapsed_building",
+    "damage_level": "high",
+    "damaged_objects": "The image shows several buildings that have suffered significant destruction, likely due to an explosion or disaster. Roofs are missing, walls are broken, and structural elements are scattered throughout the scene. The debris and rubble indicate a major incident has occurred, causing extensive damage to the area.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a scene of severe destruction, with multiple buildings reduced to rubble and debris scattered across the area. The structures appear to be heavily damaged or completely collapsed, indicating a significant event or disaster. There are no visible signs of human activity, suggesting either evacuation or abandonment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The building appears to be severely damaged, with significant smoke and fire visible. The roof of the building is caved in, and there is likely structural damage. Surrounding structures and fields are affected by the smoke and fire.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large building engulfed in thick smoke, indicating an active fire incident. Emergency responders are present, likely working to control the blaze. Surrounding structures and fields appear unaffected, but the main building is the focal point of the emergency response."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows a large plume of smoke rising from a building, indicating an incident such as a fire. The surrounding buildings appear undamaged, but the smoke suggests potential damage to the structure being burned. Emergency vehicles are present, indicating an active response to the incident.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large plume of smoke rising from a building, possibly a barn or storage facility. The surrounding area includes residential buildings and green spaces. Emergency vehicles are present, indicating an ongoing response to the incident. The scene appears to be in a rural or semi-urban environment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a forested area. The fire is spreading rapidly, consuming trees and vegetation. The damage to the environment is significant, with large patches of land visibly affected by the flames. There is no visible human presence in the image, but the area is clearly threatened by the ongoing fire.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large wildfire spreading across a forested area. Thick smoke and flames are visible, indicating intense burning. The fire is widespread, with large plumes of smoke rising into the sky. The landscape is heavily impacted, and the fire appears to be consuming a significant portion of the forest."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large plume of smoke rising from a building, indicating a possible fire incident. The surrounding buildings appear undamaged, but the smoke suggests significant property damage may have occurred inside the building. Emergency response teams may be present to assess and respond to the situation.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large plume of smoke rising from a building in an urban area, likely caused by a fire. The smoke is thick and widespread, indicating a significant incident. Surrounding buildings are intact, but the smoke is spreading, suggesting a potential risk to nearby structures."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire spreading across a hilly area at night. The fire is causing significant damage to the landscape, with large patches of vegetation and possibly structures nearby. The intensity of the flames and smoke indicates a severe and destructive fire event.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire spreading across a hilly area at night. Bright flames and heavy smoke are visible, indicating an intense fire. The surrounding landscape is ablaze, with no visible human activity. The scene is dramatic and dangerous, with the fire threatening to consume everything in its path."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a woodworking or industrial area with smoke rising from several buildings and stacks of wood. There is visible damage to the wooden structures, likely due to the industrial processes involved. The presence of smoke suggests that the materials may be undergoing treatment or processing, which can be damaging to the wood.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large industrial area with smoke rising from several buildings, indicating industrial processes in progress. The site is surrounded by a forested area, and large stacks of wood are visible, likely for processing or storage. Heavy machinery is present, suggesting heavy equipment is being used in the facility."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a building with significant smoke and fire damage. The roof appears to be partially destroyed, and firefighting efforts are underway. The surrounding buildings seem unaffected, but the fire in the central building indicates a potential risk of further spread if not controlled.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large building engulfed in flames, with thick smoke billowing upwards. Firefighters are actively working to control the blaze, spraying water from a hose to the building. The surrounding buildings appear to be at risk, and emergency response is underway in a city environment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The building is engulfed in flames, with significant portions of the structure burning intensely. The fire appears to have caused severe structural damage, particularly to the walls and roof. There is no visible firefighting effort underway, and the situation looks dangerous and destructive.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a building engulfed in flames, with thick smoke rising from the structure. The fire appears intense, spreading across the walls and roof. Emergency vehicles are present, likely responding to the emergency. The scene suggests a serious fire incident with significant damage to the building."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building that has suffered significant damage, with parts of the roof and walls visibly destroyed. There is a fire present, with thick black smoke rising from the structure. Nearby structures and infrastructure appear to be affected, indicating a major incident with potential property damage.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large building engulfed in flames, with thick black smoke billowing upwards. Emergency vehicles are present, indicating an ongoing response. The surrounding area appears to be a rural or semi-rural location with nearby structures and train tracks visible. The fire is severe and destructive."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest fire with visible flames and significant smoke, indicating damage to the trees and vegetation. The fire is spreading rapidly, causing destruction to the forest area. No human objects or structures are visible in the image.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire burning through a dense forest area. Thick smoke is rising from the flames, indicating an intense and widespread fire. The fire is consuming a significant portion of the forest, with no visible human intervention or firefighting efforts."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest fire burning through the trees and vegetation. The fire is causing significant damage to the forest ecosystem, with many trees burning and smoke rising into the air. The fire is likely causing destruction to the natural habitat and wildlife in the area.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire burning through a forested area at night. Bright flames and intense heat are visible, consuming the trees and vegetation. The fire is spreading across a wide area, indicating a widespread and uncontrolled blaze. The darkness and smoke suggest the fire is in a remote location."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire consuming vegetation and possibly structures nearby. The fire is intense and widespread, indicating significant damage to the environment and possibly nearby property. There are no visible signs of human activity in the immediate vicinity of the fire.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large wildfire consuming vegetation and possibly trees. The fire is intense and widespread, with visible flames and smoke rising into the sky. The scene is illuminated by the glow of the flames, creating a dramatic and dangerous environment. There are no visible humans or animals in the image."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large industrial or warehouse building engulfed in thick black smoke, indicating a fire incident. The fire appears to have caused significant damage to the structure, with flames visible on the roof and upper floors. The surrounding area seems to be evacuated or deserted due to the severity of the fire.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large industrial building engulfed in a significant fire, with thick black smoke billowing upwards. The fire appears to be intense, causing extensive damage to the structure. Surrounding buildings are also affected, indicating a widespread emergency. Emergency response vehicles are present, suggesting an active firefighting operation."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The fire appears to be burning a small area near the sidewalk and some nearby plants or shrubs. There are no visible signs of significant damage to nearby buildings or infrastructure. The fire is contained to a limited space, and no immediate danger is evident.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a fire burning on a sidewalk, with flames visible and consuming a small area. The fire appears to be contained to a single spot, possibly a discarded item. The surrounding area is well-lit, and there are no visible signs of panic or evacuation."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire burning across a field, with thick smoke rising into the air. There are no visible objects directly damaged, but the fire could potentially threaten nearby vegetation, wildlife, or structures if it spreads. The presence of heavy smoke indicates that the fire is intense and could cause significant environmental and property damage.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire consuming a patch of land, with thick smoke rising into the air. The fire is intense, with visible flames and heavy smoke, indicating a significant blaze. The surrounding area appears to be at risk, and emergency response may be needed to contain the fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a forested area. Trees and vegetation are being severely damaged by the intense flames and smoke. The fire appears to be spreading rapidly, causing significant destruction to the natural environment.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire consuming a forested area. Intense flames and thick smoke dominate the scene, indicating a widespread and severe fire. The fire appears to be spreading rapidly, with significant damage to the trees visible. The smoke obscures much of the background, making the fire the central focus."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The building is engulfed in a large fire, with intense flames and thick black smoke visible. The structure appears to be severely damaged, likely due to the fire. Nearby objects, such as vehicles and possibly outdoor furniture, may also be affected by the blaze.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large building engulfed in flames, with thick black smoke billowing upwards. The fire appears intense, likely causing significant damage to the structure. Surrounding areas are covered with dust and debris, and a truck is present in the background, possibly emergency response equipment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a grassy field. The fire is spreading rapidly, consuming vegetation and possibly causing damage to the environment. There are no visible buildings or structures, but the fire is causing significant destruction to the natural landscape.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a large wildfire spreading across a grassy field. Thick smoke rises from the burning area, and flames are visible, indicating active burning. The fire appears to be consuming vegetation and possibly soil. No humans or vehicles are visible in the scene, and the area looks threatened by the spreading fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a field fire with large plumes of smoke rising into the air. The fire appears to be spreading across the grassy area, potentially damaging the vegetation and the environment. There are no visible buildings or structures directly affected by the fire, but the surrounding area could be at risk if the fire continues to spread.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire spreading across a grassy field near a road. Thick smoke rises from the flames, indicating an active fire. The road is visible in the foreground, and the surrounding area appears to be at risk. Emergency response may be required to control the fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building with multiple fires burning on its roof and possibly inside. Debris and materials are visible, indicating structural damage. Nearby containers and structures may also be affected by the fire.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large-scale fire engulfing a building, with thick black smoke rising into the air. Several structures are burning, and flames are visible throughout the scene. Debris is scattered, and emergency response vehicles are present, indicating an active emergency response."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows several buildings with significant fire damage. The roofs and walls appear to be partially destroyed or charred, indicating a severe fire incident. Emergency vehicles are present, likely responding to the emergency. The surrounding area is a residential or urban neighborhood with extensive smoke, making the scene hazardous and chaotic.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant damage, including several buildings engulfed in flames and thick smoke. Emergency vehicles are present, likely responding to the fire. The aerial perspective provides a comprehensive view of the destruction, with some structures already burned and others in the early stages of fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a grassland or field area with a fire burning through the vegetation. The fire is causing significant damage to the grass and the ground, with visible flames and smoke. No structures or man-made objects are present in the scene, indicating that the primary damage is to the natural environment.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a grassland area with a visible fire burning through the vegetation. The fire is intense, with visible flames and smoke rising into the air. The fire appears to be spreading across the field, indicating a wildfire or controlled burn. The surrounding area is at risk."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire burning across a grassy area near a power line tower. The fire is causing significant damage to the vegetation and possibly to the power lines. The fire is spreading rapidly, indicating a dangerous situation that may escalate if not controlled soon.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a wildfire spreading across a grassy area near a power line tower. Large flames and thick smoke are visible, indicating an active fire. The sky is partly cloudy, and the scene is set in a rural or semi-rural environment, with no visible urban structures."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a fire spreading across a field of dry grass and vegetation, with a significant portion of the ground burning. The fire is causing damage to the natural environment, likely destroying plants and the ground cover. No human objects or structures are visible in the scene.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a wildfire spreading across a field of dry grass, with visible flames and smoke. The fire is burning along the edge of the field, threatening to consume more vegetation. The ground appears to be a mix of grass and burning material, indicating a rapidly spreading fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest area with significant smoke or fire, indicating potential damage to the trees and vegetation. The fire appears to be spreading, causing environmental harm. No visible human activity or structures are present in the scene.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a large forest fire with significant smoke plumes rising into the air. The fire is spreading across a dense area of trees, and the smoke covers a large portion of the image, indicating a widespread and intense blaze. No humans or animals are visible in the scene."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with smoke rising from several homes, indicating a fire incident. The fire appears to have caused significant damage to at least one building. The surrounding environment is also affected by the smoke, making visibility and safety concerns higher.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a residential area with significant smoke rising from several homes, indicating an emergency or fire incident. The fire appears to be spreading, with flames visible in multiple locations. The surrounding houses are surrounded by smoke, making it difficult to see details. Emergency response is likely underway."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The roof of a building is burning, and thick smoke is rising from the structure. Emergency vehicles are present, indicating an ongoing fire incident. The surrounding area appears to be a residential or commercial neighborhood, and there is potential damage to the building and its contents.",
+    "human_presence": "visible",
+    "scene_analysis": "The image depicts a large fire incident on the roof of a building, with thick smoke billowing into the air. Emergency vehicles, including fire trucks and cars, are present on the scene, indicating an active response. The surrounding area appears to be a residential or commercial neighborhood with active emergency response."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire burning through vegetation or brush, with significant smoke and flames visible. No human-made objects are clearly visible, but the damage to the natural environment is substantial, indicating potential destruction of plant life and habitat.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large fire burning through vegetation, producing thick smoke. The fire appears intense, with visible flames and significant smoke obscuring the surroundings. The scene suggests a wildfire, and the smoke indicates the severity and spread of the fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a forest fire burning through a wooded area near a hillside. Trees and vegetation are being severely damaged by the flames, with fire spreading rapidly. The fire appears to be causing significant destruction to the natural environment, impacting wildlife and potentially nearby structures.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a wildfire burning through a forested area near a mountain range. The flames are intense, with trees visibly burning and smoke rising. The fire appears to be spreading rapidly, threatening nearby structures. The sky is partly cloudy, and the landscape is a mix of vegetation and distant mountains."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The house is surrounded by a large wildfire, with intense flames and thick smoke rising from it. The fire appears to be causing significant damage to the structure, likely to the point of destruction. The vegetation around the house is also at risk.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a house surrounded by vegetation and a wildfire approaching. Thick smoke and flames are visible, indicating an active fire. The house is located near the edge of the blaze, and the fire is getting closer, posing a risk to the structure. Emergency response may be needed."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large industrial area with significant black smoke rising from several buildings. The smoke appears to be thick and dense, indicating a possible fire incident. The damaged objects could be the roofs, walls, or internal structures of the buildings. Emergency response vehicles are present, suggesting that emergency services are on site.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large industrial area with thick black smoke billowing from several buildings, indicating a fire. The fire appears to be spreading, affecting multiple structures. Surrounding buildings are intact, but the affected ones are in danger. Emergency response vehicles are present, suggesting an active emergency response."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The building is experiencing a fire, and thick black smoke is rising from it. The fire appears to have caused significant damage to the structure, with flames visible on the roof. Emergency vehicles are present, indicating an ongoing response to the emergency.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large fire engulfing a building in an urban area. Thick black smoke is rising from the structure, and firefighting crews are actively working to control the blaze. Emergency vehicles are present, and a crowd has gathered nearby, possibly for evacuation or observation."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a residential area with extensive fire damage. Many homes are engulfed in flames, and the fire has spread across multiple properties. Emergency vehicles are present, indicating an ongoing response to the emergency. The damage appears severe, affecting multiple houses and possibly causing structural loss.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a residential area engulfed in flames, with several homes burning intensely. Emergency vehicles are present, indicating an ongoing fire response. The street is lined with emergency vehicles, and the fire appears to be spreading rapidly, posing a significant threat to property and safety."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a field with a fire burning along a dry, grassy area. The fire is spreading across the field, and smoke is rising from the burning area. There are no visible signs of damage to buildings or infrastructure, but the vegetation is at risk of being severely burned if the fire continues to spread.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a wildfire spreading across a grassy field. Thick smoke rises from the flames, indicating an active fire. The fire line is clearly visible, with the flames consuming the dry vegetation. The scene suggests a significant environmental threat, and emergency response may be required."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The building is engulfed in flames and smoke, indicating significant structural damage. The roof and upper floors appear to be burning, and the fire is intense. No people are visible in the image, but the damage to the building is severe and likely requires emergency response and intervention.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large building engulfed in flames, with thick smoke billowing upwards. The fire appears to be intense, threatening to consume the structure entirely. Emergency vehicles are present, indicating an ongoing response. The scene is dangerous and requires immediate attention to prevent further damage."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large building engulfed in flames, with thick black smoke rising into the air. The fire appears to have caused significant damage to the structure, likely affecting multiple floors. Nearby buildings and possibly surrounding infrastructure are also at risk. Emergency vehicles are present, indicating an ongoing response to the emergency.",
+    "human_presence": "visible",
+    "scene_analysis": "The image shows a large fire engulfing a building in an urban area. Thick smoke is rising from the burning structure, and flames are intense and widespread. Emergency vehicles are present, indicating an active response. Surrounding buildings appear unaffected, and there are many people in the vicinity, possibly bystanders or emergency responders."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a dense forest. The fire has caused significant damage to the trees and vegetation, with many trees engulfed in flames. The smoke from the fire obscures the view, but the destruction is clearly visible in the image.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire burning through a dense forest. Flames and smoke are widespread, consuming trees and vegetation. The fire is intense, with no visible signs of intervention. The scene is dark and dramatic, emphasizing the destructive nature of the fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire with intense flames and heavy smoke, likely caused by a structure or vegetation burning. The damage appears significant, with a large area engulfed in flames. No humans are visible in the scene, but the situation looks dangerous and destructive.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large fire engulfing a forested area, with intense flames and thick smoke rising into the air. The fire appears to be spreading rapidly, consuming vegetation and trees. The scene is dramatic and dangerous, with the fire dominating most of the image and no humans or vehicles visible."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a grassy area with a significant fire burning through the dry vegetation. The fire is spreading rapidly, causing damage to the grass and possibly nearby plants or structures. The fire line is clearly visible, indicating the intensity and spread of the flames.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a wildfire spreading across a grassy area, with visible flames and smoke. The fire is burning the dry grass, and the edge of the fire appears to be encroaching on the surrounding vegetation. The scene suggests a wildfire in a rural or natural environment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire engulfing a residential area, with several houses and structures visibly damaged or destroyed. The fire appears to be spreading rapidly, causing significant destruction to the property.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale fire engulfing a residential area. Multiple houses are engulfed in flames, with heavy smoke rising into the air. The fire appears to be spreading rapidly, causing significant destruction to the structures. Emergency response is likely underway, but the extent of damage is extensive."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a forested area. The fire is causing significant damage to the vegetation, trees, and possibly the undergrowth. The smoke plume is thick and dark, indicating the intensity of the blaze. No visible human objects or structures are present in the immediate vicinity of the fire.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire burning through a forested area. Thick black smoke is rising from the flames, indicating intense burning. The fire is spreading across the landscape, consuming vegetation and trees. The scene is captured from a high vantage point, and a finger is pointing to the fire."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire with significant flames and smoke, indicating severe damage to a building or urban area. The fire appears to have caused extensive destruction, likely to the structure and possibly nearby buildings.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a significant explosion or fire in a densely built urban area. Thick smoke is rising from the center, while a bright flame is visible, indicating a large and intense incident. The surrounding buildings appear to be at risk or already affected, but no immediate evacuation is visible."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire spreading across a forested area. The fire appears to be causing significant damage to the trees and vegetation, with thick smoke rising into the sky. There are no visible buildings or structures directly affected, but the fire could potentially reach nearby areas if not contained.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large wildfire spreading across a forested area. Thick smoke is visible, indicating an active and intense blaze. The fire is located near a residential area, as suggested by the presence of buildings in the background. Emergency response may be underway to contain the blaze."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large fire burning through a pile of debris or wood, causing significant destruction. The fire appears to have damaged or destroyed several wooden structures or objects, likely resulting in environmental and property damage.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale fire with intense flames and heavy smoke, consuming a significant amount of debris and materials. The fire appears to be spreading rapidly across a road, posing a serious threat to nearby infrastructure. Emergency response may be required to control the situation and prevent further damage."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale forest fire with extensive flames and thick smoke. The fire has caused significant damage to the trees and vegetation, likely leading to the destruction of the forest ecosystem. No human structures or property are visible in the scene.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large-scale forest fire with extensive flames and thick smoke rising into the sky. The fire is consuming a vast area of trees, indicating a severe wildfire. The intensity of the flames and smoke suggests a high level of destruction to the forest ecosystem."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a wildfire burning through a grassy area. The fire is causing significant damage to the vegetation, with flames and smoke visible throughout the scene. No human-made objects or structures are directly affected, but the fire could potentially spread to nearby areas if not controlled.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a wildfire burning through a grassy area. Intense flames and thick smoke are visible, indicating a significant fire event. The fire is spreading across the landscape, with no visible barriers to contain it. The smoke obscures the view, making it difficult to assess the extent of the blaze."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large wildfire burning through a forested area. The fire is spreading rapidly, consuming a significant portion of the forest and causing extensive damage to the vegetation. The smoke plume indicates a severe and uncontrolled fire, posing a threat to the environment and potentially nearby communities.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a large wildfire spreading across a forested area. Thick smoke rises from the burning vegetation, indicating an intense fire. The fire is consuming a significant portion of the forest, with flames visible along a wide line. The situation appears dangerous and requires immediate intervention."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a wildfire burning through a forested area. Trees and vegetation are being severely damaged by the intense flames and smoke. The fire appears to be spreading rapidly, causing significant destruction to the natural environment.",
+    "human_presence": "none",
+    "scene_analysis": "The image depicts a large wildfire consuming a forested area. Bright sunlight peeks through the smoke, creating a dramatic contrast. Flames and thick smoke dominate the scene, indicating a severe and uncontrolled fire. The fire appears to be spreading rapidly, posing a significant threat to the environment."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows large plumes of smoke and fire, likely caused by a wildfire, spreading across a large area. The damage to the environment is significant, with large sections of land covered in smoke and visible flames. The situation appears to be severe and widespread, indicating significant environmental impact.",
+    "human_presence": "none",
+    "scene_analysis": "The image shows a large plume of smoke rising from a forested area, likely caused by a wildfire. The smoke is widespread, indicating a significant fire event. The aerial perspective provides a comprehensive view of the fire spreading across the landscape, with no visible land or structures."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "medium",
+    "damaged_objects": "The image shows smoke rising from a building, indicating an incident such as a fire. The fire appears to have caused damage to the building, as the smoke is thick and widespread. There are no visible signs of fire elsewhere in the building, but the damage is significant enough to warrant concern.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image shows a large plume of smoke rising from a building in an urban area. The smoke is thick and dark, indicating a significant fire incident. Surrounding buildings appear unaffected, but the smoke is spreading, suggesting an emergency situation. Emergency response may be underway."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a fire incident with large black smoke billowing from a building, indicating significant damage. Nearby structures and materials appear to be affected, possibly causing further destruction. There are multiple vehicles and industrial equipment present in the area, but no immediate harm is visible.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large industrial area with thick black smoke rising from a building, indicating a significant fire. Multiple vehicles and buildings are surrounded by debris, and the fire appears to be spreading. Emergency vehicles are present, suggesting an active response to the incident. The overall scene is chaotic and hazardous."
+  },
+  {
+    "incident_class": "fire",
+    "damage_level": "high",
+    "damaged_objects": "The image shows a large-scale fire engulfing a densely built area, likely a village or a slum with many structures. The fire has caused significant destruction, with many buildings burning and smoke rising high into the air. The damage appears extensive, affecting a large number of structures and possibly causing severe loss and displacement.",
+    "human_presence": "uncertain",
+    "scene_analysis": "The image depicts a large-scale fire engulfing a densely built area, likely a village or small settlements. The fire is intense and widespread, with thick smoke rising into the air. The surrounding structures are burning, indicating a severe and uncontrolled fire. Emergency response is not visible, suggesting an ongoing emergency situation."
+  }
+]

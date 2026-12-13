@@ -159,7 +159,7 @@ def discover_vision_modules(verbose: bool = True) -> List[str]:
 
     config = AutoConfig.from_pretrained(MODEL_ID, revision=MD_REVISION, trust_remote_code=True)
     with init_empty_weights():
-        skeleton = AutoModelForCausalLM.from_config(config, trust_remote_code=True)
+        skeleton = AutoModelForCausalLM.from_config(config, trust_remote_code=True, code_revision=MD_REVISION)
 
     top = [name for name, _ in skeleton.named_children()]
     vision = [n for n in top if "vision" in n.lower()]
@@ -326,6 +326,13 @@ def load_model(precision: str = "fp16", adapter: str = "none", device: str = "cu
             skip = skip_modules if skip_modules is not None else discover_vision_modules(verbose=verbose)
             qconf = build_quant_config(precision, skip)
         info["skip_modules"] = skip
+        if precision == "int4":
+            # accelerate >= 0.33 assumes a 4-bit model can be moved with .to()
+            # (true from bitsandbytes 0.43.2 with newer transformers), but the
+            # pinned transformers 4.36.2 refuses .to() on any bitsandbytes model.
+            # Make accelerate attach device hooks instead, as it does for 8-bit.
+            import accelerate.big_modeling as _big_modeling
+            _big_modeling.is_bnb_available = lambda *a, **k: False
         model = AutoModelForCausalLM.from_pretrained(
             source,
             torch_dtype=torch.float16,

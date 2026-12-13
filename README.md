@@ -4,7 +4,9 @@ This project teaches a small vision-language model, Moondream2, to answer five
 questions about an aerial disaster photo: what the incident is, how bad the
 damage is, what is damaged, whether people are visible, and a short
 description. It then tests whether the fine-tuned model can be compressed from
-16-bit to 8-bit weights without losing what fine-tuning gained.
+16-bit to 8-bit and 4-bit weights without losing what fine-tuning gained.
+All experiment runs were done on a laptop GPU with Docker; see
+[Hardware and setup](#hardware-and-setup) and [Results](#results-on-the-laptop-gpu).
 
 It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by:
 
@@ -18,13 +20,16 @@ It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by:
 
 | You want to | Needs | Go to |
 | --- | --- | --- |
-| Run the 16-bit vs 8-bit experiment on Moondream2 | Colab T4 GPU | [quant/README.md](quant/README.md) |
+| Run the 16-bit vs 8-bit vs 4-bit experiment on Moondream2 (what we did) | NVIDIA GPU with 8 GB, Docker | [docker/README.md](docker/README.md) |
+| Read our results with charts | A browser | `notebooks/quantization_results.html` |
+| Try the model on new images, or run the class demo | NVIDIA GPU, Docker | `quant/predict_images.py`, `notebooks/live_demo.ipynb` |
+| Run the same experiment on Colab instead | Colab T4 GPU | [quant/README.md](quant/README.md) |
 | Fine-tune FastVLM and run the same experiment on it | Colab T4 GPU, separate session | [quant/README.md](quant/README.md), section "The same experiment for FastVLM" |
 | Score saved predictions | Any computer, Python only | Step 4 below |
 | Fine-tune the model again | GPU with 16 GB, Hugging Face account | Step 3 below |
 | Rebuild the labels from raw images | OpenAI API key, raw AIDER images | Steps 1 and 2 below |
 
-Most people only need the first row. The dataset, the labels and the
+Most people only need the first two rows. The dataset, the labels and the
 fine-tuned weights already exist, so steps 1 to 3 are for reproducing the
 project from scratch.
 
@@ -38,8 +43,12 @@ project from scratch.
 | `sample_train_val_set.py` | Step 2: splits images and labels into training and validation sets |
 | `fine-tune-moondream-disastervqa.ipynb` | Step 3: fine-tunes Moondream2 on the dataset |
 | `before_training.json`, `after_training.json` | The model's answers on the 257 validation images before and after fine-tuning |
-| `quant/` | Step 5: the 16-bit vs 8-bit experiment, with its own README |
-| `results/` | Outputs of the scripts in `quant/` |
+| `quant/` | Step 5: the 16-bit vs 8-bit vs 4-bit experiment, with its own README. Also `cpu_timing.py` (CPU-only timing) and `predict_images.py` (any folder of images at 16, 8 and 4 bit) |
+| `docker/` | The Dockerfile and step-by-step commands we used to run everything on the laptop GPU |
+| `results/` | Our laptop results: predictions (`preds_*.json`), run details with memory and timing (`meta_*.json`), CPU timing (`cpu_*.json`) and the scored tables (`summary.md`, `summary.json`) |
+| `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
+| `notebooks/live_demo.ipynb` | Class demo: runs new images at 16, 8 and 4 bit side by side |
+| `new_images/` | Six unseen aerial disaster photos from Wikimedia Commons and the model's answers on them (`predictions_*.json`) |
 | `exploring_moondream.ipynb` | Early tests of Moondream2 on a few images |
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
@@ -137,9 +146,10 @@ This needs no GPU and no extra packages. It prints accuracy tables and writes
 incident class, 88.3% on damage level and 73.9% on human presence, which are
 the numbers from the original fine-tuning run.
 
-### Step 5: the 16-bit vs 8-bit experiment (Colab GPU)
+### Step 5: the 16-bit vs 8-bit vs 4-bit experiment (GPU)
 
-Follow [quant/README.md](quant/README.md). In short:
+We ran this on a laptop GPU with Docker: follow [docker/README.md](docker/README.md).
+On Colab, follow [quant/README.md](quant/README.md). In short:
 
 ```bash
 python quant/smoke_test.py --precision fp16
@@ -177,6 +187,47 @@ These are side experiments. None is needed for steps 1 to 5.
 - `eda_disasterM3.ipynb` sorts DisasterM3 images by disaster type. It needs
   that dataset downloaded separately.
 
+## Hardware and setup
+
+Every result in `results/` and in the results notebook was produced on one
+laptop:
+
+| | |
+| --- | --- |
+| GPU | NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU, 8 GB |
+| CPU | Intel Core Ultra 7 255H, 16 threads (used for the CPU-only timing) |
+| How it ran | Docker on Windows with GPU access (`docker run --gpus all`), image built from `docker/Dockerfile` |
+| Software in the container | Python 3.10.12, PyTorch 2.7.0 with CUDA 12.8, transformers 4.36.2, peft 0.7.1, bitsandbytes 0.45.5, accelerate 1.6.0 |
+| Model | `vikhyatk/moondream2` at the pinned revision, with the LoRA adapter `yasir273/moondream-ft-disaster-VQA` |
+| Data | the 257 validation images in `Disaster_VQA/val.json`, five questions each, batch size 1 |
+
+PyTorch is 2.7.0 instead of the pinned 2.6.0 because 2.6.0 does not support
+Blackwell GPUs. All other versions are the pinned ones. Each run's exact
+versions and GPU name are saved in its `results/meta_*.json`.
+
+## Results on the laptop GPU
+
+Accuracy is strict match on the 257 validation images. Time is the median for
+all five questions of one image. Full tables, confidence intervals and
+significance tests are in `results/summary.md` and the results notebook.
+
+| Run | Incident class % | Damage level % | Human presence % | Weights GB | Peak GPU memory GB | Seconds per image |
+| --- | --- | --- | --- | --- | --- | --- |
+| 16-bit base, no fine-tuning | 0.0 | 53.7 | 33.5 | 3.55 | 4.17 | 6.0 |
+| 16-bit fine-tuned (baseline) | 96.1 | 88.3 | 75.1 | 3.69 | 4.31 | 3.7 |
+| 8-bit base (control) | 0.0 | 53.3 | 33.1 | 2.40 | 3.01 | 9.1 |
+| 8-bit, adapter kept separate | 96.1 | 88.3 | 74.3 | 2.63 | 3.25 | 9.8 |
+| merge adapter, then 8-bit | 95.7 | 88.3 | 74.3 | 2.40 | 3.02 | 5.9 |
+| 4-bit NF4, adapter kept separate | 96.1 | 87.9 | 74.3 | 2.06 | 2.75 | 4.5 |
+| merge adapter, then 4-bit NF4 | 96.1 | 87.5 | 73.5 | 1.82 | 2.51 | 3.1 |
+
+CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
+
+| Run | Seconds per image | Peak RAM GB | Same answer as GPU 16-bit (incident / damage / human) |
+| --- | --- | --- | --- |
+| 32-bit | 131.9 | 11.3 | 20/20, 19/20, 10/20 |
+| PyTorch dynamic 8-bit | 120.5 | 15.0 | 20/20, 17/20, 12/20 |
+
 ## What we know so far
 
 - **Fine-tuning helps a lot on short answers.** Scored with
@@ -188,8 +239,19 @@ These are side experiments. None is needed for steps 1 to 5.
   for 31 others. Always answering "uncertain" would score 47.1%.
 - **Few duplicates across the split.** `quant/check_data.py` flags 4 of the
   257 validation images as near-identical to a training image.
-- **The 8-bit results do not exist yet.** The GPU scripts in `quant/` have not
-  been run, for either model. The FastVLM adapter has not been trained.
+- **8-bit and 4-bit keep almost all of the fine-tuning gain.** Every 8-bit and
+  4-bit fine-tuned run stays within 1.6 points of the 16-bit baseline, and no
+  difference is statistically significant (exact McNemar test, all p >= 0.57).
+- **Merging the adapter before compressing is what makes it fast.** Keeping
+  the adapter separate on an 8-bit model is the slowest setup (9.8 s per
+  image). Merging first and then compressing to 4-bit gives the best trade-off:
+  half the memory of 16-bit and slightly faster (3.1 s against 3.7 s).
+- **4-bit is noisier on human presence.** It changes 11% of those answers
+  against 3 to 5% for 8-bit, though accuracy barely moves.
+- **A CPU is not enough.** On the laptop CPU one image takes about 2 minutes,
+  about 36 times slower than the GPU, so a GPU or accelerator is needed.
+- **FastVLM was not run.** Its scripts are here, but its adapter has not been
+  trained.
 
 ## Things to be careful about
 
@@ -202,5 +264,5 @@ These are side experiments. None is needed for steps 1 to 5.
   page says non-commercial academic use. `Disaster_VQA/` is derived from it,
   so keep this repository private unless the authors agree otherwise, and cite
   the two AIDER papers listed on the Zenodo page.
-- **Nothing here is measured on an edge device.** All timings come from cloud
-  GPUs.
+- **Nothing here is measured on an edge device.** All timings come from a
+  laptop GPU (RTX PRO 1000, 8 GB) and the laptop's CPU.

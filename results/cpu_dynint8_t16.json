@@ -1,0 +1,253 @@
+{
+ "config": "dynint8",
+ "device": "cpu",
+ "threads": 16,
+ "cpu_model": "Intel(R) Core(TM) Ultra 7 255H",
+ "n_images": 20,
+ "load_s": 25.1,
+ "params": 544171888,
+ "peak_rss_mb": 15042.3,
+ "median_s_per_image": 120.535,
+ "mean_s_per_image": 119.423,
+ "exact_match": {
+  "incident_class": "20/20",
+  "damage_level": "17/20",
+  "human_presence": "12/20"
+ },
+ "versions": {
+  "python": "3.10.12",
+  "torch": "2.7.0+cu128",
+  "cuda": "12.8",
+  "gpu": "none",
+  "transformers": "4.36.2",
+  "peft": "0.7.1",
+  "bitsandbytes": "0.45.5",
+  "accelerate": "1.6.0",
+  "torchvision": "0.22.0+cu128",
+  "numpy": "1.26.4"
+ },
+ "per_image": [
+  {
+   "key": "flood/flood_image0214.jpg",
+   "seconds": 113.958
+  },
+  {
+   "key": "flood/flood_image0088.jpg",
+   "seconds": 112.954
+  },
+  {
+   "key": "flood/flood_image0136.jpg",
+   "seconds": 120.52
+  },
+  {
+   "key": "flood/flood_image0357.jpg",
+   "seconds": 111.038
+  },
+  {
+   "key": "flood/flood_image0185.jpg",
+   "seconds": 125.063
+  },
+  {
+   "key": "normal/normal_image0665.jpg",
+   "seconds": 121.991
+  },
+  {
+   "key": "normal/normal_image1585.jpg",
+   "seconds": 112.49
+  },
+  {
+   "key": "normal/normal_image0074.jpg",
+   "seconds": 116.516
+  },
+  {
+   "key": "normal/normal_image0129.jpg",
+   "seconds": 115.791
+  },
+  {
+   "key": "normal/normal_image2312.jpg",
+   "seconds": 122.2
+  },
+  {
+   "key": "normal/normal_image2935.jpg",
+   "seconds": 117.729
+  },
+  {
+   "key": "normal/normal_image0892.jpg",
+   "seconds": 130.414
+  },
+  {
+   "key": "normal/normal_image3433.jpg",
+   "seconds": 110.982
+  },
+  {
+   "key": "collapsed_building/collapsed_building_image0421.jpg",
+   "seconds": 125.551
+  },
+  {
+   "key": "collapsed_building/collapsed_building_image0340.jpg",
+   "seconds": 120.557
+  },
+  {
+   "key": "collapsed_building/collapsed_building_image0480.jpg",
+   "seconds": 121.053
+  },
+  {
+   "key": "collapsed_building/collapsed_building_image0268.jpg",
+   "seconds": 120.535
+  },
+  {
+   "key": "collapsed_building/collapsed_building_image0014.jpg",
+   "seconds": 124.824
+  },
+  {
+   "key": "fire/fire_image0482.jpg",
+   "seconds": 108.426
+  },
+  {
+   "key": "fire/fire_image0433.jpg",
+   "seconds": 130.41
+  }
+ ],
+ "predictions": {
+  "flood/flood_image0214.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large area, likely a village or a town, severely affected by flooding. Many houses, buildings, and infrastructure are submerged under water. The damage appears extensive, with significant disruption to the community and likely property loss.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale flooding event affecting a residential area. Many houses are partially submerged in muddy water, and the surrounding landscape is heavily inundated. The water covers a significant portion of the visible area, indicating severe flooding and potential property damage."
+  },
+  "flood/flood_image0088.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large-scale flooding event affecting a residential area. Many buildings appear partially submerged, and roads are heavily inundated. This indicates significant property and infrastructure damage, likely impacting the local community.",
+   "human_presence": "visible",
+   "scene_analysis": "The image shows a large-scale flooding event affecting a residential area. Many buildings are partially submerged, and roads are heavily inundated. The water covers a significant portion of the visible area, indicating severe disruption and probable property damage. No vehicles are visible, suggesting evacuation or sheltering."
+  },
+  "flood/flood_image0136.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large area, likely a rural or semi-rural region, extensively flooded. Trees, fields, and possibly infrastructure are all submerged under water. The extent of flooding suggests significant damage to property, agriculture, and possibly the local environment.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale flooding event affecting a rural area. Large portions of land, including fields and farmlands, are submerged under water, indicating significant disruption to agriculture and infrastructure. The surrounding landscape is heavily inundated, and the scene appears to be in a transitional phase."
+  },
+  "flood/flood_image0357.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a residential area with water flooding into the streets and surrounding buildings. Several structures appear partially submerged, and a car is partially underwater, indicating property damage. The flooding has disrupted the normal environment and likely caused significant property and infrastructure damage.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a severe flood event, with water overflowing onto roads and surrounding buildings. Several structures appear partially submerged, and a few cars are partially underwater. The flooding extends over a large area, indicating significant disruption and potential property damage."
+  },
+  "flood/flood_image0185.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The area is heavily inundated with water, submerging roads, houses, and other structures. The flooding has caused significant damage to property and infrastructure, with many buildings partially underwater and visible debris. The extent of flooding suggests a major event, possibly a storm or river overflow, has caused extensive property and environmental damage.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a residential area extensively affected by flooding. Many houses and buildings are partially submerged in water, with the river visibly rising above the rooftops. The extent of flooding suggests significant impact on infrastructure and property, but no visible injuries or casualties."
+  },
+  "normal/normal_image0665.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visible damaged objects in the image. The scene shows a well-preserved section of the Great Wall of China, surrounded by lush greenery and mountains. The area appears to be in good condition, with no signs of wear or damage.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a section of the Great Wall of China stretching across a lush, green landscape. The wall is elevated above a walkway, with a mountainous backdrop and a hazy sky in the distance. The scene is serene and undisturbed, possibly taken at sunrise or sunset."
+  },
+  "normal/normal_image1585.jpg": {
+   "incident_class": "normal",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a section of a forest area with visible signs of damage, likely due to fire or human activity. The trees appear to be affected, possibly with burns or thinning, indicating a disturbance in the natural environment.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows an aerial view of a forested area with dense green vegetation and a visible road or path running through the center. The forest appears healthy and undisturbed, with no visible signs of human activity or infrastructure. The overall scene looks peaceful and untouched."
+  },
+  "normal/normal_image0074.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visible damaged objects in the image. The road appears to be in good condition, with well-maintained pavement and no signs of accidents or damage. The area looks clean and orderly, with palm trees and landscaping visible.",
+   "human_presence": "visible",
+   "scene_analysis": "The image shows a well-maintained urban area with a roundabout and several palm trees lining the road. A car is driving through the center of the roundabout, and the surroundings appear clean and orderly. There are no visible signs of any accidents or traffic issues."
+  },
+  "normal/normal_image0129.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visible damaged objects in the image. The road appears clear and undamaged, and the car is driving smoothly. The area looks well-maintained and there are no signs of any accidents or incidents.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a road with a single red car driving through an organized area marked by orange cones. The road appears to be a practice or training track, as indicated by the cones and the car's position. The surrounding area is mostly barren, with no visible buildings or other vehicles."
+  },
+  "normal/normal_image2312.jpg": {
+   "incident_class": "normal",
+   "damage_level": "high",
+   "damaged_objects": "There are no visible damaged objects in the image. The scene shows a landscape with patches of open land and some urban development, but there are no signs of destruction or damage. The area appears to be in a state of normalcy, with no visible distress or harm.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows an aerial view of a large, undulating landscape with patches of green and brown. The area appears to be a hilly region with water bodies visible in the distance. The sky is clear and blue, and there are no visible signs of human activity or structures."
+  },
+  "normal/normal_image2935.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visibly damaged objects in the image. The area appears to be a natural, undisturbed landscape with green grass and scattered rocks. There are no signs of erosion, accidents, or any form of damage to the environment.",
+   "human_presence": "none",
+   "scene_analysis": "The image shows a hilly, grassy area with scattered rocks and patches of green vegetation. A small trail or path is visible, winding through the landscape. The scene appears to be in a mountainous or high-altitude region, possibly with a mountainous background visible in the distance."
+  },
+  "normal/normal_image0892.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "The image shows a dust or sand-filled area with some scattered rocks and possibly a few trees or shrubs. There are no visible signs of damage, but the dust or sand particles could indicate recent or ongoing activity, such as off-roading or construction, causing potential environmental impact.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a dry, dusty landscape with scattered patches of greenery. The ground is covered in fine dust, possibly from a vehicle or wind, and the sky is partly visible in the background. The scene appears to be in a natural, arid environment, possibly a desert or savanna."
+  },
+  "normal/normal_image3433.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visible damaged objects in the image. The scene shows a cityscape at night with fireworks being launched over the water. The area appears to be a recreational or celebratory zone, not affected by any visible damage.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a cityscape at night with a vibrant display of fireworks lighting up the sky. The city lights are visible, and a waterfront is illuminated. The scene appears festive, possibly during a celebration or event, with the backdrop of tall buildings and city lights."
+  },
+  "collapsed_building/collapsed_building_image0421.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large-scale destruction of buildings and infrastructure, with debris scattered throughout the scene. The area appears to be severely damaged, possibly due to a natural disaster or a deliberate act. No clear signs of human presence are visible, but the area is clearly impacted and unsafe.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a large-scale destruction of buildings and infrastructure, likely caused by a natural disaster or conflict. The structures are heavily damaged and in ruins, with debris scattered across the area. The scene is captured in black and white, emphasizing the scale and severity of the destruction."
+  },
+  "collapsed_building/collapsed_building_image0340.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The damaged objects in the image include the roof of a building, which appears to be partially collapsed, and the front entrance of the shopping center. There is significant structural damage visible, indicating a recent or severe incident such as a tornado or explosion.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large building with significant structural damage, likely due to a natural disaster such as a tornado or a building collapse. Debris is scattered around the area, and the roof appears partially caved in. The surrounding environment is intact, but the central structure is heavily compromised."
+  },
+  "collapsed_building/collapsed_building_image0480.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a site with significant structural damage, including collapsed buildings and debris scattered around. The area appears to be an industrial or industrial site, and the destruction is extensive, indicating a major incident such as an explosion or structural failure.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale industrial accident with significant structural collapse and debris scattered across the site. Heavy machinery and heavy materials are also present, indicating ongoing recovery or cleanup operations. The area appears to be a hazardous site, and emergency response vehicles are visible, suggesting active rescue or recovery efforts."
+  },
+  "collapsed_building/collapsed_building_image0268.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows the remains of a large building, with significant structural damage visible. Debris and broken sections are scattered around, indicating a recent collapse or severe destruction. No people are visible in the scene, suggesting the area is currently unsafe or evacuated.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows the aftermath of a building collapse, with significant structural damage visible. Debris and smoke are present, indicating recent destruction. The scene is aerial, and a hand is pointing to the damaged area. The surrounding buildings appear unaffected, but the main structure is severely compromised."
+  },
+  "collapsed_building/collapsed_building_image0014.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows several buildings and structures that appear to be heavily damaged or destroyed. Roofs are missing, walls are broken, and debris is scattered throughout the scene. The destruction suggests a significant event, possibly an explosion or a natural disaster, causing extensive damage to the area.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale destruction of buildings, with most structures reduced to rubble and debris scattered across the area. The scene appears to be the aftermath of a disaster, possibly an explosion or earthquake. There are no visible signs of people, but the area is heavily impacted."
+  },
+  "fire/fire_image0482.jpg": {
+   "incident_class": "fire",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large-scale fire burning through vegetation and possibly structures, indicating significant damage to the environment and nearby objects. The fire appears to be spreading rapidly, suggesting a dangerous situation.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a large-scale wildfire with intense flames consuming a vast area of vegetation. Thick smoke rises from the burning site, indicating active fire spread. The scene is illuminated by the glow of the flames, and the darkness of the night is barely visible through the smoke."
+  },
+  "fire/fire_image0433.jpg": {
+   "incident_class": "fire",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a section of ground where a fire is burning, possibly a field or grass area. The fire line is visible, with flames consuming the dry vegetation. No visible human or man-made objects are present in the scene. The damage appears to be to the natural environment and possibly the vegetation in the immediate vicinity.",
+   "human_presence": "none",
+   "scene_analysis": "The image shows a fire spreading across a patch of dry grass, with visible flames and hot spots. The fire is burning along the edge of the grass, indicating a possible wildfire or grass fire. The surrounding area appears to be at risk, and emergency response may be necessary."
+  }
+ }
+}

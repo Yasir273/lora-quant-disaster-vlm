@@ -1,0 +1,57 @@
+{
+ "precision": "fp16",
+ "adapter": "lora",
+ "answers": {
+  "Aerial_photography_of_forest_fire_and_smoke.jpg": {
+   "incident_class": "fire",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large-scale wildfire burning through a forested area. The fire is causing significant damage to the landscape, with smoke rising into the sky. The affected region appears to be a vast expanse of forest, indicating extensive environmental impact and potential loss of wildlife habitat.",
+   "human_presence": "none",
+   "scene_analysis": "The image shows a large-scale wildfire spreading across a forested area. Thick smoke is rising into the sky, indicating an active fire. The affected region appears to be a vast expanse of forest, with water bodies and green patches visible. The fire is causing significant environmental damage."
+  },
+  "FEMA_-_40486_-_Aerial_of_flood_effects_in_Minnesota.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The house and surrounding land are partially submerged in water, indicating significant flooding. The snow and trees around the house are also affected, with some branches and snow visible above the waterline. The property appears to be surrounded by water, making access and potential damage to the house uncertain.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a house surrounded by water, indicating a significant flooding event. The house is partially submerged, with snow and trees visible on the ground. The surrounding area is heavily inundated, affecting the structure and possibly the safety of the residents. No humans are visible in the scene."
+  },
+  "Haiti_earthquake_damage.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a densely built area with collapsed buildings and widespread destruction. Many roofs and walls have caved in, indicating severe structural damage. The scene appears to be the aftermath of a disaster, such as an earthquake or explosion, causing significant devastation to the residential buildings.",
+   "human_presence": "visible",
+   "scene_analysis": "The image depicts a densely built urban area with widespread destruction. Many buildings have collapsed, leaving behind rubble and debris. The roofs and walls are caved in, indicating a severe structural failure, possibly due to an earthquake or similar disaster. The scene shows significant devastation and loss of property."
+  },
+  "Seward_earthquake_aerial_1.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a coastal area with significant destruction. Buildings, infrastructure, and possibly ships appear to be severely damaged or destroyed. The shoreline is exposed, and debris is scattered, indicating a major incident such as an earthquake or a disaster.",
+   "human_presence": "none",
+   "scene_analysis": "The image shows an aerial view of a coastal area with significant destruction. Several buildings and industrial facilities appear to have suffered major damage, likely due to a natural disaster or explosion. The surrounding land and water are covered in debris, indicating a severe incident. No visible signs of people are present."
+  },
+  "flood_new_orleans.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large urban area severely affected by flooding. Many buildings, roads, and trees are submerged under water, indicating significant property and infrastructure damage. The flooding appears extensive, impacting a large number of homes and commercial buildings.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large urban area extensively flooded, with water submerging streets, buildings, and trees. The city is surrounded by water, and the extent of flooding suggests a severe storm or hurricane. Many structures appear to be partially underwater, indicating significant property damage and possible evacuation."
+  },
+  "normal_suburb.jpg": {
+   "incident_class": "normal",
+   "damage_level": "none",
+   "damaged_objects": "There are no visible damaged objects in the image. The residential neighborhood appears intact and well-maintained, with no signs of any accidents, destruction, or damage to property. The houses, roads, and infrastructure all look undamaged and in good condition.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large residential neighborhood viewed from above, with numerous houses and streets arranged in a circular or oval pattern. The roads and highways are clearly visible, and the area appears well-planned and undisturbed, with no visible signs of disaster or unusual activity."
+  }
+ },
+ "seconds": {
+  "Aerial_photography_of_forest_fire_and_smoke.jpg": 7.33,
+  "FEMA_-_40486_-_Aerial_of_flood_effects_in_Minnesota.jpg": 6.11,
+  "Haiti_earthquake_damage.jpg": 6.31,
+  "Seward_earthquake_aerial_1.jpg": 5.83,
+  "flood_new_orleans.jpg": 5.74,
+  "normal_suburb.jpg": 5.84
+ },
+ "peak_gpu_mb": 4314.2
+}
