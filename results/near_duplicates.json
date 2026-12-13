@@ -1,0 +1,31 @@
+{
+  "max_distance": 4,
+  "n_val": 257,
+  "n_flagged": 4,
+  "pairs": [
+    {
+      "val": "normal/normal_image3582.jpg",
+      "closest_train": "normal/normal_image3580.jpg",
+      "distance": 0,
+      "same_class": true
+    },
+    {
+      "val": "normal/normal_image0713.jpg",
+      "closest_train": "normal/normal_image0710.jpg",
+      "distance": 2,
+      "same_class": true
+    },
+    {
+      "val": "normal/normal_image3949.jpg",
+      "closest_train": "normal/normal_image3948.jpg",
+      "distance": 2,
+      "same_class": true
+    },
+    {
+      "val": "normal/normal_image0677.jpg",
+      "closest_train": "normal/normal_image0674.jpg",
+      "distance": 3,
+      "same_class": true
+    }
+  ]
+}

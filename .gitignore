@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv
+
+# Raw source images: public, about 500 MB, download from Zenodo (see README)
+AIDER/
+AIDER_RESIZED/
+
+# Archives that duplicate folders already in the repository
+*.zip
+
+# Model checkpoints and training logs produced by the notebooks and scripts
+merged_fp16/
+merged_fastvlm_fp16/
+checkpoints/
+wandb/
+
+# Third-party paper PDFs (78 MB, linked from the literature review instead)
+literature_review/
+
+# Not part of this project
+#   Moondream2_Fine_tuning.ipynb is the generic coin-counting tutorial the
+#   fine-tuning notebook was adapted from; main.py is an empty placeholder.
+Moondream2_Fine_tuning.ipynb
+main.py
+
+# macOS clutter
+.DS_Store
+__MACOSX/
