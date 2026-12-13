@@ -24,7 +24,9 @@ comparable with the original run:
 
 On top of that this script adds confidence intervals, a paired test against the
 16-bit fine-tuned model, gain retention, a per-class breakdown for human
-presence and the memory and timing figures.
+presence, the memory and timing figures, and a class-only rule baseline
+(section 7: answer damage level and human presence with the most common
+training answer for the image's incident class, no model involved).
 """
 import argparse
 import glob
@@ -270,6 +272,52 @@ def gain_retention(run: dict, base: dict, ref: dict) -> dict:
 
 
 # --------------------------------------------------------------------------- #
+# Class-only rule baseline
+# --------------------------------------------------------------------------- #
+RULE_FIELDS = ["damage_level", "human_presence"]
+
+
+def class_rule_baseline(data_dir: str, keys: List[str], gt: Dict, runs: Dict, reference: str) -> dict:
+    """Answer damage level and human presence with the most common training
+    answer for the image's incident class. Two versions:
+      label class  the incident class from the labels (the best a class-only rule can do)
+      model class  the incident class the reference model answered (deployable)
+    If the model scores no higher than this rule, the question adds nothing
+    beyond the incident class."""
+    with open(os.path.join(data_dir, "train.json"), "r") as f:
+        train = json.load(f)[0]
+    table = {}
+    for field in RULE_FIELDS:
+        by_class = {}
+        for v in train.values():
+            by_class.setdefault(normalize_text(v.get("incident_class", "")), Counter())[
+                normalize_text(v.get(field, ""))] += 1
+        table[field] = {c: cnt.most_common(1)[0][0] for c, cnt in sorted(by_class.items())}
+
+    n = len(keys)
+    sources = {"label class": [normalize_text(gt[k].get("incident_class", "")) for k in keys]}
+    if reference in runs:
+        sources["model class"] = runs[reference]["answers"]["incident_class"]
+    out = {"table": table, "versions": {}}
+    for version, classes in sources.items():
+        res = {}
+        for field in RULE_FIELDS:
+            correct = [table[field].get(c) == normalize_text(gt[k].get(field, "")) for c, k in zip(classes, keys)]
+            k_ok = sum(correct)
+            lo, hi = wilson_interval(k_ok, n)
+            res[field] = {"strict_acc": k_ok / n, "strict_correct": k_ok, "ci95_low": lo, "ci95_high": hi}
+            if reference in runs:
+                r = runs[reference]["correct"][field]
+                b = sum(1 for x, y in zip(r, correct) if x and not y)   # model right, rule wrong
+                c = sum(1 for x, y in zip(r, correct) if not x and y)   # model wrong, rule right
+                res[field].update({"model_only_right": b, "rule_only_right": c,
+                                   "mcnemar_p": mcnemar_exact(b, c),
+                                   "model_acc": runs[reference]["fields"][field]["strict_acc"]})
+        out["versions"][version] = res
+    return out
+
+
+# --------------------------------------------------------------------------- #
 # Report
 # --------------------------------------------------------------------------- #
 ROW_NAMES = {
@@ -380,6 +428,26 @@ def build_markdown(summary: dict) -> str:
                      f"{m['gpu_mem_after_load_mb']} | {m['gpu_peak_mem_inference_mb']} | "
                      f"{tm['median_s_per_image']} | {tm['p95_s_per_image']} | {tm['generated_tokens_per_s']} |")
         L.append("")
+
+    if summary.get("class_rule"):
+        cr = summary["class_rule"]
+        L.append("## 7. Class-only rule baseline (no model)\n")
+        L.append("Each image gets the most common training answer for its incident class. "
+                 "`label class` uses the labelled incident class (the best any class-only rule can do); "
+                 "`model class` uses the incident class the fine-tuned model answered. "
+                 "If the fine-tuned model is not above the rule, that question adds nothing beyond the incident class.\n")
+        L.append("Rule learned from train.json: " + "; ".join(
+            f"{field}: " + ", ".join(f"{c} -> {a}" for c, a in cr["table"][field].items()) for field in RULE_FIELDS) + "\n")
+        L.append(f"| Rule | Field | Rule % (95% interval) | `{summary['reference']}` % | Model only right | Rule only right | p |")
+        L.append("| --- | --- | --- | --- | --- | --- | --- |")
+        for version, res in cr["versions"].items():
+            for field in RULE_FIELDS:
+                v = res[field]
+                L.append(f"| {version} | {field} | {pct(v['strict_acc'])} ({pct(v['ci95_low'])} to {pct(v['ci95_high'])}) | "
+                         f"{pct(v.get('model_acc'))} | {v.get('model_only_right', 'n/a')} | "
+                         f"{v.get('rule_only_right', 'n/a')} | "
+                         f"{'n/a' if v.get('mcnemar_p') is None else format(v['mcnemar_p'], '.3f')} |")
+        L.append("")
     return "\n".join(L)
 
 
@@ -389,7 +457,7 @@ def main() -> int:
     ap.add_argument("--data_dir", default="Disaster_VQA")
     ap.add_argument("--labels", default=None,
                     help="JSON with human-verified labels, same layout as val.json; only the three "
-                         "closed fields are read and they replace the GPT-4 labels")
+                         "closed fields are read and they replace the GPT-5.1 labels")
     ap.add_argument("--reference", default="fp16_lora", help="run every other run is compared with")
     ap.add_argument("--base", default="fp16_none", help="run used as the lower anchor for gain retention")
     ap.add_argument("--extra", action="append", default=[], metavar="NAME=PATH",
@@ -397,7 +465,7 @@ def main() -> int:
     args = ap.parse_args()
 
     keys, gt, n_overridden = load_ground_truth(args.data_dir, args.labels)
-    labels_desc = "GPT-4 labels from val.json"
+    labels_desc = "GPT-5.1 labels from val.json"
     if args.labels:
         labels_desc = f"{args.labels} ({n_overridden} label values differ from val.json)"
 
@@ -447,6 +515,7 @@ def main() -> int:
             print(f"[note] base run '{args.base}' not found: gain retention is left out")
     else:
         print(f"[note] reference run '{args.reference}' not found: paired tests and retention are left out")
+    summary["class_rule"] = class_rule_baseline(args.data_dir, keys, gt, runs, args.reference)
 
     md = build_markdown(summary)
     os.makedirs(args.results_dir, exist_ok=True)

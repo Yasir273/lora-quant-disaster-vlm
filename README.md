@@ -159,7 +159,8 @@ python quant/evaluate_plus.py
 ```
 
 The last command writes `results/summary.md` with accuracy, gain retention,
-memory and speed for five versions of the model.
+memory and speed for every version of the model, and a class-only rule
+baseline that needs no model.
 
 The same experiment for FastVLM-0.5B needs its own Colab session with newer
 libraries and one training step first:
@@ -237,6 +238,13 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
 - **Human presence is the weak spot.** Only 18 validation images are labelled
   "visible". The fine-tuned model finds 17 of them but also answers "visible"
   for 31 others. Always answering "uncertain" would score 47.1%.
+- **Damage level is predictable from the incident class alone.** A rule with
+  no model, which answers the most common training damage level for the
+  image's incident class, scores 91.4%, slightly above the fine-tuned model's
+  88.3% (not significant, p = 0.23). So the damage score does not show that
+  the model grades damage. On human presence the model clearly beats the same
+  kind of rule (75.1% against 58.8%, p < 0.001). See section 7 of
+  `results/summary.md` and section 13 of the results notebook.
 - **Few duplicates across the split.** `quant/check_data.py` flags 4 of the
   257 validation images as near-identical to a training image.
 - **8-bit and 4-bit keep almost all of the fine-tuning gain.** Every 8-bit and
@@ -257,9 +265,9 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
 
 - **The labels were written by a language model and have not been checked by
   people.** Scores measure agreement with those labels.
-- **Which model wrote the labels is unclear.** The label file is named `GPT4`,
-  but the labeling notebook as saved calls `gpt-5.1`. Confirm this before
-  stating it in a report.
+- **The labels were written by GPT-5.1.** The labeling notebook calls
+  `gpt-5.1`; the label file is still named `..._GPT4.json` from an earlier
+  version.
 - **AIDER has usage terms.** Its Zenodo page lists CC BY 4.0 and its GitHub
   page says non-commercial academic use. `Disaster_VQA/` is derived from it,
   so keep this repository private unless the authors agree otherwise, and cite

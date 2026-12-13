@@ -10899,13 +10899,178 @@ Peak memory is GPU memory for GPU rows and process RAM for CPU rows.</p>
 </div>
 </div>
 </div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84c11fc0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="13.-Does-the-model-beat-a-class-only-rule?">13. Does the model beat a class-only rule?<a class="anchor-link" href="#13.-Does-the-model-beat-a-class-only-rule?">¶</a></h2><p>A check the literature review asked for: if damage level and human presence can be guessed from the incident class
+alone, a high score on them does not show that the model reads damage or people. The rule gives every image the most
+common training answer for its incident class, with no model at all. <code>label class</code> uses the labelled incident class
+(the best any class-only rule can do); <code>model class</code> uses the incident class the fine-tuned model answered, which is
+what a deployed rule could use. <em>Model only right</em> and <em>rule only right</em> count images on which only one of them
+matches the label; p is the exact McNemar test.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=435ba1fd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Class-only rule: give each image the most common training answer for its incident class (no model).</span>
+<span class="c1"># Computed by quant/evaluate_plus.py and stored in summary.json under "class_rule".</span>
+<span class="n">cr</span> <span class="o">=</span> <span class="n">summary</span><span class="p">[</span><span class="s2">"class_rule"</span><span class="p">]</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">version</span><span class="p">,</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">cr</span><span class="p">[</span><span class="s2">"versions"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"damage_level"</span><span class="p">,</span> <span class="s2">"human_presence"</span><span class="p">]:</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="n">f</span><span class="p">]</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"rule uses"</span><span class="p">:</span> <span class="n">version</span><span class="p">,</span> <span class="s2">"question"</span><span class="p">:</span> <span class="n">FIELD_LABEL</span><span class="p">[</span><span class="n">f</span><span class="p">],</span>
+                     <span class="s2">"rule %"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="s2">"strict_acc"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+                     <span class="s2">"rule 95</span><span class="si">% i</span><span class="s2">nterval"</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="s2">"ci95_low"</span><span class="p">]</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1"> to </span><span class="si">{</span><span class="mi">100</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="s2">"ci95_high"</span><span class="p">]</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                     <span class="s2">"16-bit fine-tuned %"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">v</span><span class="p">[</span><span class="s2">"model_acc"</span><span class="p">],</span> <span class="mi">1</span><span class="p">),</span>
+                     <span class="s2">"model only right"</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"model_only_right"</span><span class="p">],</span> <span class="s2">"rule only right"</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="s2">"rule_only_right"</span><span class="p">],</span>
+                     <span class="s2">"McNemar p"</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="s2">"mcnemar_p"</span><span class="p">],</span> <span class="mi">3</span><span class="p">)})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rule learned from train.json:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">cr</span><span class="p">[</span><span class="s2">"table"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">f</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">table</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">([</span><span class="s2">"rule uses"</span><span class="p">,</span> <span class="s2">"question"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Rule learned from train.json:
+  damage_level: collapsed building -&gt; high, fire -&gt; high, flood -&gt; high, normal -&gt; none, traffic incident -&gt; medium
+  human_presence: collapsed building -&gt; none, fire -&gt; none, flood -&gt; uncertain, normal -&gt; none, traffic incident -&gt; uncertain
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[ ]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>rule %</th>
+<th>rule 95% interval</th>
+<th>16-bit fine-tuned %</th>
+<th>model only right</th>
+<th>rule only right</th>
+<th>McNemar p</th>
+</tr>
+<tr>
+<th>rule uses</th>
+<th>question</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="2" valign="top">label class</th>
+<th>Damage level</th>
+<td>91.4</td>
+<td>87.4 to 94.3</td>
+<td>88.3</td>
+<td>13</td>
+<td>21</td>
+<td>0.229</td>
+</tr>
+<tr>
+<th>Human presence</th>
+<td>58.8</td>
+<td>52.7 to 64.6</td>
+<td>75.1</td>
+<td>71</td>
+<td>29</td>
+<td>0.000</td>
+</tr>
+<tr>
+<th rowspan="2" valign="top">model class</th>
+<th>Damage level</th>
+<td>90.7</td>
+<td>86.5 to 93.6</td>
+<td>88.3</td>
+<td>11</td>
+<td>17</td>
+<td>0.345</td>
+</tr>
+<tr>
+<th>Human presence</th>
+<td>59.9</td>
+<td>53.8 to 65.7</td>
+<td>75.1</td>
+<td>68</td>
+<td>29</td>
+<td>0.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e929270d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Reading it:</strong></p>
+<ul>
+<li><strong>Damage level adds nothing beyond the incident class.</strong> The rule scores 91.4% (90.7% with the model's own class),
+slightly <em>above</em> the fine-tuned model's 88.3%. The difference is not significant (p = 0.23), but the model is clearly
+not better. In these labels damage level is almost a function of the class: every flood, fire and collapsed-building
+image is mostly <code>high</code> and every normal image <code>none</code>. A claim that the model grades damage needs finer labels first.</li>
+<li><strong>Human presence is real model skill.</strong> The rule scores 58.8% (59.9%) against the model's 75.1%, and the model is
+right on 71 images where the rule is wrong against 29 the other way (p &lt; 0.001).</li>
+<li>Both rule versions agree, so the result does not depend on using the labelled class.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="13.-Conclusions">13. Conclusions<a class="anchor-link" href="#13.-Conclusions">¶</a></h2><ol>
+<h2 id="14.-Conclusions">14. Conclusions<a class="anchor-link" href="#14.-Conclusions">¶</a></h2><ol>
 <li><strong>Fine-tuning works and reproduces the original run.</strong> The 16-bit fine-tuned Moondream2 scores 96.1% on incident class,
 88.3% on damage level and 75.1% on human presence (paper: 95.7 / 88.3 / 73.9).</li>
 <li><strong>8-bit keeps the fine-tuning gain.</strong> Both 8-bit pipelines keep 98 to 100% of the gain on all three questions.
@@ -10925,6 +11090,10 @@ fine-tuned model needs about 2 minutes per image in fp32, 36 times the GPU time,
 to be practical; compressing the weights alone does not make CPU deployment workable.</li>
 <li><strong>Human presence remains the weak point</strong>, from fine-tuning, not quantization: high recall on <code>visible</code> (94%)
 but low precision (35 to 39%).</li>
+<li><strong>Damage level is predictable from the incident class alone.</strong> A rule with no model that answers the most common
+damage level for the class scores 91.4%, above the fine-tuned model's 88.3% (not significant, p = 0.23), so the
+damage score does not show that the model grades damage. Human presence does beat the rule clearly (75.1% vs 58.8%,
+p &lt; 0.001), so that is where the model adds real skill (Section 13).</li>
 </ol>
 <p><strong>Caveats.</strong> Labels were written by a language model and not checked by people, so scores measure agreement with
 those labels. Timings are from a laptop GPU and CPU, not an edge device. The CPU figures cover 20 images only.</p>

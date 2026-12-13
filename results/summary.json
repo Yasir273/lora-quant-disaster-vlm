@@ -1,6 +1,6 @@
 {
   "n_images": 257,
-  "labels": "GPT-4 labels from val.json",
+  "labels": "GPT-5.1 labels from val.json",
   "reference": "fp16_lora",
   "base": "fp16_none",
   "order": [
@@ -1104,6 +1104,70 @@
         "fine_tuned": 0.7509727626459144,
         "run": 0.7354085603112841,
         "retention": 0.9626168224299066
+      }
+    }
+  },
+  "class_rule": {
+    "table": {
+      "damage_level": {
+        "collapsed building": "high",
+        "fire": "high",
+        "flood": "high",
+        "normal": "none",
+        "traffic incident": "medium"
+      },
+      "human_presence": {
+        "collapsed building": "none",
+        "fire": "none",
+        "flood": "uncertain",
+        "normal": "none",
+        "traffic incident": "uncertain"
+      }
+    },
+    "versions": {
+      "label class": {
+        "damage_level": {
+          "strict_acc": 0.914396887159533,
+          "strict_correct": 235,
+          "ci95_low": 0.8737964799662181,
+          "ci95_high": 0.9427910582178751,
+          "model_only_right": 13,
+          "rule_only_right": 21,
+          "mcnemar_p": 0.22948101302608848,
+          "model_acc": 0.8832684824902723
+        },
+        "human_presence": {
+          "strict_acc": 0.5875486381322957,
+          "strict_correct": 151,
+          "ci95_low": 0.526503861233027,
+          "ci95_high": 0.6460146327495281,
+          "model_only_right": 71,
+          "rule_only_right": 29,
+          "mcnemar_p": 3.216001529566633e-05,
+          "model_acc": 0.7509727626459144
+        }
+      },
+      "model class": {
+        "damage_level": {
+          "strict_acc": 0.9066147859922179,
+          "strict_correct": 233,
+          "ci95_low": 0.8648104272305152,
+          "ci95_high": 0.9364421337106844,
+          "model_only_right": 11,
+          "rule_only_right": 17,
+          "mcnemar_p": 0.34492845088243484,
+          "model_acc": 0.8832684824902723
+        },
+        "human_presence": {
+          "strict_acc": 0.5992217898832685,
+          "strict_correct": 154,
+          "ci95_low": 0.538270399464351,
+          "ci95_high": 0.6572505603825445,
+          "model_only_right": 68,
+          "rule_only_right": 29,
+          "mcnemar_p": 9.340687100229205e-05,
+          "model_acc": 0.7509727626459144
+        }
       }
     }
   }

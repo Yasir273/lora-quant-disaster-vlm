@@ -1,6 +1,6 @@
 # Quantization results: 16-bit vs 8-bit
 
-Validation images: 257. Labels: GPT-4 labels from val.json. Baseline for comparisons: `fp16_lora`. Lower anchor: `fp16_none`.
+Validation images: 257. Labels: GPT-5.1 labels from val.json. Baseline for comparisons: `fp16_lora`. Lower anchor: `fp16_none`.
 
 Model: vikhyatk/moondream2.
 
@@ -114,3 +114,16 @@ GPU: NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU. Time is for the five q
 | merge, then 8-bit (B) | 2396.9 | 2418.2 | 3016.3 | 5.912 | 7.063 | 18.99 |
 | 4-bit NF4, adapter un-merged | 2058.8 | 2144.6 | 2746.9 | 4.511 | 5.628 | 24.13 |
 | merge, then 4-bit NF4 | 1820.9 | 1904.1 | 2506.9 | 3.136 | 3.888 | 35.85 |
+
+## 7. Class-only rule baseline (no model)
+
+Each image gets the most common training answer for its incident class. `label class` uses the labelled incident class (the best any class-only rule can do); `model class` uses the incident class the fine-tuned model answered. If the fine-tuned model is not above the rule, that question adds nothing beyond the incident class.
+
+Rule learned from train.json: damage_level: collapsed building -> high, fire -> high, flood -> high, normal -> none, traffic incident -> medium; human_presence: collapsed building -> none, fire -> none, flood -> uncertain, normal -> none, traffic incident -> uncertain
+
+| Rule | Field | Rule % (95% interval) | `fp16_lora` % | Model only right | Rule only right | p |
+| --- | --- | --- | --- | --- | --- | --- |
+| label class | damage_level | 91.4 (87.4 to 94.3) | 88.3 | 13 | 21 | 0.229 |
+| label class | human_presence | 58.8 (52.7 to 64.6) | 75.1 | 71 | 29 | 0.000 |
+| model class | damage_level | 90.7 (86.5 to 93.6) | 88.3 | 11 | 17 | 0.345 |
+| model class | human_presence | 59.9 (53.8 to 65.7) | 75.1 | 68 | 29 | 0.000 |
