@@ -315,7 +315,7 @@ results incomparable with the original run.
 | Item | Value |
 | --- | --- |
 | Base model | `vikhyatk/moondream2`, revision `2024-04-02` |
-| Adapter | `HarisAli-007/moondream-ft-disaster-VQA` (LoRA rank 64, on the text model and the image encoder) |
+| Adapter | `yasir273/moondream-ft-disaster-VQA` (LoRA rank 64, on the text model and the image encoder) |
 | Questions | The five questions in `common.py`, in that order |
 | Decoding | The model's defaults: greedy, up to 512 new tokens |
 | Libraries | `transformers==4.36.2`, `peft==0.7.1`, `bitsandbytes==0.45.5`, `torch==2.6.0` |

@@ -124,7 +124,7 @@ The copy in this repository is an earlier version that updates the whole
 model. The version that produced the published weights uses LoRA and came
 with the provided starter material. You do not need to train at all:
 the fine-tuned LoRA adapter is public on Hugging Face as
-`HarisAli-007/moondream-ft-disaster-VQA`, and step 5 downloads it by itself.
+`yasir273/moondream-ft-disaster-VQA`, and step 5 downloads it by itself.
 
 ### Step 4: score the saved predictions (any computer)
 

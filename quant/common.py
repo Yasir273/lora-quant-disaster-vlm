@@ -6,7 +6,7 @@ lives here so that every run uses the same model revision, adapter, questions,
 prompt format and decoding settings:
 
   * base model  : vikhyatk/moondream2, revision 2024-04-02 (pinned, custom code)
-  * adapter     : HarisAli-007/moondream-ft-disaster-VQA (PEFT LoRA r=64, alpha=16,
+  * adapter     : yasir273/moondream-ft-disaster-VQA (PEFT LoRA r=64, alpha=16,
                   target_modules = proj, fc1, fc2, Wqkv, out_proj -> the text model
                   AND the vision encoder both carry LoRA weights)
   * inference   : model.answer_question(model.encode_image(img), question, tokenizer=tokenizer)
@@ -33,7 +33,7 @@ from typing import Dict, List, Optional, Tuple
 
 MODEL_ID = "vikhyatk/moondream2"
 MD_REVISION = "2024-04-02"          # same revision as the fine-tuning notebook
-ADAPTER_ID = "HarisAli-007/moondream-ft-disaster-VQA"
+ADAPTER_ID = "yasir273/moondream-ft-disaster-VQA"
 
 # Order matters: index i of QUESTIONS maps to index i of FIELDS, exactly as the
 # original DisasterVQA Dataset class enumerates the annotation dict.
