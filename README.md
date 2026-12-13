@@ -7,7 +7,7 @@ description. It then tests whether the fine-tuned model can be compressed from
 16-bit to 8-bit weights without losing what fine-tuning gained.
 
 It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by
-[GROUP MEMBER NAMES].
+Muhammad Yasir (493399) and Rabia Luqman (582753).
 
 ## What you can run, and where
 
