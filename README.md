@@ -6,8 +6,13 @@ damage is, what is damaged, whether people are visible, and a short
 description. It then tests whether the fine-tuned model can be compressed from
 16-bit to 8-bit weights without losing what fine-tuning gained.
 
-It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by
-Muhammad Yasir (493399) and Rabia Luqman (582753).
+It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by:
+
+| Student Name | Registration Number |
+| --- | --- |
+| Muhammad Yasir | 493399 |
+| Rabia Luqman | 582753 |
+| Muhammad Nabeel | 539428 |
 
 ## What you can run, and where
 
