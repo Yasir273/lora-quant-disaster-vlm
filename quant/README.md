@@ -43,7 +43,7 @@ Face; no login or token is needed.
 3. Get the repository into Colab:
 
 ```bash
-!git clone https://github.com/yasir24seecs/lora-quant-disaster-vlm.git project
+!git clone https://github.com/Yasir273/lora-quant-disaster-vlm.git project
 %cd project
 ```
 
