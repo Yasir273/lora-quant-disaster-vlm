@@ -1,0 +1,27 @@
+{
+ "config": "gguf_moondream-ft-text-Q4_K_M.gguf",
+ "threads": 8,
+ "n_images": 1,
+ "load_s": 8.0,
+ "peak_rss_mb": 2731.5,
+ "median_s_per_image": 7.181,
+ "mean_s_per_image": 7.181,
+ "model_mb": 876.9,
+ "mmproj_mb": 840.1,
+ "per_image": [
+  {
+   "key": "flood/flood_image0214.jpg",
+   "seconds": 7.181,
+   "tokens": 104
+  }
+ ],
+ "predictions": {
+  "flood/flood_image0214.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a flooded area with numerous houses, buildings, and infrastructure partially submerged in water. The flooding has caused significant damage to property and likely disrupted the lives of the residents in the affected area.",
+   "human_presence": "visible",
+   "scene_analysis": "The image shows a large-scale flood affecting a residential area. Many houses and buildings are partially submerged in muddy water, indicating significant flooding. The surrounding landscape is heavily inundated, with water spreading over a wide area. The flooding appears to have caused extensive property damage and disruption."
+  }
+ }
+}
