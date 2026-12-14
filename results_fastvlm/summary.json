@@ -1,0 +1,1036 @@
+{
+  "n_images": 257,
+  "labels": "GPT-5.1 labels from val.json",
+  "reference": "fp16_lora",
+  "base": "fp16_none",
+  "order": [
+    "fp16_none",
+    "fp16_lora",
+    "int8_lora",
+    "int8_merged",
+    "int4_lora",
+    "int4_merged"
+  ],
+  "runs": {
+    "fp16_lora": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.953307392996109,
+          "strict_correct": 245,
+          "ci95_low": 0.920171104227657,
+          "ci95_high": 0.9730913201709053,
+          "lenient_acc": 0.7626459143968871,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.8949416342412452,
+          "strict_correct": 230,
+          "ci95_low": 0.8514614250523456,
+          "ci95_high": 0.9267886700245134
+        },
+        "human_presence": {
+          "strict_acc": 0.8054474708171206,
+          "strict_correct": 207,
+          "ci95_low": 0.7526985759185635,
+          "ci95_high": 0.849199280865017
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.9844357976653697,
+        "ci95_low": 0.9606710630998925,
+        "ci95_high": 0.9939312702702447
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 121,
+            "precision": 0.8264462809917356,
+            "recall": 0.847457627118644,
+            "f1": 0.8368200836820083
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 106,
+            "precision": 0.8490566037735849,
+            "recall": 0.743801652892562,
+            "f1": 0.7929515418502202
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 30,
+            "precision": 0.5666666666666667,
+            "recall": 0.9444444444444444,
+            "f1": 0.7083333333333334
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "uncertain": 106,
+          "none": 121,
+          "visible": 30
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.779368319621854
+      },
+      "damaged_objects": 0.4046875000000001,
+      "scene_analysis_bleu": 0.12291260285853574,
+      "meta": {
+        "tag": "fp16_lora",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "fp16",
+        "adapter": "lora",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "fp16",
+          "adapter": "lora",
+          "device": "cuda",
+          "weights_from": "apple/FastVLM-0.5B",
+          "skip_modules": [],
+          "load_base_s": 3.0,
+          "base_commit": "16375720c2d673fa583e57e9876afde27549c7d0",
+          "adapter_path": "checkpoints/fastvlm-lora",
+          "load_adapter_s": 0.8,
+          "lora_params": 8798208
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 1204.5,
+          "state_dict_mb": 1205.1
+        },
+        "gpu_mem_after_load_mb": 1215.9,
+        "gpu_peak_mem_inference_mb": 1386.0,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 3.024,
+          "mean_s_per_image": 3.08,
+          "p95_s_per_image": 3.949,
+          "mean_generated_tokens_per_image": 64.3,
+          "generated_tokens_per_s": 20.89
+        }
+      }
+    },
+    "fp16_none": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.0,
+          "strict_correct": 0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.014727712144075176,
+          "lenient_acc": 0.8054474708171206,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.0,
+          "strict_correct": 0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.014727712144075176
+        },
+        "human_presence": {
+          "strict_acc": 0.0,
+          "strict_correct": 0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.014727712144075176
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.014727712144075176
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "(other answer)": 257
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.0
+      },
+      "damaged_objects": 0.26541666666666663,
+      "scene_analysis_bleu": 0.024619342515832435,
+      "meta": {
+        "tag": "fp16_none",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "fp16",
+        "adapter": "none",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "fp16",
+          "adapter": "none",
+          "device": "cuda",
+          "weights_from": "apple/FastVLM-0.5B",
+          "skip_modules": [],
+          "load_base_s": 3.3,
+          "base_commit": "16375720c2d673fa583e57e9876afde27549c7d0"
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 1187.7,
+          "state_dict_mb": 1188.1
+        },
+        "gpu_mem_after_load_mb": 1199.1,
+        "gpu_peak_mem_inference_mb": 1369.2,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 11.219,
+          "mean_s_per_image": 11.565,
+          "p95_s_per_image": 14.575,
+          "mean_generated_tokens_per_image": 581.4,
+          "generated_tokens_per_s": 50.27
+        }
+      }
+    },
+    "int4_lora": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.953307392996109,
+          "strict_correct": 245,
+          "ci95_low": 0.920171104227657,
+          "ci95_high": 0.9730913201709053,
+          "lenient_acc": 0.7626459143968871,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.8988326848249028,
+          "strict_correct": 231,
+          "ci95_low": 0.8558949260386777,
+          "ci95_high": 0.9300226576596282
+        },
+        "human_presence": {
+          "strict_acc": 0.8054474708171206,
+          "strict_correct": 207,
+          "ci95_low": 0.7526985759185635,
+          "ci95_high": 0.849199280865017
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.9844357976653697,
+        "ci95_low": 0.9606710630998925,
+        "ci95_high": 0.9939312702702447
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 118,
+            "precision": 0.8389830508474576,
+            "recall": 0.8389830508474576,
+            "f1": 0.8389830508474576
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 109,
+            "precision": 0.8440366972477065,
+            "recall": 0.7603305785123967,
+            "f1": 0.8
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 30,
+            "precision": 0.5333333333333333,
+            "recall": 0.8888888888888888,
+            "f1": 0.6666666666666667
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "uncertain": 109,
+          "none": 118,
+          "visible": 30
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.7685499058380415
+      },
+      "damaged_objects": 0.41177083333333336,
+      "scene_analysis_bleu": 0.12416706242467929,
+      "meta": {
+        "tag": "int4_lora",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "int4",
+        "adapter": "lora",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "int4",
+          "adapter": "lora",
+          "device": "cuda",
+          "weights_from": "apple/FastVLM-0.5B",
+          "skip_modules": [
+            "vision_tower",
+            "mm_projector",
+            "lm_head"
+          ],
+          "load_base_s": 4.0,
+          "base_commit": "16375720c2d673fa583e57e9876afde27549c7d0",
+          "adapter_path": "checkpoints/fastvlm-lora",
+          "load_adapter_s": 0.9,
+          "lora_params": 8798208
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 692.6,
+          "state_dict_mb": 714.8
+        },
+        "gpu_mem_after_load_mb": 717.9,
+        "gpu_peak_mem_inference_mb": 888.0,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 4.153,
+          "mean_s_per_image": 4.179,
+          "p95_s_per_image": 5.095,
+          "mean_generated_tokens_per_image": 65.3,
+          "generated_tokens_per_s": 15.61
+        }
+      }
+    },
+    "int4_merged": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.9494163424124513,
+          "strict_correct": 244,
+          "ci95_low": 0.9153911336468794,
+          "ci95_high": 0.9702038021302357,
+          "lenient_acc": 0.7626459143968871,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.9027237354085603,
+          "strict_correct": 232,
+          "ci95_low": 0.86034432024107,
+          "ci95_high": 0.9332407520786826
+        },
+        "human_presence": {
+          "strict_acc": 0.7859922178988327,
+          "strict_correct": 202,
+          "ci95_low": 0.7318295643183671,
+          "ci95_high": 0.831730849357979
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.980544747081712,
+        "ci95_low": 0.9552727707009676,
+        "ci95_high": 0.9916620740477227
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 129,
+            "precision": 0.7906976744186046,
+            "recall": 0.864406779661017,
+            "f1": 0.825910931174089
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 99,
+            "precision": 0.8484848484848485,
+            "recall": 0.6942148760330579,
+            "f1": 0.7636363636363637
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 29,
+            "precision": 0.5517241379310345,
+            "recall": 0.8888888888888888,
+            "f1": 0.6808510638297872
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "uncertain": 99,
+          "none": 129,
+          "visible": 29
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.75679945288008
+      },
+      "damaged_objects": 0.41291666666666665,
+      "scene_analysis_bleu": 0.1218030861610907,
+      "meta": {
+        "tag": "int4_merged",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "int4",
+        "adapter": "merged",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "int4",
+          "adapter": "merged",
+          "device": "cuda",
+          "weights_from": "merged_fastvlm_fp16",
+          "skip_modules": [
+            "vision_tower",
+            "mm_projector",
+            "lm_head"
+          ],
+          "load_base_s": 11.1,
+          "base_commit": null
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 675.8,
+          "state_dict_mb": 697.7
+        },
+        "gpu_mem_after_load_mb": 700.4,
+        "gpu_peak_mem_inference_mb": 871.1,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 2.553,
+          "mean_s_per_image": 2.619,
+          "p95_s_per_image": 3.205,
+          "mean_generated_tokens_per_image": 63.9,
+          "generated_tokens_per_s": 24.39
+        }
+      }
+    },
+    "int8_lora": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.9494163424124513,
+          "strict_correct": 244,
+          "ci95_low": 0.9153911336468794,
+          "ci95_high": 0.9702038021302357,
+          "lenient_acc": 0.7587548638132295,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.8949416342412452,
+          "strict_correct": 230,
+          "ci95_low": 0.8514614250523456,
+          "ci95_high": 0.9267886700245134
+        },
+        "human_presence": {
+          "strict_acc": 0.8015564202334631,
+          "strict_correct": 206,
+          "ci95_low": 0.7485109729563906,
+          "ci95_high": 0.8457193952057431
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.980544747081712,
+        "ci95_low": 0.9552727707009676,
+        "ci95_high": 0.9916620740477227
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 121,
+            "precision": 0.8264462809917356,
+            "recall": 0.847457627118644,
+            "f1": 0.8368200836820083
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 105,
+            "precision": 0.8476190476190476,
+            "recall": 0.7355371900826446,
+            "f1": 0.7876106194690266
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 31,
+            "precision": 0.5483870967741935,
+            "recall": 0.9444444444444444,
+            "f1": 0.6938775510204082
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "uncertain": 105,
+          "none": 121,
+          "visible": 31
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.7727694180571477
+      },
+      "damaged_objects": 0.40114583333333337,
+      "scene_analysis_bleu": 0.12537793324931526,
+      "meta": {
+        "tag": "int8_lora",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "int8",
+        "adapter": "lora",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "int8",
+          "adapter": "lora",
+          "device": "cuda",
+          "weights_from": "apple/FastVLM-0.5B",
+          "skip_modules": [
+            "vision_tower",
+            "mm_projector",
+            "lm_head"
+          ],
+          "load_base_s": 3.6,
+          "base_commit": "16375720c2d673fa583e57e9876afde27549c7d0",
+          "adapter_path": "checkpoints/fastvlm-lora",
+          "load_adapter_s": 0.7,
+          "lora_params": 8798208
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 863.2,
+          "state_dict_mb": 865.2
+        },
+        "gpu_mem_after_load_mb": 871.2,
+        "gpu_peak_mem_inference_mb": 1041.9,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 9.965,
+          "mean_s_per_image": 9.984,
+          "p95_s_per_image": 12.389,
+          "mean_generated_tokens_per_image": 64.6,
+          "generated_tokens_per_s": 6.47
+        }
+      }
+    },
+    "int8_merged": {
+      "n": 257,
+      "fields": {
+        "incident_class": {
+          "strict_acc": 0.953307392996109,
+          "strict_correct": 245,
+          "ci95_low": 0.920171104227657,
+          "ci95_high": 0.9730913201709053,
+          "lenient_acc": 0.7626459143968871,
+          "lenient_counted": 257
+        },
+        "damage_level": {
+          "strict_acc": 0.8949416342412452,
+          "strict_correct": 230,
+          "ci95_low": 0.8514614250523456,
+          "ci95_high": 0.9267886700245134
+        },
+        "human_presence": {
+          "strict_acc": 0.8015564202334631,
+          "strict_correct": 206,
+          "ci95_low": 0.7485109729563906,
+          "ci95_high": 0.8457193952057431
+        }
+      },
+      "incident_vs_folder": {
+        "strict_acc": 0.9844357976653697,
+        "ci95_low": 0.9606710630998925,
+        "ci95_high": 0.9939312702702447
+      },
+      "human_presence": {
+        "per_class": {
+          "none": {
+            "support": 118,
+            "predicted": 121,
+            "precision": 0.8264462809917356,
+            "recall": 0.847457627118644,
+            "f1": 0.8368200836820083
+          },
+          "uncertain": {
+            "support": 121,
+            "predicted": 105,
+            "precision": 0.8476190476190476,
+            "recall": 0.7355371900826446,
+            "f1": 0.7876106194690266
+          },
+          "visible": {
+            "support": 18,
+            "predicted": 31,
+            "precision": 0.5483870967741935,
+            "recall": 0.9444444444444444,
+            "f1": 0.6938775510204082
+          }
+        },
+        "label_distribution": {
+          "uncertain": 121,
+          "none": 118,
+          "visible": 18
+        },
+        "prediction_distribution": {
+          "uncertain": 105,
+          "none": 121,
+          "visible": 31
+        },
+        "majority_class": "uncertain",
+        "majority_baseline_acc": 0.4708171206225681,
+        "macro_f1": 0.7727694180571477
+      },
+      "damaged_objects": 0.3955208333333334,
+      "scene_analysis_bleu": 0.12584309865216228,
+      "meta": {
+        "tag": "int8_merged",
+        "model": "fastvlm",
+        "model_id": "apple/FastVLM-0.5B",
+        "precision": "int8",
+        "adapter": "merged",
+        "quantize_vision": false,
+        "n_images": 257,
+        "limit": 0,
+        "seed": 0,
+        "versions": {
+          "python": "3.10.12",
+          "torch": "2.7.0+cu128",
+          "cuda": "12.8",
+          "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+          "transformers": "4.57.1",
+          "peft": "0.21.3",
+          "bitsandbytes": "0.49.0",
+          "accelerate": "1.12.0",
+          "torchvision": "0.22.0+cu128",
+          "numpy": "2.2.6",
+          "timm": "1.0.22"
+        },
+        "load_info": {
+          "model_id": "apple/FastVLM-0.5B",
+          "precision": "int8",
+          "adapter": "merged",
+          "device": "cuda",
+          "weights_from": "merged_fastvlm_fp16",
+          "skip_modules": [
+            "vision_tower",
+            "mm_projector",
+            "lm_head"
+          ],
+          "load_base_s": 7.0,
+          "base_commit": null
+        },
+        "weights_mb": {
+          "get_memory_footprint_mb": 846.5,
+          "state_dict_mb": 848.1
+        },
+        "gpu_mem_after_load_mb": 863.2,
+        "gpu_peak_mem_inference_mb": 1025.8,
+        "timing": {
+          "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+          "images_timed": 254,
+          "median_s_per_image": 8.425,
+          "mean_s_per_image": 8.379,
+          "p95_s_per_image": 10.188,
+          "mean_generated_tokens_per_image": 64.4,
+          "generated_tokens_per_s": 7.68
+        }
+      }
+    }
+  },
+  "vs_reference": {
+    "fp16_none": {
+      "incident_class": {
+        "lost": 245,
+        "gained": 0,
+        "mcnemar_p": 3.5373746401666845e-74,
+        "answers_changed": 257,
+        "answers_changed_share": 1.0
+      },
+      "damage_level": {
+        "lost": 230,
+        "gained": 0,
+        "mcnemar_p": 1.1591269220898192e-69,
+        "answers_changed": 257,
+        "answers_changed_share": 1.0
+      },
+      "human_presence": {
+        "lost": 207,
+        "gained": 0,
+        "mcnemar_p": 9.723461371658034e-63,
+        "answers_changed": 257,
+        "answers_changed_share": 1.0
+      }
+    },
+    "int8_lora": {
+      "incident_class": {
+        "lost": 1,
+        "gained": 0,
+        "mcnemar_p": 1.0,
+        "answers_changed": 1,
+        "answers_changed_share": 0.0038910505836575876
+      },
+      "damage_level": {
+        "lost": 0,
+        "gained": 0,
+        "mcnemar_p": 1.0,
+        "answers_changed": 0,
+        "answers_changed_share": 0.0
+      },
+      "human_presence": {
+        "lost": 1,
+        "gained": 0,
+        "mcnemar_p": 1.0,
+        "answers_changed": 1,
+        "answers_changed_share": 0.0038910505836575876
+      }
+    },
+    "int8_merged": {
+      "incident_class": {
+        "lost": 0,
+        "gained": 0,
+        "mcnemar_p": 1.0,
+        "answers_changed": 0,
+        "answers_changed_share": 0.0
+      },
+      "damage_level": {
+        "lost": 0,
+        "gained": 0,
+        "mcnemar_p": 1.0,
+        "answers_changed": 0,
+        "answers_changed_share": 0.0
+      },
+      "human_presence": {
+        "lost": 2,
+        "gained": 1,
+        "mcnemar_p": 1.0,
+        "answers_changed": 3,
+        "answers_changed_share": 0.011673151750972763
+      }
+    },
+    "int4_lora": {
+      "incident_class": {
+        "lost": 1,
+        "gained": 1,
+        "mcnemar_p": 1.0,
+        "answers_changed": 2,
+        "answers_changed_share": 0.007782101167315175
+      },
+      "damage_level": {
+        "lost": 0,
+        "gained": 1,
+        "mcnemar_p": 1.0,
+        "answers_changed": 1,
+        "answers_changed_share": 0.0038910505836575876
+      },
+      "human_presence": {
+        "lost": 2,
+        "gained": 2,
+        "mcnemar_p": 1.0,
+        "answers_changed": 4,
+        "answers_changed_share": 0.01556420233463035
+      }
+    },
+    "int4_merged": {
+      "incident_class": {
+        "lost": 2,
+        "gained": 1,
+        "mcnemar_p": 1.0,
+        "answers_changed": 3,
+        "answers_changed_share": 0.011673151750972763
+      },
+      "damage_level": {
+        "lost": 0,
+        "gained": 2,
+        "mcnemar_p": 0.5,
+        "answers_changed": 2,
+        "answers_changed_share": 0.007782101167315175
+      },
+      "human_presence": {
+        "lost": 7,
+        "gained": 2,
+        "mcnemar_p": 0.1796875,
+        "answers_changed": 9,
+        "answers_changed_share": 0.03501945525291829
+      }
+    }
+  },
+  "retention": {
+    "fp16_lora": {
+      "incident_class": {
+        "base_anchor": 0.8054474708171206,
+        "fine_tuned": 0.953307392996109,
+        "run": 0.953307392996109,
+        "retention": 1.0
+      },
+      "damage_level": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8949416342412452,
+        "run": 0.8949416342412452,
+        "retention": 1.0
+      },
+      "human_presence": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8054474708171206,
+        "run": 0.8054474708171206,
+        "retention": 1.0
+      }
+    },
+    "int8_lora": {
+      "incident_class": {
+        "base_anchor": 0.8054474708171206,
+        "fine_tuned": 0.953307392996109,
+        "run": 0.9494163424124513,
+        "retention": 0.9736842105263152
+      },
+      "damage_level": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8949416342412452,
+        "run": 0.8949416342412452,
+        "retention": 1.0
+      },
+      "human_presence": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8054474708171206,
+        "run": 0.8015564202334631,
+        "retention": 0.9951690821256038
+      }
+    },
+    "int8_merged": {
+      "incident_class": {
+        "base_anchor": 0.8054474708171206,
+        "fine_tuned": 0.953307392996109,
+        "run": 0.953307392996109,
+        "retention": 1.0
+      },
+      "damage_level": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8949416342412452,
+        "run": 0.8949416342412452,
+        "retention": 1.0
+      },
+      "human_presence": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8054474708171206,
+        "run": 0.8015564202334631,
+        "retention": 0.9951690821256038
+      }
+    },
+    "int4_lora": {
+      "incident_class": {
+        "base_anchor": 0.8054474708171206,
+        "fine_tuned": 0.953307392996109,
+        "run": 0.953307392996109,
+        "retention": 1.0
+      },
+      "damage_level": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8949416342412452,
+        "run": 0.8988326848249028,
+        "retention": 1.0043478260869565
+      },
+      "human_presence": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8054474708171206,
+        "run": 0.8054474708171206,
+        "retention": 1.0
+      }
+    },
+    "int4_merged": {
+      "incident_class": {
+        "base_anchor": 0.8054474708171206,
+        "fine_tuned": 0.953307392996109,
+        "run": 0.9494163424124513,
+        "retention": 0.9736842105263152
+      },
+      "damage_level": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8949416342412452,
+        "run": 0.9027237354085603,
+        "retention": 1.008695652173913
+      },
+      "human_presence": {
+        "base_anchor": 0.0,
+        "fine_tuned": 0.8054474708171206,
+        "run": 0.7859922178988327,
+        "retention": 0.9758454106280193
+      }
+    }
+  },
+  "class_rule": {
+    "table": {
+      "damage_level": {
+        "collapsed building": "high",
+        "fire": "high",
+        "flood": "high",
+        "normal": "none",
+        "traffic incident": "medium"
+      },
+      "human_presence": {
+        "collapsed building": "none",
+        "fire": "none",
+        "flood": "uncertain",
+        "normal": "none",
+        "traffic incident": "uncertain"
+      }
+    },
+    "versions": {
+      "label class": {
+        "damage_level": {
+          "strict_acc": 0.914396887159533,
+          "strict_correct": 235,
+          "ci95_low": 0.8737964799662181,
+          "ci95_high": 0.9427910582178751,
+          "model_only_right": 2,
+          "rule_only_right": 7,
+          "mcnemar_p": 0.1796875,
+          "model_acc": 0.8949416342412452
+        },
+        "human_presence": {
+          "strict_acc": 0.5875486381322957,
+          "strict_correct": 151,
+          "ci95_low": 0.526503861233027,
+          "ci95_high": 0.6460146327495281,
+          "model_only_right": 72,
+          "rule_only_right": 16,
+          "mcnemar_p": 1.1915233414863414e-09,
+          "model_acc": 0.8054474708171206
+        }
+      },
+      "model class": {
+        "damage_level": {
+          "strict_acc": 0.8910505836575876,
+          "strict_correct": 229,
+          "ci95_low": 0.8470430696275002,
+          "ci95_high": 0.9235395368279118,
+          "model_only_right": 1,
+          "rule_only_right": 0,
+          "mcnemar_p": 1.0,
+          "model_acc": 0.8949416342412452
+        },
+        "human_presence": {
+          "strict_acc": 0.5914396887159533,
+          "strict_correct": 152,
+          "ci95_low": 0.5304222276265027,
+          "ci95_high": 0.649763754977499,
+          "model_only_right": 70,
+          "rule_only_right": 15,
+          "mcnemar_p": 1.1724940227199809e-09,
+          "model_acc": 0.8054474708171206
+        }
+      }
+    }
+  }
+}

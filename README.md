@@ -53,7 +53,7 @@ project from scratch.
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
 | `eda_disasterM3.ipynb` | A look at the DisasterM3 dataset as a possible second data source |
-| `reports/`, `research_notes/` | The literature review and the research notes behind it |
+| `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report, and the research notes behind them |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The local Python environment (see below) |
 
 ## What is not in this repository
@@ -258,8 +258,12 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
   against 3 to 5% for 8-bit, though accuracy barely moves.
 - **A CPU is not enough.** On the laptop CPU one image takes about 2 minutes,
   about 36 times slower than the GPU, so a GPU or accelerator is needed.
-- **FastVLM was not run.** Its scripts are here, but its adapter has not been
-  trained.
+- **FastVLM confirms the result.** FastVLM-0.5B was fine-tuned with
+  `quant/train_fastvlm_lora.py` (Docker image from `docker/Dockerfile.fastvlm`)
+  and scored at 16, 8 and 4 bit; results are in `results_fastvlm/`. As with
+  Moondream2, merging the adapter and then compressing to 4-bit is its fastest
+  and smallest setup (2.55 s per image, 0.87 GB peak GPU memory) with no
+  significant accuracy change. Details are in the final report in `reports/`.
 
 ## Things to be careful about
 
