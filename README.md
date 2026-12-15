@@ -46,6 +46,8 @@ project from scratch.
 | `quant/` | Step 5: the 16-bit vs 8-bit vs 4-bit experiment, with its own README. Also `cpu_timing.py` (CPU-only timing) and `predict_images.py` (any folder of images at 16, 8 and 4 bit) |
 | `docker/` | The Dockerfile and step-by-step commands we used to run everything on the laptop GPU |
 | `results/` | Our laptop results: predictions (`preds_*.json`), run details with memory and timing (`meta_*.json`), CPU timing (`cpu_*.json`) and the scored tables (`summary.md`, `summary.json`) |
+| `human_labels/` | Hand labels for the three scored questions of all 257 validation images by one group member (`human_labels_val.json`), and the raw Label Studio export they came from |
+| `results_human/` | The human label check: agreement of the GPT-5.1 labels with the human labels (Cohen's kappa), and every run scored against both, with paired tests (`summary.md`, `summary.json`, chart). Made by `quant/score_human_labels.py` and `quant/plot_human_labels.py` |
 | `results_compare/` | FastVLM against Moondream2 on the same images, image by image with McNemar's test (made by `quant/compare_models.py`) |
 | `gguf_cpu_check/` | The llama.cpp GGUF 4-bit CPU side check: scripts, logs and answers on 20 images (no model files), with its own README |
 | `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
