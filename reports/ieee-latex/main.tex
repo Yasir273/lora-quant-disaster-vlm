@@ -1,0 +1,308 @@
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+% put a figure caption inside a table float, so a chart sits directly under its table
+\makeatletter
+\newcommand{\figcaption}[1]{\def\@captype{figure}\caption{#1}}
+\makeatother
+
+\begin{document}
+
+\title{Aerial Disaster Question Answering with a Small Vision Language Model: Fine Tuning, Evaluation and Compression for Edge Devices}
+
+\author{
+\IEEEauthorblockN{Muhammad Yasir}
+\IEEEauthorblockA{Reg. no. 493399}
+\and
+\IEEEauthorblockN{Rabia Luqman}
+\IEEEauthorblockA{Reg. no. 582753}
+\and
+\IEEEauthorblockN{Muhammad Nabeel}
+\IEEEauthorblockA{Reg. no. 539428}
+\and
+\IEEEauthorblockA{\textit{CS 878 Deep Learning, Fall 2026}\\ Instructor: Dr.\ Hashir Kiani}
+}
+
+\maketitle
+
+\begin{abstract}
+Responders need answers from drone images within seconds, often where power and connectivity are scarce, so the model should run on the device. We test whether a compact vision language model (VLM), fine tuned with LoRA, can answer questions about aerial disaster images from AIDER accurately and cheaply enough for edge use, and whether compression keeps the fine tuning gain. We evaluate Moondream2 (1.86B parameters) and FastVLM (0.5B) at 16, 8 and 4 bits on a small 8\,GB laptop GPU, and Moondream2 on a laptop CPU, as stand ins for edge hardware. On 257 held out images fine tuned Moondream2 reaches 96.1\% on incident class, 88.3\% on damage level and 75.1\% on human presence; FastVLM reaches 95.3\%, 89.5\% and 80.5\%. Compression keeps 96\% to 100\% of the gain with no significant change (McNemar $p \geq 0.18$). Merging the adapter before 4 bit quantization is the fastest and smallest setting for both models, while 8 bit is slower than 16 bit. A rule that uses only the incident class matches both models on damage level, so damage grading is not shown. FastVLM merged then quantized to 4 bits uses the fewest resources (2.55\,s per image, 0.87\,GB) at similar accuracy, making it the strongest edge candidate; on device testing is future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+vision language models, visual question answering, LoRA, quantization, edge computing, disaster response, UAV imagery
+\end{IEEEkeywords}
+
+\section{Introduction}
+After a flood, fire or building collapse, responders need to know what happened, how severe it is and whether people are visible. Cloud based analysis is hard to rely on where power and bandwidth are scarce, so images should be analysed on the drone or on a small device in the field \cite{kyrkou2019,kyrkou2020}. Small CNNs already run on such hardware but output one label per image \cite{kyrkou2019,kyrkou2020,shianios2024}. A VLM answers free questions, so one model can cover incident type, damage and human presence, at the cost of size and latency, the main obstacles to VLMs at the edge \cite{sharshar2025,rashid2025}.
+
+The project was proposed in October 2026 as real time disaster assessment with VLMs on edge devices: a disaster VQA dataset from AIDER, LoRA fine tuning of Moondream2, accuracy before and after fine tuning, latency and memory, and a prototype. Our literature review then found no study that tests whether a fine tuning gain survives compression of a VLM, and added 8 and 4 bit quantization, a class only rule baseline, an out of split test, CPU timing and an optional second model, FastVLM. Table~\ref{tab:plan} in the appendix lists what was delivered. Our contributions are:
+\begin{enumerate}
+\item A LoRA fine tuned Moondream2 \cite{moondream2} evaluated on 257 held out images with exact match accuracy, 95\% intervals, per class precision and recall, and a class only rule baseline.
+\item Five compressed versions per model (8 and 4 bit, adapter kept separate or merged first) compared image by image with McNemar's test, for Moondream2 and for FastVLM 0.5B \cite{fastvlm}, which we fine tuned ourselves.
+\item Peak memory and time per image on a small laptop GPU and a laptop CPU, including a llama.cpp 4 bit CPU side check.
+\item An out of split test on 300 unseen normal and 485 traffic incident images.
+\end{enumerate}
+
+\section{Related Work}
+\textbf{Aerial disaster recognition.} EmergencyNet classifies AIDER scenes at 95.7\% macro F1 with 90,892 parameters on an ARM board \cite{kyrkou2020}, and DiRecNetV2 reaches 0.964 F1 at 176 FPS on a Jetson Orin \cite{shianios2024}, so incident type alone does not need a large model.
+
+\textbf{Disaster VQA.} FloodNet \cite{floodnet}, DisasterM3 \cite{disasterm3}, DisasterVQA \cite{disastervqa} and DisasterBench \cite{disasterbench} find recognition easy and fine detail hard. LoRA lifts 2B to 7B VLMs to GPT-4o level on these benchmarks \cite{disasterm3,disasterbench}, but none reports memory or speed, and all use human labels. POPE shows that accuracy alone hides biased yes or no answers \cite{pope}.
+
+\textbf{LoRA and quantization.} LoRA trains low rank matrices beside frozen weights \cite{lora}. QLoRA \cite{qlora} and LoftQ \cite{loftq} train the adapter on a 4 bit base, and QA-LoRA reports that merging an adapter and then quantizing loses accuracy \cite{qalora}; all three use text only models. For VLMs, MBQ finds the vision encoder tolerant of quantization \cite{mbq} and SPEED-Q finds 4 bits costs little on a 2B model \cite{speedq}. SmolVLM reports memory only on data centre GPUs \cite{smolvlm}. No reviewed study quantizes a small VLM that carries a task adapter and measures it on a small GPU; this report fills that gap for one dataset.
+
+\section{Dataset and Labels}
+We use 2,578 AIDER drone images \cite{kyrkou2020}: all flood (526), fire (521) and collapsed building (511) images and 1,020 normal images. Ten percent of each class was held out, giving 2,321 training and 257 validation images. GPT-5.1 answered five questions per image: incident class, damage level (none, low, medium, high), damaged objects, human presence (visible, none, uncertain) and a short scene description. The three closed questions are scored. Labels are skewed: damage is high 139, none 97, medium 21; human presence is uncertain 121, none 118, visible 18. The GPT-5.1 incident class agrees with the AIDER folder name on 96.5\% of images. Because AIDER frames come from video, we checked for near duplicates by perceptual hash; four validation images are close to a training image, and removing them moves no accuracy by more than 0.4 points. The planned manual review of the labels was not done, so the scores measure agreement with GPT-5.1.
+
+\section{Methodology}
+Fig.~\ref{fig:pipeline} summarises the pipeline.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_pipeline.png}
+\caption{Project pipeline, from drone images to a compressed model for an edge device.}
+\label{fig:pipeline}
+\end{figure*}
+
+\begin{table*}[!t]
+\centering
+\caption{Exact match accuracy on 257 validation images, \% (95\% Wilson interval). Bold: the recommended setting.}
+\label{tab:acc}
+\begin{tabular}{llccc}
+\toprule
+Model & Setting & Incident class & Damage level & Human presence \\
+\midrule
+\multirow{6}{*}{Moondream2 1.86B} & 16 bit, no fine tuning & 0.0 (0.0--1.5) & 53.7 (47.6--59.7) & 33.5 (28.0--39.4) \\
+ & 16 bit fine tuned (baseline) & 96.1 (93.0--97.9) & 88.3 (83.8--91.7) & 75.1 (69.5--80.0) \\
+ & 8 bit, adapter separate & 96.1 (93.0--97.9) & 88.3 (83.8--91.7) & 74.3 (68.6--79.3) \\
+ & Merge, then 8 bit & 95.7 (92.5--97.6) & 88.3 (83.8--91.7) & 74.3 (68.6--79.3) \\
+ & 4 bit, adapter separate & 96.1 (93.0--97.9) & 87.9 (83.4--91.4) & 74.3 (68.6--79.3) \\
+ & \textbf{Merge, then 4 bit} & \textbf{96.1} (93.0--97.9) & \textbf{87.5} (83.0--91.0) & \textbf{73.5} (67.8--78.6) \\
+\midrule
+\multirow{6}{*}{FastVLM 0.5B} & 16 bit, no fine tuning & 0.0 & 0.0 & 0.0 \\
+ & 16 bit fine tuned (baseline) & 95.3 (92.0--97.3) & 89.5 (85.1--92.7) & 80.5 (75.3--84.9) \\
+ & 8 bit, adapter separate & 94.9 (91.5--97.0) & 89.5 (85.1--92.7) & 80.2 (74.9--84.6) \\
+ & Merge, then 8 bit & 95.3 (92.0--97.3) & 89.5 (85.1--92.7) & 80.2 (74.9--84.6) \\
+ & 4 bit, adapter separate & 95.3 (92.0--97.3) & 89.9 (85.6--93.0) & 80.5 (75.3--84.9) \\
+ & \textbf{Merge, then 4 bit} & \textbf{94.9} (91.5--97.0) & \textbf{90.3} (86.0--93.3) & \textbf{78.6} (73.2--83.2) \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\includegraphics[width=0.8\textwidth]{fig_accuracy_both_models.png}
+\figcaption{Accuracy for every setting of both models (the data of Table~\ref{tab:acc}). No compressed setting differs significantly from its model's 16 bit baseline.}
+\label{fig:acc}
+\end{table*}
+
+\textbf{Models and adapters.} Moondream2 \cite{moondream2} (revision 2024-04-02, SigLIP encoder and Phi-1.5 language model) carries an existing LoRA adapter (rank 64, alpha 16) on the language model and vision encoder, trained on the same training images; its epochs and loss were not recorded. FastVLM 0.5B \cite{fastvlm} was fine tuned by us: LoRA rank 16, alpha 32, dropout 0.05 on the language model, AdamW at $10^{-4}$, 8 examples per step, 3\% warm up then cosine decay, one epoch of 11,605 image and question pairs in 64.3 minutes. Its loss fell from 3.67 to about 0.5 (Fig.~\ref{fig:loss}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig_fastvlm_loss.png}
+\caption{FastVLM 0.5B LoRA training loss over one epoch. No validation loss was logged.}
+\label{fig:loss}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{Peak memory and median time per image, batch size 1. GPU rows: all 257 validation images. CPU rows: 20 images (llama.cpp RAM for one image), with the number of answers that match the GPU 16 bit model (incident / damage / human).}
+\label{tab:cost}
+\begin{tabular}{lllccc}
+\toprule
+Model & Setting & Platform & Peak memory GB & s per image & Same as GPU \\
+\midrule
+\multirow{5}{*}{Moondream2 1.86B} & 16 bit (baseline) & GPU & 4.31 & 3.66 & -- \\
+ & 8 bit, adapter separate & GPU & 3.25 & 9.84 & -- \\
+ & Merge, then 8 bit & GPU & 3.02 & 5.91 & -- \\
+ & 4 bit, adapter separate & GPU & 2.75 & 4.51 & -- \\
+ & \textbf{Merge, then 4 bit} & GPU & \textbf{2.51} & \textbf{3.14} & -- \\
+\midrule
+\multirow{5}{*}{FastVLM 0.5B} & 16 bit (baseline) & GPU & 1.39 & 3.02 & -- \\
+ & 8 bit, adapter separate & GPU & 1.04 & 9.97 & -- \\
+ & Merge, then 8 bit & GPU & 1.03 & 8.43 & -- \\
+ & 4 bit, adapter separate & GPU & 0.89 & 4.15 & -- \\
+ & \textbf{Merge, then 4 bit} & GPU & \textbf{0.87} & \textbf{2.55} & -- \\
+\midrule
+\multirow{3}{*}{Moondream2 (merged)} & 32 bit, PyTorch & CPU & 11.3 (RAM) & 131.9 & 20 / 20 / 20 \\
+ & Dynamic 8 bit, PyTorch & CPU & 15.0 (RAM) & 120.5 & 20 / 18 / 13 \\
+ & llama.cpp GGUF Q4\_K\_M & CPU & 2.7 (RAM) & 7.5 & 20 / 20 / 18 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\includegraphics[width=0.8\textwidth]{fig_table8_speed_memory.png}
+\figcaption{Time per image and peak GPU memory for every GPU setting of both models (the GPU rows of Table~\ref{tab:cost}).}
+\label{fig:cost}
+\end{table*}
+
+\textbf{Inference and compression.} Each image is encoded once and the five questions are asked with greedy decoding, batch size 1. We use bitsandbytes 8 bit (LLM.int8 \cite{llmint8}) and 4 bit (NF4 \cite{qlora}) on the language model's linear layers; the vision encoder, embeddings and output layer stay at 16 bits. The adapter is either kept separate, as QLoRA serves it \cite{qlora}, or merged into the 16 bit weights before quantization, the setting QA-LoRA warns against \cite{qalora}. With the 16 bit fine tuned and untuned runs this gives six runs per model on all 257 validation images.
+
+\textbf{Metrics.} Exact match accuracy on the three closed questions after normalisation, with 95\% Wilson intervals; per class precision, recall and F1 for human presence, following POPE \cite{pope}; and the exact McNemar test against the 16 bit fine tuned baseline on the same images. A class only rule gives each image the most common training answer for its incident class (damage: high for disasters, none for normal), to test whether the model reads more than the incident type.
+
+\textbf{Test platforms.} We had no embedded board, so an NVIDIA RTX PRO 1000 Blackwell laptop GPU (8\,GB) stands in for an edge accelerator and the same laptop's Intel Core Ultra 7 255H CPU stands in for a CPU only board. All runs used Docker with PyTorch 2.7.0 and CUDA 12.8. Time per image is the median over images of the time for all five questions. The CPU test used 20 validation images.
+
+\section{Results}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_examples.png}
+\caption{Answers of both models after merging and 4 bit quantization on three validation images. Green matches the GPT-5.1 label, coral differs. The right image shows the damage grading error behind the class only rule result.}
+\label{fig:examples}
+\end{figure*}
+
+\subsection{Accuracy and compression}
+Fine tuning is what makes both models usable: untuned, neither answers the incident question with a class word (0\%). Every compressed setting stays within 1.9 points of its model's 16 bit baseline on every question (Table~\ref{tab:acc}, Fig.~\ref{fig:acc}) and keeps 96\% to 100\% of the fine tuning gain. No change is significant (all $p \geq 0.18$, Table~\ref{tab:mcnemar} in the appendix). Almost every changed answer is in human presence, and 4 bit flips more of them than 8 bit (11.3\% of images for Moondream2 merge then 4 bit).
+
+
+\subsection{Human presence and the class only rule}
+Moondream2 finds 17 of the 18 images labelled visible (recall 94.4\%) but also answers visible for 31 others (precision 35.4\%, macro F1 69.6); FastVLM keeps the recall with precision 56.7\% (macro F1 77.9). Compression keeps both patterns. Table~\ref{tab:rule} compares the models with the class only rule. On damage level neither model beats the rule, so their damage scores do not show severity grading; on human presence both clearly beat it.
+
+\begin{table}[!t]
+\centering
+\caption{Fine tuned 16 bit models against the class only rule (exact McNemar test).}
+\label{tab:rule}
+\begin{tabular}{lccc}
+\toprule
+Question and model & Rule \% & Model \% & $p$ \\
+\midrule
+Damage, Moondream2 & 91.4 & 88.3 & 0.23 \\
+Damage, FastVLM & 91.4 & 89.5 & 0.18 \\
+Human, Moondream2 & 58.8 & 75.1 & $<$0.001 \\
+Human, FastVLM & 58.8 & 80.5 & $<$0.001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{FastVLM against Moondream2}
+On the same 257 images the two models do not differ significantly on any question. FastVLM's human presence lead is $p = 0.054$ at 16 bit (30 images only FastVLM gets right, 16 only Moondream2) and $p = 0.13$ for merge then 4 bit, and no setting stays below 0.05 after a Holm correction. Fig.~\ref{fig:examples} shows typical answers.
+
+
+\subsection{Memory and speed}
+Merging the adapter and then quantizing to 4 bits is the fastest and smallest setting for both models (Table~\ref{tab:cost}, Fig.~\ref{fig:cost}): for Moondream2 it is 14\% faster than 16 bit with 1.8\,GB less peak memory, and FastVLM in this setting needs 2.55\,s and 0.87\,GB. Every bitsandbytes 8 bit run is slower than 16 bit. On the CPU, PyTorch needs about two minutes per image; a llama.cpp side check of the merged Moondream2 (language model in GGUF Q4\_K\_M, image encoder at 16 bit, 8 threads) took 7.5\,s and 2.7\,GB for one image and matched the GPU on all 20 incident and damage answers. FastVLM cannot run in llama.cpp, whose code does not support its image encoder.
+
+
+\subsection{Images outside the split}
+On unseen AIDER images the 16 bit Moondream2 names 288 of 300 normal scenes (96.0\%) and 428 of 485 traffic incidents (88.2\%), although traffic incident was left out of the dataset; most misses call a crash a collapsed building. Its damage answers are less stable: 55 of the 300 normal images got medium or high damage.
+
+\subsection{Recommendation}
+Table~\ref{tab:rec} gives the recommended setting per deployment case.
+
+\begin{table}[!t]
+\centering
+\caption{Recommended configuration by deployment case.}
+\label{tab:rec}
+\begin{tabular}{@{}L{1.9cm}L{2.5cm}L{3.6cm}@{}}
+\toprule
+Case & Configuration & Why \\
+\midrule
+Any GPU class accelerator & Merge adapter, then 4 bit NF4 & Fastest and smallest for both models, no significant accuracy loss \\
+Most constrained edge device & FastVLM 0.5B, merge then 4 bit & Lowest resource use tested (2.55\,s, 0.87\,GB) at similar accuracy; not yet tested on unseen images or a real board \\
+CPU only device & llama.cpp GGUF 4 bit, not PyTorch & 7.5\,s against about 2 minutes per image; needs timing on a real edge CPU \\
+Any device & Avoid bitsandbytes 8 bit & Slowest setting, no accuracy benefit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\textbf{Merging before 4 bit did not lose accuracy.} QA-LoRA reports a drop when an adapter is merged and then quantized \cite{qalora}, and QLoRA and LoftQ train the adapter on the quantized base to offset quantization error \cite{qlora,loftq}. Our adapters were trained in 16 bit, yet merge then 4 bit lost nothing significant on either model. QA-LoRA's adapter partly corrects quantization error that merging discards, while ours never had that correction to lose; our vision encoder and output layer stay at 16 bits; and our closed questions leave a wider margin than MMLU. Those papers use 7B to 13B text models, so our result does not refute them, but their warnings did not apply here. With 257 images we cannot rule out a loss of 2 to 3 points.
+
+\textbf{8 bit was slower than 16 bit.} LLM.int8 is designed to save memory, not time \cite{llmint8}: it splits outlier features into 16 bit at every layer, which costs more than a plain 16 bit product at batch size 1, and a separate adapter adds another 16 bit branch. NF4 instead reads four times less weight memory, which matters because single image decoding is limited by memory reads.
+
+\textbf{Damage level and labels.} In these labels damage is almost a function of incident class, so a claim about damage grading would need labels that vary within a class. All labels come from GPT-5.1; against the human AIDER folder names Moondream2's incident class is right on 99.2\% of images, but human presence has only 18 visible images and the models over report people.
+
+\textbf{Limitations.} One dataset and split, two models with adapters trained differently, a laptop GPU and CPU instead of an edge board, 20 CPU images, no quantization aware training, and an out of split test on Moondream2 only.
+
+\section{Conclusion and Future Work}
+A compact fine tuned VLM is practical for disaster question answering on a device with a GPU class accelerator. Fine tuning gives the gain, and merging the adapter before 4 bit quantization keeps it while making both models faster and smaller; 8 bit LLM.int8 saves memory but costs time. Both models answer incident class and human presence well, but neither shows damage grading beyond the incident class. FastVLM merged then quantized to 4 bits is the strongest edge candidate. Future work: human verified labels with real severity variation, quantizing the vision encoder \cite{mbq} or merging image tokens \cite{tome}, quantization aware adapters \cite{qlora,loftq}, FastVLM on unseen images, and timing on a real edge board and a real edge CPU.
+
+\FloatBarrier
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{99}
+\bibitem{kyrkou2019} C. Kyrkou and T. Theocharides, ``Deep-learning-based aerial image classification for emergency response applications using unmanned aerial vehicles,'' in \textit{Proc. IEEE/CVF CVPRW}, 2019, pp. 517--525, doi: 10.1109/CVPRW.2019.00077.
+\bibitem{kyrkou2020} C. Kyrkou and T. Theocharides, ``EmergencyNet: Efficient aerial image classification for drone-based emergency monitoring using atrous convolutional feature fusion,'' \textit{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 13, pp. 1687--1699, 2020, doi: 10.1109/JSTARS.2020.2969809.
+\bibitem{shianios2024} D. Shianios, P. Kolios, and C. Kyrkou, ``DiRecNetV2: A transformer-enhanced network for aerial disaster recognition,'' \textit{SN Comput. Sci.}, vol. 5, no. 6, Art. no. 770, 2024, doi: 10.1007/s42979-024-03066-y.
+\bibitem{smolvlm} A. Marafioti \textit{et al.}, ``SmolVLM: Redefining small and efficient multimodal models,'' 2025, arXiv:2504.05299. Preprint.
+\bibitem{floodnet} M. Rahnemoonfar \textit{et al.}, ``FloodNet: A high resolution aerial imagery dataset for post flood scene understanding,'' \textit{IEEE Access}, vol. 9, pp. 89644--89654, 2021, doi: 10.1109/ACCESS.2021.3090981.
+\bibitem{disasterm3} J. Wang \textit{et al.}, ``DisasterM3: A remote sensing vision-language dataset for disaster damage assessment and response,'' in \textit{Proc. NeurIPS Datasets and Benchmarks Track}, 2025. [Online]. Available: \url{https://openreview.net/forum?id=sQO1ZEQGqX}
+\bibitem{disastervqa} A. Al-Mohannadi, A. Firoz, Y. Yang, M. Imran, and F. Ofli, ``DisasterVQA: A visual question answering benchmark dataset for disaster scenes,'' \textit{Proc. Int. AAAI Conf. Web Social Media}, vol. 20, no. 1, pp. 2711--2722, 2026, doi: 10.1609/icwsm.v20i1.42776.
+\bibitem{disasterbench} T. Zhang \textit{et al.}, ``DisasterBench: A multimodal benchmark for UAV-based disaster response in complex environments,'' 2026, arXiv:2606.06217. Preprint.
+\bibitem{pope} Y. Li \textit{et al.}, ``Evaluating object hallucination in large vision-language models,'' in \textit{Proc. EMNLP}, 2023, pp. 292--305, doi: 10.18653/v1/2023.emnlp-main.20.
+\bibitem{lora} E. J. Hu \textit{et al.}, ``LoRA: Low-rank adaptation of large language models,'' in \textit{Proc. ICLR}, 2022. [Online]. Available: \url{https://openreview.net/forum?id=nZeVKeeFYf9}
+\bibitem{qlora} T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, ``QLoRA: Efficient finetuning of quantized LLMs,'' in \textit{Adv. Neural Inf. Process. Syst. 36}, 2023, doi: 10.52202/075280-0441.
+\bibitem{loftq} Y. Li \textit{et al.}, ``LoftQ: LoRA-fine-tuning-aware quantization for large language models,'' in \textit{Proc. ICLR}, 2024. [Online]. Available: \url{https://openreview.net/forum?id=LzPWWPAdY4}
+\bibitem{qalora} Y. Xu \textit{et al.}, ``QA-LoRA: Quantization-aware low-rank adaptation of large language models,'' in \textit{Proc. ICLR}, 2024. [Online]. Available: \url{https://openreview.net/forum?id=WvFoJccpo8}
+\bibitem{mbq} S. Li \textit{et al.}, ``MBQ: Modality-balanced quantization for large vision-language models,'' in \textit{Proc. IEEE/CVF CVPR}, 2025, pp. 4167--4177, doi: 10.1109/CVPR52734.2025.00394.
+\bibitem{speedq} T. Guo, S. Zhao, S. Zhu, and C. Ma, ``SPEED-Q: Staged processing with enhanced distillation towards efficient low-bit on-device VLM quantization,'' \textit{Proc. AAAI}, vol. 40, no. 26, pp. 21486--21494, 2026, doi: 10.1609/aaai.v40i26.39296.
+\bibitem{tome} D. Bolya \textit{et al.}, ``Token merging: Your ViT but faster,'' in \textit{Proc. ICLR}, 2023, arXiv:2210.09461.
+\bibitem{moondream2} vikhyatk, ``moondream2,'' Hugging Face model repository, revision 2024-04-02. [Online]. Available: \url{https://huggingface.co/vikhyatk/moondream2}
+\bibitem{fastvlm} P. K. A. Vasu \textit{et al.}, ``FastVLM: Efficient vision encoding for vision language models,'' in \textit{Proc. IEEE/CVF CVPR}, 2025, pp. 19769--19780, doi: 10.1109/CVPR52734.2025.01841.
+\bibitem{llmint8} T. Dettmers, M. Lewis, Y. Belkada, and L. Zettlemoyer, ``LLM.int8(): 8-bit matrix multiplication for transformers at scale,'' in \textit{Adv. Neural Inf. Process. Syst. 35}, 2022, pp. 30318--30332, doi: 10.52202/068431-2198.
+\bibitem{sharshar2025} A. Sharshar, L. U. Khan, W. Ullah, and M. Guizani, ``Vision-language models for edge networks: A comprehensive survey,'' \textit{IEEE Internet Things J.}, vol. 12, no. 16, pp. 32701--32724, 2025.
+\bibitem{rashid2025} M. T. Rashid, M. J. Siddique, and A. Shaqur, ``MAVREN: A multilayered adaptive framework for deploying vision-language models on resource-constrained unmanned aerial vehicles for autonomous search and rescue,'' \textit{Eng. Appl. Artif. Intell.}, vol. 162, Art. no. 112498, 2025.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section*{Appendix: Detailed tables}
+
+\begin{table}[!t]
+\centering
+\caption{Each compressed run against its model's 16 bit baseline: images lost / gained (lost = baseline right and run wrong), with the exact McNemar $p$ in brackets.}
+\label{tab:mcnemar}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Model & Setting & Incident & Damage & Human \\
+\midrule
+Moondream2 & 8 bit, sep. & 0/0 (1.00) & 0/0 (1.00) & 5/3 (0.73) \\
+ & Merge, 8 bit & 1/0 (1.00) & 0/0 (1.00) & 7/5 (0.77) \\
+ & 4 bit, sep. & 0/0 (1.00) & 3/2 (1.00) & 8/6 (0.79) \\
+ & Merge, 4 bit & 0/0 (1.00) & 4/2 (0.69) & 16/12 (0.57) \\
+\midrule
+FastVLM & 8 bit, sep. & 1/0 (1.00) & 0/0 (1.00) & 1/0 (1.00) \\
+ & Merge, 8 bit & 0/0 (1.00) & 0/0 (1.00) & 2/1 (1.00) \\
+ & 4 bit, sep. & 1/1 (1.00) & 0/1 (1.00) & 2/2 (1.00) \\
+ & Merge, 4 bit & 2/1 (1.00) & 0/2 (0.50) & 7/2 (0.18) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Project plan against delivery.}
+\label{tab:plan}
+\begin{tabular}{L{3.9cm}L{3.9cm}}
+\toprule
+Planned item & Status \\
+\midrule
+Disaster VQA dataset (proposal) & Done: 2,578 images \\
+Manual review of LLM labels (proposal) & Not done; GPT-5.1 labels only \\
+LoRA fine tuning of Moondream2 (proposal) & Existing rank 64 adapter; our own FastVLM LoRA added \\
+Accuracy before and after fine tuning (proposal) & Done for both models \\
+Loss curves (proposal) & FastVLM training loss only \\
+Latency and memory (proposal) & Done on laptop GPU and CPU \\
+Prototype (proposal) & Prediction script and demo notebook \\
+8 and 4 bit quantization (review) & Done for both models \\
+Class only rule, out of split test, CPU timing (review) & Done \\
+Human label check with kappa (review) & Not done \\
+Second model, FastVLM (review, optional) & Done at 16, 8 and 4 bits \\
+Real edge board or drone & Future work \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Code, predictions, logs and the llama.cpp side check are in the project repository; numbers in this report come from its \texttt{results/}, \texttt{results\_fastvlm/}, \texttt{results\_compare/} and \texttt{gguf\_cpu\_check/} folders.
+
+\end{document}

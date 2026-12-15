@@ -55,7 +55,7 @@ project from scratch.
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
 | `eda_disasterM3.ipynb` | A look at the DisasterM3 dataset as a possible second data source |
-| `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report, and the research notes behind them |
+| `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report (full version, and a short IEEE two-column version with its LaTeX source in `reports/ieee-latex/`), and the research notes behind them |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The local Python environment (see below) |
 
 ## What is not in this repository
