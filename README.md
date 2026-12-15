@@ -58,6 +58,7 @@ project from scratch.
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
 | `eda_disasterM3.ipynb` | A look at the DisasterM3 dataset as a possible second data source |
 | `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report (full version, and a short IEEE two-column version with its LaTeX source in `reports/ieee-latex/`), and the research notes behind them |
+| `Presentation/` | The final presentation, version 3 (41 slides, PowerPoint with the animated cover and speaker notes) and its speaker notes as a PDF |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The local Python environment (see below) |
 
 ## What is not in this repository
