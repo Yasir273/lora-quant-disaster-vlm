@@ -28,7 +28,9 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
+from contextlib import contextmanager
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
@@ -51,6 +53,25 @@ def out_name(model_name, precision):
 SHORT = ["incident_class", "damage_level", "human_presence"]
 
 
+@contextmanager
+def ticker(label, every=10):
+    """Print '<label>... Ns' every few seconds while a slow step runs, so a live demo always shows progress."""
+    stop = threading.Event()
+    t0 = time.time()
+
+    def beat():
+        while not stop.wait(every):
+            print(f"    {label}... {time.time() - t0:.0f}s", flush=True)
+
+    th = threading.Thread(target=beat, daemon=True)
+    th.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        th.join()
+
+
 def list_images(folder):
     exts = (".jpg", ".jpeg", ".png")
     return sorted(f for f in os.listdir(folder) if f.lower().endswith(exts))
@@ -60,9 +81,11 @@ def run_one(precision, folder, model_name="moondream"):
     import torch
     backend = get_backend(model_name)
     adapter = DEFAULT_ADAPTER[precision]
-    print(f"\n=== {model_name} {precision} / adapter={adapter} ===")
+    print(f"\n=== {model_name} {precision} / adapter={adapter} ===", flush=True)
+    print(f"loading the {precision} model onto the GPU...", flush=True)
     t0 = time.time()
-    model, tokenizer, _ = backend.load_model(precision, adapter, device="cuda", verbose=False)
+    with ticker("still loading"):
+        model, tokenizer, _ = backend.load_model(precision, adapter, device="cuda", verbose=False)
     load_s = round(time.time() - t0, 1)
     print(f"model loaded in {load_s}s, GPU memory {torch.cuda.memory_allocated() / 2**20:.0f} MB")
     sys.stdout.flush()
@@ -70,13 +93,15 @@ def run_one(precision, folder, model_name="moondream"):
            "gpu_after_load_mb": round(torch.cuda.memory_allocated() / 2**20, 1), "answers": {}, "seconds": {}}
     names = list_images(folder)
     for i, name in enumerate(names, 1):
+        print(f"\n[{model_name} {precision} {i}/{len(names)}] {name}: answering 5 questions...", flush=True)
         img = common.load_image(os.path.join(folder, name))
         t = time.time()
-        ans = backend.answer_all(model, tokenizer, img)
-        torch.cuda.synchronize()
+        with ticker("still answering"):
+            ans = backend.answer_all(model, tokenizer, img)
+            torch.cuda.synchronize()
         out["answers"][name] = ans
         out["seconds"][name] = round(time.time() - t, 2)
-        print(f"\n[{model_name} {precision} {i}/{len(names)}] {name}  ({out['seconds'][name]}s)")
+        print(f"  done in {out['seconds'][name]}s")
         for field, q in zip(common.FIELDS, common.QUESTIONS):
             print(f"  {field:<16} {ans[field]}")
         sys.stdout.flush()
