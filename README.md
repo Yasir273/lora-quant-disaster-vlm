@@ -49,7 +49,7 @@ project from scratch.
 | `results_compare/` | FastVLM against Moondream2 on the same images, image by image with McNemar's test (made by `quant/compare_models.py`) |
 | `gguf_cpu_check/` | The llama.cpp GGUF 4-bit CPU side check: scripts, logs and answers on 20 images (no model files), with its own README |
 | `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
-| `notebooks/live_demo.ipynb` | Class demo: runs new images at 16, 8 and 4 bit side by side |
+| `notebooks/live_demo.ipynb` | Class demo: runs new images through Moondream2 (16 bit, merge then 8 and 4 bit) and FastVLM (16 bit, merge then 4 bit) side by side, then redraws the final project charts from the saved results |
 | `new_images/` | Six unseen aerial disaster photos from Wikimedia Commons and the model's answers on them (`predictions_*.json`) |
 | `exploring_moondream.ipynb` | Early tests of Moondream2 on a few images |
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
