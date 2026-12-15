@@ -33,7 +33,7 @@
 \IEEEauthorblockN{Muhammad Nabeel}
 \IEEEauthorblockA{Reg. no. 539428}
 \and
-\IEEEauthorblockA{\textit{CS 878 Deep Learning, Fall 2026}\\ Instructor: Dr.\ Hashir Kiani}
+\IEEEauthorblockA{\textit{CS 878 Deep Learning, Fall 2026}\\ Instructor: Dr.\ Hashir Kiani\\ Code, results and demo: \url{https://github.com/Yasir273/lora-quant-disaster-vlm}}
 }
 
 \maketitle
@@ -228,6 +228,9 @@ Any device & Avoid bitsandbytes 8 bit & Slowest setting, no accuracy benefit \\
 \section{Conclusion and Future Work}
 A compact fine tuned VLM is practical for disaster question answering on a device with a GPU class accelerator. Fine tuning gives the gain, and merging the adapter before 4 bit quantization keeps it while making both models faster and smaller; 8 bit LLM.int8 saves memory but costs time. Both models answer incident class and human presence well, but neither shows damage grading beyond the incident class. FastVLM merged then quantized to 4 bits is the strongest edge candidate. Future work: human verified labels with real severity variation, quantizing the vision encoder \cite{mbq} or merging image tokens \cite{tome}, quantization aware adapters \cite{qlora,loftq}, FastVLM on unseen images, and timing on a real edge board and a real edge CPU.
 
+\section*{Code and Data Availability}
+All code, predictions, logs and both versions of this report are in the group's repository, \url{https://github.com/Yasir273/lora-quant-disaster-vlm}. The live demo, \texttt{notebooks/live\_demo.ipynb}, runs both models on new images and redraws this report's charts from the saved results; the images we tested are in \texttt{new\_images/}. Results are in \texttt{results/} (Moondream2), \texttt{results\_fastvlm/} (FastVLM, with its training log) and \texttt{results\_compare/} (paired comparison); the llama.cpp CPU check is in \texttt{gguf\_cpu\_check/}; the experiment code is in \texttt{quant/} and \texttt{docker/}; the dataset is in \texttt{Disaster\_VQA/}. The fine tuned Moondream2 adapter is at \url{https://huggingface.co/yasir273/moondream-ft-disaster-VQA}.
+
 \FloatBarrier
 \bibliographystyle{IEEEtran}
 \begin{thebibliography}{99}
@@ -303,6 +306,6 @@ Real edge board or drone & Future work \\
 \end{tabular}
 \end{table}
 
-\noindent Code, predictions, logs and the llama.cpp side check are in the project repository; numbers in this report come from its \texttt{results/}, \texttt{results\_fastvlm/}, \texttt{results\_compare/} and \texttt{gguf\_cpu\_check/} folders.
+\noindent All numbers in this report can be reproduced from the repository listed under Code and Data Availability.
 
 \end{document}
