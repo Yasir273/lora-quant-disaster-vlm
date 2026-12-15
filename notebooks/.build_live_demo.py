@@ -41,6 +41,10 @@ md(r"""
 
 code(r"""
 print("STEP 1/8: checking the environment and the GPU...", flush=True)
+import warnings                                   # hide library deprecation notices (not errors) in the demo
+warnings.filterwarnings("ignore", category=FutureWarning)
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+warnings.filterwarnings("ignore", message=".*IProgress not found.*")
 import os, sys, re, json, time, shutil, subprocess, urllib.request, urllib.parse
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -102,6 +106,11 @@ IMAGE_LINKS = [
 ]
 USE_BACKUP = False            # True = also use the 6 images from new_images/
 MAX_IMAGES = 6                # keeps the demo short
+
+# FastVLM (step 5) runs in a second Docker container that the notebook cannot start itself.
+FASTVLM_LIVE = True           # True  = step 5 waits for the FastVLM command you paste into a 2nd PowerShell window
+                              # False = no waiting: use FastVLM's saved answers on the 6 backup images
+FASTVLM_WAIT_MIN = 5          # how long step 5 waits before falling back to the saved answers
 """)
 
 md(r"""
@@ -219,6 +228,7 @@ STEP_T = {}
 for k, p in enumerate(MD_PREC, 1):
     r = ("moondream", p)
     print(f"\n{'=' * 25} ({k}/{len(MD_PREC)}) {LABEL[r]} {'=' * 25}", flush=True)
+    print("   starting a fresh Python process for this version (importing PyTorch takes about 10 s)...", flush=True)
     t0 = time.time()
     proc = subprocess.Popen([sys.executable, "-u", "quant/predict_images.py", "--images", str(DEMO),
                              "--model", "moondream", "--precisions", p, "--_child"],
@@ -230,7 +240,7 @@ for k, p in enumerate(MD_PREC, 1):
     proc.wait()
     STEP_T[r] = time.time() - t0
     print(f"--> {LABEL[r]} finished in {STEP_T[r]:.0f}s (exit code {proc.returncode})", flush=True)
-print("\nSTEP 4/8 done.")
+print(f"\nSTEP 4/8 done: {len(MD_PREC)} Moondream2 versions in {sum(STEP_T.values()):.0f}s.")
 """)
 
 md(r"""
@@ -239,24 +249,60 @@ md(r"""
 FastVLM needs transformers 4.57, which cannot share this container with Moondream2 (transformers 4.36). Run the command
 printed below in a **second PowerShell window**, from the project folder (`C:\Projects\dl_project-main`). It answers the
 same questions at 16-bit and merge-then-4-bit and writes its answers into `demo_images/`. This cell waits for them
-(up to `WAIT_MIN` minutes) and then carries on; if they never arrive, the rest of the demo still runs for Moondream2.
+(up to `FASTVLM_WAIT_MIN` minutes, printing a line every 15 seconds). If they do not arrive, or if
+`FASTVLM_LIVE = False` in step 2, it uses FastVLM's saved answers on the 6 backup images instead, so Run All never stalls.
 """)
 
 code(r"""
 print("STEP 5/8: FastVLM in its own container [GPU]", flush=True)
-WAIT_MIN = 15
-cmd = ('docker run --rm --gpus all --shm-size 8g -v "${PWD}:/work" -v hf_cache:/hf_cache dlproject-fastvlm '
-       f'python quant/predict_images.py --model fastvlm --images {DEMO.name} --precisions {" ".join(FV_PREC)}')
-display(Markdown("**Paste this into a second PowerShell window, in the project folder:**\n\n```powershell\n" + cmd + "\n```"))
-needed = [DEMO / pred_file("fastvlm", p) for p in FV_PREC]
-t0 = time.time(); last = -1
-while not all(f.exists() for f in needed) and time.time() - t0 < WAIT_MIN * 60:
-    done = sum(f.exists() for f in needed)
-    if done != last:
-        print(f"   waiting for FastVLM: {done}/{len(needed)} versions finished", flush=True); last = done
-    time.sleep(5)
-got = [p for p, f in zip(FV_PREC, needed) if f.exists()]
-print(f"STEP 5/8 done: FastVLM versions available: {got or 'none'} ({time.time() - t0:.0f}s)")
+SAVED = ROOT / "new_images"                       # FastVLM's saved answers on the 6 backup images
+FV_SOURCE = {}                                    # precision -> "live" or "saved"
+needed = {p: DEMO / pred_file("fastvlm", p) for p in FV_PREC}
+
+def use_saved(p):
+    # Copy FastVLM's saved answers for the images shown today (only the backup images have them)
+    src = SAVED / pred_file("fastvlm", p)
+    if not src.exists():
+        return False
+    j = json.loads(src.read_text())
+    keep = [n for n in IMAGES if n in j["answers"]]
+    if not keep:
+        return False
+    j["answers"] = {n: j["answers"][n] for n in keep}
+    j["seconds"] = {n: j["seconds"][n] for n in keep if n in j.get("seconds", {})}
+    needed[p].write_text(json.dumps(j, indent=1))
+    FV_SOURCE[p] = "saved"
+    print(f"   using saved FastVLM {PREC_NAME[p]} answers for {len(keep)} of {len(IMAGES)} images", flush=True)
+    return True
+
+if FASTVLM_LIVE:
+    cmd = ('docker run --rm --gpus all --shm-size 8g -v "${PWD}:/work" -v hf_cache:/hf_cache dlproject-fastvlm '
+           f'python quant/predict_images.py --model fastvlm --images {DEMO.name} --precisions {" ".join(FV_PREC)}')
+    display(Markdown("**Paste this into a second PowerShell window, in `C:\\Projects\\dl_project-main`:**\n\n"
+                     "```powershell\n" + cmd + "\n```"))
+    print(f"   waiting up to {FASTVLM_WAIT_MIN} min. To stop waiting now: Kernel > Interrupt, set "
+          "FASTVLM_LIVE = False in step 2 and run from step 5 again.", flush=True)
+    t0 = time.time(); last_beat = -1e9
+    while not all(f.exists() for f in needed.values()):
+        el = time.time() - t0
+        if el > FASTVLM_WAIT_MIN * 60:
+            print("   FastVLM did not finish in time.", flush=True); break
+        if el - last_beat >= 15:                    # a progress line every 15 s
+            done = sum(f.exists() for f in needed.values())
+            print(f"   [{int(el) // 60}:{int(el) % 60:02d} / {FASTVLM_WAIT_MIN}:00]  FastVLM versions finished: "
+                  f"{done}/{len(needed)}", flush=True)
+            last_beat = el
+        time.sleep(1)
+    for p, f in needed.items():
+        if f.exists():
+            FV_SOURCE[p] = "live"
+else:
+    print("   FASTVLM_LIVE = False: not waiting for the second container.", flush=True)
+
+for p, f in needed.items():                         # anything not run live falls back to the saved answers
+    if p not in FV_SOURCE and not use_saved(p):
+        print(f"   no FastVLM {PREC_NAME[p]} answers for these images; the demo continues without them", flush=True)
+print(f"STEP 5/8 done: FastVLM " + (", ".join(f"{PREC_NAME[p]} ({s})" for p, s in FV_SOURCE.items()) or "not available"))
 """)
 
 md(r"""
@@ -268,6 +314,8 @@ print("STEP 6/8: comparing the answers", flush=True)
 RUN = {r: json.loads((DEMO / pred_file(*r)).read_text()) for r in RUNS if (DEMO / pred_file(*r)).exists()}
 missing = [LABEL[r] for r in RUNS if r not in RUN]
 if missing: print("!!! no results for", missing, "- see the messages in steps 4 and 5")
+if any(s == "saved" for s in FV_SOURCE.values()):
+    print("Note: the FastVLM answers below are saved answers from an earlier run on the same backup images, not live.")
 SHORT = ["incident_class", "damage_level", "human_presence"]
 norm = lambda s: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9_\s]", " ", str(s).lower())).strip()
 
@@ -280,6 +328,7 @@ side = pd.DataFrame(rows).set_index(["image", "question"])
 
 def mark(row):
     return ["" if row["all agree"] else "background-color: #fde2e1"] * len(row)
+print("   building the side-by-side table...", flush=True)
 display(side.style.apply(mark, axis=1))
 agree = side["all agree"].mean() * 100
 print(f"All {len(RUN)} versions give the same short answer in {agree:.0f}% of cases "
@@ -293,7 +342,9 @@ for model in MODEL_NAME:
 
 code(r"""
 # Every image with all five answers from each version
-for name in IMAGES:
+print("Each image with all five answers from every version:", flush=True)
+for k, name in enumerate(IMAGES, 1):
+    print(f"\n[{k}/{len(IMAGES)}] {name}", flush=True)
     fig, ax = plt.subplots(figsize=(4.2, 3.4))
     ax.imshow(Image.open(DEMO / name).convert("RGB")); ax.axis("off"); ax.set_title(name, fontsize=9)
     plt.show()
@@ -302,6 +353,7 @@ for name in IMAGES:
                       for r in RUN})
     with pd.option_context("display.max_colwidth", 300):
         display(t)
+print("STEP 6/8 done.", flush=True)
 """)
 
 md(r"""
@@ -317,7 +369,7 @@ perf = pd.DataFrame({LABEL[r]: {
     "mean s/image": round(np.mean(list(RUN[r]["seconds"].values())), 2),
     "peak GPU memory MB": RUN[r]["peak_gpu_mb"]} for r in RUN}).T
 display(perf)
-
+print("   drawing the speed and memory charts...", flush=True)
 fig, axes = plt.subplots(1, 2, figsize=(12, 0.6 * len(perf) + 1.2))
 names = list(perf.index); cols_ = [COLOR[r] for r in RUN]
 for ax, col, ttl, fmt in [(axes[0], "mean s/image", "Time per image (s), this demo", "{:.1f}"),
@@ -364,9 +416,11 @@ for model, d in DIRS.items():
                               "peak GPU memory GB": round(m["gpu_peak_mem_inference_mb"] / 1000, 2),
                               "median s/image": round(m["timing"]["median_s_per_image"], 2)})
 ACC = pd.DataFrame(acc_rows); COST = pd.DataFrame(cost_rows)
+print(f"   loaded {len(ACC)} accuracy rows and {len(COST)} speed/memory rows from results/ and results_fastvlm/", flush=True)
 
 # --- accuracy: table, then chart
 if len(ACC):
+    print("   (1/4) accuracy table and chart...", flush=True)
     display(Markdown("**Exact match accuracy on 257 validation images, %**"))
     display(ACC.set_index(["model", "setting"]))
     models = [m for m in DIRS if m in set(ACC["model"])]
@@ -388,6 +442,7 @@ if len(ACC):
 
 # --- speed and memory: table, then chart
 if len(COST):
+    print("   (2/4) speed and memory table and chart...", flush=True)
     display(Markdown("**Peak GPU memory and median time per image, laptop GPU, batch size 1**"))
     display(COST.set_index(["model", "setting"]))
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.6), squeeze=False)
@@ -411,6 +466,7 @@ code(r"""
 # --- FastVLM training loss
 log_p = next((p for p in [ROOT / "results_fastvlm" / "train_log.json", ROOT / "checkpoints" / "fastvlm-lora" / "train_log.json"]
               if p.exists()), None)
+print("   (3/4) FastVLM training loss...", flush=True)
 if log_p:
     log = json.loads(log_p.read_text())
     lc = pd.DataFrame(log["loss_curve"])
@@ -426,6 +482,7 @@ else:
     print("FastVLM training log not found (results_fastvlm/train_log.json)")
 
 # --- CPU runs (Moondream2, 20 images): table, then chart
+print("   (4/4) CPU-only runs...", flush=True)
 cpu = []
 for f, nm in [("results/cpu_fp32_t16.json", "PyTorch 32-bit"), ("results/cpu_dynint8_t16.json", "PyTorch dynamic 8-bit"),
               ("gguf_cpu_check/results/result_q4km_t8.json", "llama.cpp GGUF 4-bit")]:

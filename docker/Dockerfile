@@ -40,6 +40,6 @@ RUN printf '\n# docker/Dockerfile shim for peft 0.7.1\nMatmulLtState.memory_effi
 # For executing notebooks/quantization_results.ipynb inside the container
 RUN pip install nbconvert nbclient ipykernel pandas matplotlib
 # JupyterLab for the live class demo (notebooks/live_demo.ipynb)
-RUN pip install jupyterlab
+RUN pip install jupyterlab "ipykernel<7"
 
 WORKDIR /work

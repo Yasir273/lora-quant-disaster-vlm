@@ -96,3 +96,16 @@ Re-executes `notebooks/quantization_results.ipynb` from the files in `results/` 
 ```powershell
 docker run --rm -v "${PWD}:/work" -w /work/notebooks dlproject-gpu sh -c "jupyter nbconvert --to notebook --execute --inplace quantization_results.ipynb && jupyter nbconvert --to html quantization_results.ipynb"
 ```
+
+## Run the live class demo
+
+Starts JupyterLab for `notebooks/live_demo.ipynb`. `ipykernel<7` and `websocket_ping_interval=0` keep the browser
+connected to the kernel, so output keeps appearing during long steps (without them the page can lose the
+connection and show a grey `[*]` on every cell while the kernel keeps running):
+
+```powershell
+docker run --rm -it --gpus all --shm-size 8g -p 8888:8888 -v "${PWD}:/work" -v hf_cache:/hf_cache -w /work dlproject-gpu bash -c "pip install -q jupyterlab 'ipykernel<7' && jupyter lab --ip=0.0.0.0 --port=8888 --no-browser --allow-root --ServerApp.websocket_ping_interval=0"
+```
+
+Open the `http://127.0.0.1:8888/lab?token=...` link, open `notebooks/live_demo.ipynb` and choose Run All. If the page
+ever loses the connection, press F5: it reconnects and new output appears again.
