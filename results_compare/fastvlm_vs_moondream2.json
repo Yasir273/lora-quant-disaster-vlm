@@ -1,0 +1,172 @@
+{
+  "fp16_lora": {
+    "a": "moondream2_fp16_lora",
+    "b": "fastvlm_fp16_lora",
+    "n": 257,
+    "fields": {
+      "incident_class": {
+        "a_acc": 0.9610894941634242,
+        "b_acc": 0.953307392996109,
+        "both_right": 245,
+        "a_only_right": 2,
+        "b_only_right": 0,
+        "neither_right": 10,
+        "mcnemar_p": 0.5
+      },
+      "damage_level": {
+        "a_acc": 0.8832684824902723,
+        "b_acc": 0.8949416342412452,
+        "both_right": 215,
+        "a_only_right": 12,
+        "b_only_right": 15,
+        "neither_right": 15,
+        "mcnemar_p": 0.7011080384254456
+      },
+      "human_presence": {
+        "a_acc": 0.7509727626459144,
+        "b_acc": 0.8054474708171206,
+        "both_right": 177,
+        "a_only_right": 16,
+        "b_only_right": 30,
+        "neither_right": 34,
+        "mcnemar_p": 0.054076031858869555
+      }
+    }
+  },
+  "int8_lora": {
+    "a": "moondream2_int8_lora",
+    "b": "fastvlm_int8_lora",
+    "n": 257,
+    "fields": {
+      "incident_class": {
+        "a_acc": 0.9610894941634242,
+        "b_acc": 0.9494163424124513,
+        "both_right": 244,
+        "a_only_right": 3,
+        "b_only_right": 0,
+        "neither_right": 10,
+        "mcnemar_p": 0.25
+      },
+      "damage_level": {
+        "a_acc": 0.8832684824902723,
+        "b_acc": 0.8949416342412452,
+        "both_right": 215,
+        "a_only_right": 12,
+        "b_only_right": 15,
+        "neither_right": 15,
+        "mcnemar_p": 0.7011080384254456
+      },
+      "human_presence": {
+        "a_acc": 0.7431906614785992,
+        "b_acc": 0.8015564202334631,
+        "both_right": 173,
+        "a_only_right": 18,
+        "b_only_right": 33,
+        "neither_right": 33,
+        "mcnemar_p": 0.04887389231827033
+      }
+    }
+  },
+  "int8_merged": {
+    "a": "moondream2_int8_merged",
+    "b": "fastvlm_int8_merged",
+    "n": 257,
+    "fields": {
+      "incident_class": {
+        "a_acc": 0.9571984435797666,
+        "b_acc": 0.953307392996109,
+        "both_right": 244,
+        "a_only_right": 2,
+        "b_only_right": 1,
+        "neither_right": 10,
+        "mcnemar_p": 1.0
+      },
+      "damage_level": {
+        "a_acc": 0.8832684824902723,
+        "b_acc": 0.8949416342412452,
+        "both_right": 215,
+        "a_only_right": 12,
+        "b_only_right": 15,
+        "neither_right": 15,
+        "mcnemar_p": 0.7011080384254456
+      },
+      "human_presence": {
+        "a_acc": 0.7431906614785992,
+        "b_acc": 0.8015564202334631,
+        "both_right": 171,
+        "a_only_right": 20,
+        "b_only_right": 35,
+        "neither_right": 31,
+        "mcnemar_p": 0.058064146792409066
+      }
+    }
+  },
+  "int4_lora": {
+    "a": "moondream2_int4_lora",
+    "b": "fastvlm_int4_lora",
+    "n": 257,
+    "fields": {
+      "incident_class": {
+        "a_acc": 0.9610894941634242,
+        "b_acc": 0.953307392996109,
+        "both_right": 245,
+        "a_only_right": 2,
+        "b_only_right": 0,
+        "neither_right": 10,
+        "mcnemar_p": 0.5
+      },
+      "damage_level": {
+        "a_acc": 0.8793774319066148,
+        "b_acc": 0.8988326848249028,
+        "both_right": 216,
+        "a_only_right": 10,
+        "b_only_right": 15,
+        "neither_right": 16,
+        "mcnemar_p": 0.42435622215270996
+      },
+      "human_presence": {
+        "a_acc": 0.7431906614785992,
+        "b_acc": 0.8054474708171206,
+        "both_right": 174,
+        "a_only_right": 17,
+        "b_only_right": 33,
+        "neither_right": 33,
+        "mcnemar_p": 0.032839137564268484
+      }
+    }
+  },
+  "int4_merged": {
+    "a": "moondream2_int4_merged",
+    "b": "fastvlm_int4_merged",
+    "n": 257,
+    "fields": {
+      "incident_class": {
+        "a_acc": 0.9610894941634242,
+        "b_acc": 0.9494163424124513,
+        "both_right": 244,
+        "a_only_right": 3,
+        "b_only_right": 0,
+        "neither_right": 10,
+        "mcnemar_p": 0.25
+      },
+      "damage_level": {
+        "a_acc": 0.8754863813229572,
+        "b_acc": 0.9027237354085603,
+        "both_right": 217,
+        "a_only_right": 8,
+        "b_only_right": 15,
+        "neither_right": 17,
+        "mcnemar_p": 0.21003961563110352
+      },
+      "human_presence": {
+        "a_acc": 0.7354085603112841,
+        "b_acc": 0.7859922178988327,
+        "both_right": 164,
+        "a_only_right": 25,
+        "b_only_right": 38,
+        "neither_right": 30,
+        "mcnemar_p": 0.1299179230225525
+      }
+    }
+  }
+}

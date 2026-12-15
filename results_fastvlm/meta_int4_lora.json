@@ -1,0 +1,1343 @@
+{
+  "tag": "int4_lora",
+  "model": "fastvlm",
+  "model_id": "apple/FastVLM-0.5B",
+  "precision": "int4",
+  "adapter": "lora",
+  "quantize_vision": false,
+  "n_images": 257,
+  "limit": 0,
+  "seed": 0,
+  "versions": {
+    "python": "3.10.12",
+    "torch": "2.7.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA RTX PRO 1000 Blackwell Generation Laptop GPU",
+    "transformers": "4.57.1",
+    "peft": "0.21.3",
+    "bitsandbytes": "0.49.0",
+    "accelerate": "1.12.0",
+    "torchvision": "0.22.0+cu128",
+    "numpy": "2.2.6",
+    "timm": "1.0.22"
+  },
+  "load_info": {
+    "model_id": "apple/FastVLM-0.5B",
+    "precision": "int4",
+    "adapter": "lora",
+    "device": "cuda",
+    "weights_from": "apple/FastVLM-0.5B",
+    "skip_modules": [
+      "vision_tower",
+      "mm_projector",
+      "lm_head"
+    ],
+    "load_base_s": 4.0,
+    "base_commit": "16375720c2d673fa583e57e9876afde27549c7d0",
+    "adapter_path": "checkpoints/fastvlm-lora",
+    "load_adapter_s": 0.9,
+    "lora_params": 8798208
+  },
+  "weights_mb": {
+    "get_memory_footprint_mb": 692.6,
+    "state_dict_mb": 714.8
+  },
+  "gpu_mem_after_load_mb": 717.9,
+  "gpu_peak_mem_inference_mb": 888.0,
+  "timing": {
+    "note": "seconds for all 5 questions of one image, batch size 1, first 3 images excluded",
+    "images_timed": 254,
+    "median_s_per_image": 4.153,
+    "mean_s_per_image": 4.179,
+    "p95_s_per_image": 5.095,
+    "mean_generated_tokens_per_image": 65.3,
+    "generated_tokens_per_s": 15.61
+  },
+  "per_image": [
+    {
+      "key": "flood/flood_image0214.jpg",
+      "seconds": 4.653,
+      "tokens": 72
+    },
+    {
+      "key": "flood/flood_image0161.jpg",
+      "seconds": 3.339,
+      "tokens": 60
+    },
+    {
+      "key": "flood/flood_image0202.jpg",
+      "seconds": 3.967,
+      "tokens": 69
+    },
+    {
+      "key": "flood/flood_image0158.jpg",
+      "seconds": 4.248,
+      "tokens": 67
+    },
+    {
+      "key": "flood/flood_image0415.jpg",
+      "seconds": 4.522,
+      "tokens": 68
+    },
+    {
+      "key": "flood/flood_image0277.jpg",
+      "seconds": 4.346,
+      "tokens": 68
+    },
+    {
+      "key": "flood/flood_image0458.jpg",
+      "seconds": 4.124,
+      "tokens": 65
+    },
+    {
+      "key": "flood/flood_image0504.jpg",
+      "seconds": 3.991,
+      "tokens": 65
+    },
+    {
+      "key": "flood/flood_image0074.jpg",
+      "seconds": 4.127,
+      "tokens": 64
+    },
+    {
+      "key": "flood/flood_image0076.jpg",
+      "seconds": 4.55,
+      "tokens": 69
+    },
+    {
+      "key": "flood/flood_image0248.jpg",
+      "seconds": 4.744,
+      "tokens": 68
+    },
+    {
+      "key": "flood/flood_image0507.jpg",
+      "seconds": 4.867,
+      "tokens": 68
+    },
+    {
+      "key": "flood/flood_image0088.jpg",
+      "seconds": 4.332,
+      "tokens": 64
+    },
+    {
+      "key": "flood/flood_image0311.jpg",
+      "seconds": 4.194,
+      "tokens": 65
+    },
+    {
+      "key": "flood/flood_image0113.jpg",
+      "seconds": 5.313,
+      "tokens": 76
+    },
+    {
+      "key": "flood/flood_image0310.jpg",
+      "seconds": 4.699,
+      "tokens": 69
+    },
+    {
+      "key": "flood/flood_image0072.jpg",
+      "seconds": 4.861,
+      "tokens": 67
+    },
+    {
+      "key": "flood/flood_image0058.jpg",
+      "seconds": 4.419,
+      "tokens": 69
+    },
+    {
+      "key": "flood/flood_image0104.jpg",
+      "seconds": 4.814,
+      "tokens": 67
+    },
+    {
+      "key": "flood/flood_image0307.jpg",
+      "seconds": 4.83,
+      "tokens": 76
+    },
+    {
+      "key": "flood/flood_image0273.jpg",
+      "seconds": 4.098,
+      "tokens": 66
+    },
+    {
+      "key": "flood/flood_image0519.jpg",
+      "seconds": 4.531,
+      "tokens": 73
+    },
+    {
+      "key": "flood/flood_image0055.jpg",
+      "seconds": 4.829,
+      "tokens": 75
+    },
+    {
+      "key": "flood/flood_image0447.jpg",
+      "seconds": 4.511,
+      "tokens": 73
+    },
+    {
+      "key": "flood/flood_image0136.jpg",
+      "seconds": 4.283,
+      "tokens": 72
+    },
+    {
+      "key": "flood/flood_image0122.jpg",
+      "seconds": 3.774,
+      "tokens": 65
+    },
+    {
+      "key": "flood/flood_image0268.jpg",
+      "seconds": 3.682,
+      "tokens": 56
+    },
+    {
+      "key": "flood/flood_image0126.jpg",
+      "seconds": 4.008,
+      "tokens": 63
+    },
+    {
+      "key": "flood/flood_image0133.jpg",
+      "seconds": 4.247,
+      "tokens": 67
+    },
+    {
+      "key": "flood/flood_image0090.jpg",
+      "seconds": 4.569,
+      "tokens": 70
+    },
+    {
+      "key": "flood/flood_image0130.jpg",
+      "seconds": 3.949,
+      "tokens": 66
+    },
+    {
+      "key": "flood/flood_image0087.jpg",
+      "seconds": 4.261,
+      "tokens": 76
+    },
+    {
+      "key": "flood/flood_image0156.jpg",
+      "seconds": 3.848,
+      "tokens": 75
+    },
+    {
+      "key": "flood/flood_image0426.jpg",
+      "seconds": 4.464,
+      "tokens": 80
+    },
+    {
+      "key": "flood/flood_image0430.jpg",
+      "seconds": 4.277,
+      "tokens": 74
+    },
+    {
+      "key": "flood/flood_image0182.jpg",
+      "seconds": 3.317,
+      "tokens": 54
+    },
+    {
+      "key": "flood/flood_image0357.jpg",
+      "seconds": 3.826,
+      "tokens": 74
+    },
+    {
+      "key": "flood/flood_image0009.jpg",
+      "seconds": 4.269,
+      "tokens": 76
+    },
+    {
+      "key": "flood/flood_image0384.jpg",
+      "seconds": 3.974,
+      "tokens": 62
+    },
+    {
+      "key": "flood/flood_image0390.jpg",
+      "seconds": 4.374,
+      "tokens": 71
+    },
+    {
+      "key": "flood/flood_image0186.jpg",
+      "seconds": 3.904,
+      "tokens": 63
+    },
+    {
+      "key": "flood/flood_image0178.jpg",
+      "seconds": 4.367,
+      "tokens": 71
+    },
+    {
+      "key": "flood/flood_image0434.jpg",
+      "seconds": 4.225,
+      "tokens": 73
+    },
+    {
+      "key": "flood/flood_image0408.jpg",
+      "seconds": 4.527,
+      "tokens": 67
+    },
+    {
+      "key": "flood/flood_image0030.jpg",
+      "seconds": 3.516,
+      "tokens": 52
+    },
+    {
+      "key": "flood/flood_image0224.jpg",
+      "seconds": 4.236,
+      "tokens": 70
+    },
+    {
+      "key": "flood/flood_image0422.jpg",
+      "seconds": 4.659,
+      "tokens": 75
+    },
+    {
+      "key": "flood/flood_image0387.jpg",
+      "seconds": 4.684,
+      "tokens": 74
+    },
+    {
+      "key": "flood/flood_image0185.jpg",
+      "seconds": 4.374,
+      "tokens": 66
+    },
+    {
+      "key": "flood/flood_image0190.jpg",
+      "seconds": 4.488,
+      "tokens": 71
+    },
+    {
+      "key": "flood/flood_image0437.jpg",
+      "seconds": 4.559,
+      "tokens": 73
+    },
+    {
+      "key": "flood/flood_image0027.jpg",
+      "seconds": 5.027,
+      "tokens": 75
+    },
+    {
+      "key": "normal/normal_image3797.jpg",
+      "seconds": 4.891,
+      "tokens": 68
+    },
+    {
+      "key": "normal/normal_image0261.jpg",
+      "seconds": 3.737,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image0513.jpg",
+      "seconds": 4.004,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image3998.jpg",
+      "seconds": 3.842,
+      "tokens": 55
+    },
+    {
+      "key": "normal/normal_image0705.jpg",
+      "seconds": 4.37,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image4205.jpg",
+      "seconds": 4.428,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image4371.jpg",
+      "seconds": 4.415,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image0117.jpg",
+      "seconds": 3.93,
+      "tokens": 55
+    },
+    {
+      "key": "normal/normal_image0665.jpg",
+      "seconds": 4.298,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image3344.jpg",
+      "seconds": 4.594,
+      "tokens": 64
+    },
+    {
+      "key": "normal/normal_image4359.jpg",
+      "seconds": 4.534,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image1792.jpg",
+      "seconds": 4.372,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image0498.jpg",
+      "seconds": 4.437,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image0473.jpg",
+      "seconds": 3.554,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image1751.jpg",
+      "seconds": 4.236,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image1989.jpg",
+      "seconds": 3.696,
+      "tokens": 55
+    },
+    {
+      "key": "normal/normal_image3146.jpg",
+      "seconds": 3.878,
+      "tokens": 75
+    },
+    {
+      "key": "normal/normal_image2258.jpg",
+      "seconds": 3.442,
+      "tokens": 61
+    },
+    {
+      "key": "normal/normal_image1750.jpg",
+      "seconds": 3.066,
+      "tokens": 51
+    },
+    {
+      "key": "normal/normal_image2729.jpg",
+      "seconds": 3.47,
+      "tokens": 47
+    },
+    {
+      "key": "normal/normal_image1585.jpg",
+      "seconds": 3.896,
+      "tokens": 62
+    },
+    {
+      "key": "normal/normal_image1354.jpg",
+      "seconds": 3.699,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image1426.jpg",
+      "seconds": 3.363,
+      "tokens": 55
+    },
+    {
+      "key": "normal/normal_image1397.jpg",
+      "seconds": 3.93,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image3999.jpg",
+      "seconds": 3.461,
+      "tokens": 51
+    },
+    {
+      "key": "normal/normal_image3033.jpg",
+      "seconds": 3.185,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image0274.jpg",
+      "seconds": 3.728,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image3966.jpg",
+      "seconds": 3.015,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image3970.jpg",
+      "seconds": 3.528,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image1632.jpg",
+      "seconds": 3.44,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image0935.jpg",
+      "seconds": 4.139,
+      "tokens": 67
+    },
+    {
+      "key": "normal/normal_image3582.jpg",
+      "seconds": 3.336,
+      "tokens": 56
+    },
+    {
+      "key": "normal/normal_image0074.jpg",
+      "seconds": 3.495,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image2677.jpg",
+      "seconds": 3.286,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image0706.jpg",
+      "seconds": 3.719,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image2139.jpg",
+      "seconds": 3.138,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image3555.jpg",
+      "seconds": 3.687,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image2924.jpg",
+      "seconds": 4.067,
+      "tokens": 71
+    },
+    {
+      "key": "normal/normal_image1593.jpg",
+      "seconds": 3.261,
+      "tokens": 64
+    },
+    {
+      "key": "normal/normal_image1544.jpg",
+      "seconds": 3.519,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image3353.jpg",
+      "seconds": 3.986,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image0459.jpg",
+      "seconds": 3.605,
+      "tokens": 62
+    },
+    {
+      "key": "normal/normal_image0317.jpg",
+      "seconds": 4.074,
+      "tokens": 64
+    },
+    {
+      "key": "normal/normal_image2299.jpg",
+      "seconds": 3.904,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image0129.jpg",
+      "seconds": 3.98,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image2716.jpg",
+      "seconds": 3.654,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image2925.jpg",
+      "seconds": 3.213,
+      "tokens": 49
+    },
+    {
+      "key": "normal/normal_image2931.jpg",
+      "seconds": 4.064,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image0868.jpg",
+      "seconds": 5.08,
+      "tokens": 68
+    },
+    {
+      "key": "normal/normal_image3568.jpg",
+      "seconds": 4.0,
+      "tokens": 51
+    },
+    {
+      "key": "normal/normal_image0713.jpg",
+      "seconds": 4.262,
+      "tokens": 62
+    },
+    {
+      "key": "normal/normal_image0539.jpg",
+      "seconds": 4.63,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image4039.jpg",
+      "seconds": 4.273,
+      "tokens": 56
+    },
+    {
+      "key": "normal/normal_image1633.jpg",
+      "seconds": 3.923,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image3024.jpg",
+      "seconds": 4.254,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image0505.jpg",
+      "seconds": 4.061,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image2312.jpg",
+      "seconds": 4.711,
+      "tokens": 73
+    },
+    {
+      "key": "normal/normal_image2474.jpg",
+      "seconds": 4.729,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image0263.jpg",
+      "seconds": 3.894,
+      "tokens": 60
+    },
+    {
+      "key": "normal/normal_image3781.jpg",
+      "seconds": 3.679,
+      "tokens": 54
+    },
+    {
+      "key": "normal/normal_image3949.jpg",
+      "seconds": 4.666,
+      "tokens": 62
+    },
+    {
+      "key": "normal/normal_image1151.jpg",
+      "seconds": 3.301,
+      "tokens": 55
+    },
+    {
+      "key": "normal/normal_image0515.jpg",
+      "seconds": 3.66,
+      "tokens": 58
+    },
+    {
+      "key": "normal/normal_image0924.jpg",
+      "seconds": 3.86,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image1384.jpg",
+      "seconds": 3.849,
+      "tokens": 61
+    },
+    {
+      "key": "normal/normal_image1421.jpg",
+      "seconds": 3.515,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image2666.jpg",
+      "seconds": 3.526,
+      "tokens": 54
+    },
+    {
+      "key": "normal/normal_image2100.jpg",
+      "seconds": 4.683,
+      "tokens": 72
+    },
+    {
+      "key": "normal/normal_image2935.jpg",
+      "seconds": 3.115,
+      "tokens": 49
+    },
+    {
+      "key": "normal/normal_image3430.jpg",
+      "seconds": 3.714,
+      "tokens": 68
+    },
+    {
+      "key": "normal/normal_image0677.jpg",
+      "seconds": 3.392,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image0111.jpg",
+      "seconds": 3.013,
+      "tokens": 50
+    },
+    {
+      "key": "normal/normal_image3183.jpg",
+      "seconds": 3.973,
+      "tokens": 66
+    },
+    {
+      "key": "normal/normal_image3801.jpg",
+      "seconds": 3.38,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image1970.jpg",
+      "seconds": 3.52,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image3154.jpg",
+      "seconds": 3.737,
+      "tokens": 67
+    },
+    {
+      "key": "normal/normal_image0461.jpg",
+      "seconds": 3.907,
+      "tokens": 65
+    },
+    {
+      "key": "normal/normal_image0475.jpg",
+      "seconds": 3.275,
+      "tokens": 49
+    },
+    {
+      "key": "normal/normal_image3169.jpg",
+      "seconds": 3.607,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image0104.jpg",
+      "seconds": 3.985,
+      "tokens": 63
+    },
+    {
+      "key": "normal/normal_image0892.jpg",
+      "seconds": 4.279,
+      "tokens": 69
+    },
+    {
+      "key": "normal/normal_image0845.jpg",
+      "seconds": 3.47,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image1583.jpg",
+      "seconds": 4.016,
+      "tokens": 68
+    },
+    {
+      "key": "normal/normal_image1385.jpg",
+      "seconds": 4.38,
+      "tokens": 70
+    },
+    {
+      "key": "normal/normal_image0500.jpg",
+      "seconds": 3.489,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image0528.jpg",
+      "seconds": 4.014,
+      "tokens": 68
+    },
+    {
+      "key": "normal/normal_image3790.jpg",
+      "seconds": 4.118,
+      "tokens": 69
+    },
+    {
+      "key": "normal/normal_image1813.jpg",
+      "seconds": 4.529,
+      "tokens": 69
+    },
+    {
+      "key": "normal/normal_image3989.jpg",
+      "seconds": 3.812,
+      "tokens": 52
+    },
+    {
+      "key": "normal/normal_image2856.jpg",
+      "seconds": 3.746,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image4348.jpg",
+      "seconds": 3.872,
+      "tokens": 61
+    },
+    {
+      "key": "normal/normal_image3355.jpg",
+      "seconds": 4.352,
+      "tokens": 67
+    },
+    {
+      "key": "normal/normal_image3433.jpg",
+      "seconds": 4.429,
+      "tokens": 65
+    },
+    {
+      "key": "normal/normal_image1967.jpg",
+      "seconds": 4.559,
+      "tokens": 62
+    },
+    {
+      "key": "normal/normal_image1026.jpg",
+      "seconds": 4.181,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image3631.jpg",
+      "seconds": 4.267,
+      "tokens": 56
+    },
+    {
+      "key": "normal/normal_image2249.jpg",
+      "seconds": 4.573,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image0304.jpg",
+      "seconds": 4.298,
+      "tokens": 57
+    },
+    {
+      "key": "normal/normal_image1999.jpg",
+      "seconds": 4.461,
+      "tokens": 65
+    },
+    {
+      "key": "normal/normal_image3156.jpg",
+      "seconds": 4.386,
+      "tokens": 59
+    },
+    {
+      "key": "normal/normal_image3368.jpg",
+      "seconds": 3.382,
+      "tokens": 53
+    },
+    {
+      "key": "normal/normal_image2089.jpg",
+      "seconds": 4.2,
+      "tokens": 59
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0145.jpg",
+      "seconds": 5.587,
+      "tokens": 84
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0347.jpg",
+      "seconds": 5.186,
+      "tokens": 74
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0421.jpg",
+      "seconds": 4.799,
+      "tokens": 69
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0435.jpg",
+      "seconds": 4.231,
+      "tokens": 68
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0030.jpg",
+      "seconds": 5.004,
+      "tokens": 81
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0032.jpg",
+      "seconds": 4.525,
+      "tokens": 76
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0393.jpg",
+      "seconds": 4.066,
+      "tokens": 71
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0392.jpg",
+      "seconds": 4.643,
+      "tokens": 77
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0351.jpg",
+      "seconds": 4.774,
+      "tokens": 74
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0190.jpg",
+      "seconds": 4.965,
+      "tokens": 76
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0027.jpg",
+      "seconds": 4.428,
+      "tokens": 74
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0219.jpg",
+      "seconds": 4.957,
+      "tokens": 70
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0369.jpg",
+      "seconds": 4.436,
+      "tokens": 63
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0382.jpg",
+      "seconds": 4.892,
+      "tokens": 85
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0340.jpg",
+      "seconds": 4.038,
+      "tokens": 67
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0432.jpg",
+      "seconds": 3.892,
+      "tokens": 72
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0195.jpg",
+      "seconds": 3.946,
+      "tokens": 74
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0022.jpg",
+      "seconds": 3.854,
+      "tokens": 63
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0236.jpg",
+      "seconds": 3.932,
+      "tokens": 69
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0222.jpg",
+      "seconds": 3.777,
+      "tokens": 66
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0008.jpg",
+      "seconds": 4.328,
+      "tokens": 78
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0168.jpg",
+      "seconds": 4.095,
+      "tokens": 75
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0154.jpg",
+      "seconds": 4.817,
+      "tokens": 82
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0183.jpg",
+      "seconds": 4.303,
+      "tokens": 69
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0394.jpg",
+      "seconds": 4.421,
+      "tokens": 69
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0357.jpg",
+      "seconds": 4.102,
+      "tokens": 59
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0480.jpg",
+      "seconds": 4.057,
+      "tokens": 68
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0331.jpg",
+      "seconds": 4.847,
+      "tokens": 90
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0245.jpg",
+      "seconds": 4.203,
+      "tokens": 65
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0509.jpg",
+      "seconds": 4.556,
+      "tokens": 80
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0125.jpg",
+      "seconds": 4.336,
+      "tokens": 64
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0096.jpg",
+      "seconds": 5.556,
+      "tokens": 72
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0257.jpg",
+      "seconds": 5.171,
+      "tokens": 71
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0296.jpg",
+      "seconds": 5.762,
+      "tokens": 76
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0057.jpg",
+      "seconds": 4.785,
+      "tokens": 65
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0335.jpg",
+      "seconds": 4.159,
+      "tokens": 68
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0136.jpg",
+      "seconds": 5.095,
+      "tokens": 73
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0095.jpg",
+      "seconds": 4.412,
+      "tokens": 66
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0268.jpg",
+      "seconds": 4.734,
+      "tokens": 68
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0503.jpg",
+      "seconds": 5.637,
+      "tokens": 77
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0098.jpg",
+      "seconds": 5.556,
+      "tokens": 74
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0489.jpg",
+      "seconds": 4.845,
+      "tokens": 66
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0304.jpg",
+      "seconds": 5.218,
+      "tokens": 75
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0114.jpg",
+      "seconds": 4.393,
+      "tokens": 71
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0116.jpg",
+      "seconds": 4.398,
+      "tokens": 73
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0473.jpg",
+      "seconds": 3.821,
+      "tokens": 58
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0158.jpg",
+      "seconds": 4.868,
+      "tokens": 77
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0162.jpg",
+      "seconds": 3.853,
+      "tokens": 67
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0029.jpg",
+      "seconds": 4.055,
+      "tokens": 73
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0389.jpg",
+      "seconds": 4.121,
+      "tokens": 68
+    },
+    {
+      "key": "collapsed_building/collapsed_building_image0014.jpg",
+      "seconds": 3.949,
+      "tokens": 70
+    },
+    {
+      "key": "fire/fire_image0255.jpg",
+      "seconds": 3.781,
+      "tokens": 69
+    },
+    {
+      "key": "fire/fire_image0057.jpg",
+      "seconds": 3.717,
+      "tokens": 68
+    },
+    {
+      "key": "fire/fire_image0137.jpg",
+      "seconds": 4.018,
+      "tokens": 63
+    },
+    {
+      "key": "fire/fire_image0123.jpg",
+      "seconds": 3.518,
+      "tokens": 61
+    },
+    {
+      "key": "fire/fire_image0484.jpg",
+      "seconds": 3.481,
+      "tokens": 62
+    },
+    {
+      "key": "fire/fire_image0068.jpg",
+      "seconds": 3.685,
+      "tokens": 67
+    },
+    {
+      "key": "fire/fire_image0083.jpg",
+      "seconds": 3.292,
+      "tokens": 59
+    },
+    {
+      "key": "fire/fire_image0450.jpg",
+      "seconds": 4.284,
+      "tokens": 71
+    },
+    {
+      "key": "fire/fire_image0109.jpg",
+      "seconds": 4.116,
+      "tokens": 71
+    },
+    {
+      "key": "fire/fire_image0284.jpg",
+      "seconds": 4.235,
+      "tokens": 70
+    },
+    {
+      "key": "fire/fire_image0327.jpg",
+      "seconds": 4.209,
+      "tokens": 70
+    },
+    {
+      "key": "fire/fire_image0482.jpg",
+      "seconds": 3.577,
+      "tokens": 61
+    },
+    {
+      "key": "fire/fire_image0078.jpg",
+      "seconds": 4.073,
+      "tokens": 72
+    },
+    {
+      "key": "fire/fire_image0508.jpg",
+      "seconds": 3.618,
+      "tokens": 63
+    },
+    {
+      "key": "fire/fire_image0293.jpg",
+      "seconds": 4.183,
+      "tokens": 67
+    },
+    {
+      "key": "fire/fire_image0442.jpg",
+      "seconds": 5.069,
+      "tokens": 68
+    },
+    {
+      "key": "fire/fire_image0457.jpg",
+      "seconds": 4.375,
+      "tokens": 70
+    },
+    {
+      "key": "fire/fire_image0090.jpg",
+      "seconds": 4.38,
+      "tokens": 66
+    },
+    {
+      "key": "fire/fire_image0419.jpg",
+      "seconds": 4.626,
+      "tokens": 69
+    },
+    {
+      "key": "fire/fire_image0182.jpg",
+      "seconds": 5.246,
+      "tokens": 80
+    },
+    {
+      "key": "fire/fire_image0196.jpg",
+      "seconds": 4.95,
+      "tokens": 73
+    },
+    {
+      "key": "fire/fire_image0223.jpg",
+      "seconds": 4.147,
+      "tokens": 62
+    },
+    {
+      "key": "fire/fire_image0235.jpg",
+      "seconds": 5.215,
+      "tokens": 73
+    },
+    {
+      "key": "fire/fire_image0433.jpg",
+      "seconds": 4.61,
+      "tokens": 65
+    },
+    {
+      "key": "fire/fire_image0142.jpg",
+      "seconds": 4.612,
+      "tokens": 63
+    },
+    {
+      "key": "fire/fire_image0036.jpg",
+      "seconds": 4.665,
+      "tokens": 69
+    },
+    {
+      "key": "fire/fire_image0230.jpg",
+      "seconds": 5.126,
+      "tokens": 64
+    },
+    {
+      "key": "fire/fire_image0191.jpg",
+      "seconds": 4.493,
+      "tokens": 62
+    },
+    {
+      "key": "fire/fire_image0190.jpg",
+      "seconds": 3.95,
+      "tokens": 60
+    },
+    {
+      "key": "fire/fire_image0025.jpg",
+      "seconds": 5.085,
+      "tokens": 69
+    },
+    {
+      "key": "fire/fire_image0151.jpg",
+      "seconds": 4.648,
+      "tokens": 59
+    },
+    {
+      "key": "fire/fire_image0421.jpg",
+      "seconds": 4.125,
+      "tokens": 64
+    },
+    {
+      "key": "fire/fire_image0217.jpg",
+      "seconds": 5.048,
+      "tokens": 73
+    },
+    {
+      "key": "fire/fire_image0439.jpg",
+      "seconds": 4.038,
+      "tokens": 58
+    },
+    {
+      "key": "fire/fire_image0411.jpg",
+      "seconds": 4.931,
+      "tokens": 80
+    },
+    {
+      "key": "fire/fire_image0228.jpg",
+      "seconds": 4.394,
+      "tokens": 67
+    },
+    {
+      "key": "fire/fire_image0163.jpg",
+      "seconds": 4.508,
+      "tokens": 67
+    },
+    {
+      "key": "fire/fire_image0017.jpg",
+      "seconds": 3.917,
+      "tokens": 61
+    },
+    {
+      "key": "fire/fire_image0417.jpg",
+      "seconds": 4.335,
+      "tokens": 67
+    },
+    {
+      "key": "fire/fire_image0238.jpg",
+      "seconds": 5.388,
+      "tokens": 82
+    },
+    {
+      "key": "fire/fire_image0248.jpg",
+      "seconds": 3.462,
+      "tokens": 60
+    },
+    {
+      "key": "fire/fire_image0260.jpg",
+      "seconds": 4.104,
+      "tokens": 66
+    },
+    {
+      "key": "fire/fire_image0499.jpg",
+      "seconds": 3.469,
+      "tokens": 59
+    },
+    {
+      "key": "fire/fire_image0464.jpg",
+      "seconds": 3.664,
+      "tokens": 66
+    },
+    {
+      "key": "fire/fire_image0128.jpg",
+      "seconds": 3.836,
+      "tokens": 56
+    },
+    {
+      "key": "fire/fire_image0514.jpg",
+      "seconds": 3.486,
+      "tokens": 56
+    },
+    {
+      "key": "fire/fire_image0064.jpg",
+      "seconds": 3.275,
+      "tokens": 59
+    },
+    {
+      "key": "fire/fire_image0139.jpg",
+      "seconds": 3.402,
+      "tokens": 63
+    },
+    {
+      "key": "fire/fire_image0065.jpg",
+      "seconds": 3.897,
+      "tokens": 62
+    },
+    {
+      "key": "fire/fire_image0071.jpg",
+      "seconds": 3.739,
+      "tokens": 64
+    },
+    {
+      "key": "fire/fire_image0476.jpg",
+      "seconds": 3.981,
+      "tokens": 59
+    },
+    {
+      "key": "fire/fire_image0099.jpg",
+      "seconds": 3.899,
+      "tokens": 68
+    }
+  ]
+}

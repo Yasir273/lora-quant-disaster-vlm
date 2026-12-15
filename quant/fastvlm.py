@@ -41,7 +41,7 @@ MAX_NEW_TOKENS = 160                # the longest answer asked for is about 50 w
 # dotted module names, e.g. "model.vision_tower....".
 DEFAULT_SKIP_MODULES = ["vision_tower", "mm_projector", "lm_head"]
 
-PRECISIONS = ("fp16", "int8")
+PRECISIONS = ("fp16", "int8", "int4")
 ADAPTERS = ("none", "lora", "merged")
 
 # Linear layers of the Qwen2 language model that receive LoRA weights.
@@ -300,10 +300,9 @@ def load_model(precision: str = "fp16", adapter: str = "none", device: str = "cu
     info["weights_from"] = source
 
     qconf, skip = None, []
-    if precision == "int8":
-        from transformers import BitsAndBytesConfig
+    if precision in ("int8", "int4"):
         skip = list(skip_modules) if skip_modules is not None else list(DEFAULT_SKIP_MODULES)
-        qconf = BitsAndBytesConfig(load_in_8bit=True, llm_int8_skip_modules=skip)
+        qconf = common.build_quant_config(precision, skip)
     info["skip_modules"] = skip
 
     t0 = time.time()

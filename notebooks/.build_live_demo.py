@@ -1,5 +1,5 @@
 """Builds notebooks/live_demo.ipynb (no outputs; it is meant to be run live)."""
-import json, sys
+import json
 
 cells = []
 def md(s): cells.append({"cell_type": "markdown", "metadata": {}, "source": s.strip("\n")})
@@ -7,24 +7,32 @@ def code(s): cells.append({"cell_type": "code", "metadata": {}, "execution_count
 
 md(r"""
 # CS-878 Deep Learning — Group Project, Live Demo
-## Disaster assessment with a fine-tuned Moondream2: 16-bit vs 8-bit vs 4-bit on images you choose
+## Disaster assessment on images you choose: Moondream2 and FastVLM, 16-bit against merge-then-4-bit
 
 **Presented by:** Muhammad Yasir (493399), on behalf of the project group
 **Group members:** Muhammad Yasir (493399), Rabia Luqman (582753), Muhammad Nabeel (539428)
 **Program / Section:** MS(IT) 2K24
 **Instructor:** Dr. Hashir Kiani
 
-**How this notebook runs:** the project's Docker image `dlproject-gpu` (PyTorch 2.7 + CUDA 12.8, transformers 4.36.2,
-bitsandbytes 0.45.5) with JupyterLab, on an NVIDIA RTX PRO 1000 Blackwell laptop GPU (8 GB). Steps that use the GPU are
-marked **[GPU]**. Every step prints `STEP i/6` so you can follow it live. Total time is about 3 to 5 minutes for 4 images.
+**The final project's result in one line:** merging the LoRA adapter and then quantizing to 4 bits is the best setting for
+both models, and FastVLM 0.5B with this setting uses the fewest resources at similar accuracy, which makes it the
+strongest candidate for edge devices. This demo shows that on new images, live.
+
+**How this notebook runs:** in the project's Docker image `dlproject-gpu` (Moondream2: PyTorch 2.7 + CUDA 12.8,
+transformers 4.36.2, bitsandbytes 0.45.5) with JupyterLab, on an NVIDIA RTX PRO 1000 Blackwell laptop GPU (8 GB).
+FastVLM needs newer libraries, so step 5 runs it in the second image `dlproject-fastvlm` with one command in another
+PowerShell window; the notebook waits and picks up its answers. Steps that use the GPU are marked **[GPU]**. Every step
+prints `STEP i/8`. Total time is about 6 to 10 minutes for 4 to 6 images.
 
 **What happens**
 1. Environment and GPU check
 2. The audience picks images: paste Wikimedia links (or drop files into a folder)
 3. Download and show the chosen images
-4. **[GPU]** The fine-tuned model answers five questions about each image, at 16-bit, 8-bit and 4-bit
-5. Answers side by side, with differences highlighted
-6. Speed and memory of the three versions, next to our full validation results
+4. **[GPU]** Moondream2 1.86B answers five questions about each image: 16-bit, merge-then-8-bit, merge-then-4-bit
+5. **[GPU]** FastVLM 0.5B answers the same questions: 16-bit and merge-then-4-bit (second container)
+6. All answers side by side, with differences highlighted
+7. Speed and memory of every version on these images
+8. The final project's charts, rebuilt from our saved results (accuracy, speed and memory, training loss, CPU check)
 """)
 
 md(r"""
@@ -32,7 +40,7 @@ md(r"""
 """)
 
 code(r"""
-print("STEP 1/6: checking the environment and the GPU...", flush=True)
+print("STEP 1/8: checking the environment and the GPU...", flush=True)
 import os, sys, re, json, time, shutil, subprocess, urllib.request, urllib.parse
 from pathlib import Path
 import numpy as np, pandas as pd
@@ -55,10 +63,21 @@ print("merged model   :", "found" if (ROOT / "merged_fp16" / "MERGED_OK").exists
 
 plt.rcParams.update({"figure.dpi": 110, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": "#e6e6e6", "axes.axisbelow": True, "legend.frameon": False})
-PREC = ["fp16", "int8", "int4"]
-PREC_LABEL = {"fp16": "16-bit (baseline)", "int8": "8-bit (merged)", "int4": "4-bit NF4 (merged)"}
-PREC_COLOR = {"fp16": "#f47230", "int8": "#ee7fac", "int4": "#6a4ce2"}
-print("STEP 1/6 done.")
+# Every version shown in the demo: (model, precision). 8-bit is kept for Moondream2 to show the
+# finding that bitsandbytes 8-bit is slower than 16-bit; set SHOW_8BIT = False to skip it.
+SHOW_8BIT = True
+MD_PREC = ["fp16", "int8", "int4"] if SHOW_8BIT else ["fp16", "int4"]
+FV_PREC = ["fp16", "int4"]
+RUNS = [("moondream", p) for p in MD_PREC] + [("fastvlm", p) for p in FV_PREC]
+MODEL_NAME = {"moondream": "Moondream2", "fastvlm": "FastVLM"}
+PREC_NAME = {"fp16": "16-bit", "int8": "merge, 8-bit", "int4": "merge, 4-bit"}
+LABEL = {r: f"{MODEL_NAME[r[0]]} {PREC_NAME[r[1]]}" for r in RUNS}
+# the project's chart colours (navy / teal / green / coral / plum)
+COLOR = {("moondream", "fp16"): "#1F3A5F", ("moondream", "int8"): "#3E8558", ("moondream", "int4"): "#6E2A5E",
+         ("fastvlm", "fp16"): "#0E8A87", ("fastvlm", "int4"): "#D2603E"}
+def pred_file(model, p):
+    return f"predictions_{p}.json" if model == "moondream" else f"predictions_{model}_{p}.json"
+print("STEP 1/8 done.")
 """)
 
 md(r"""
@@ -90,7 +109,7 @@ md(r"""
 """)
 
 code(r"""
-print("STEP 2/6: downloading the chosen images...", flush=True)
+print("STEP 2/8: downloading the chosen images...", flush=True)
 DEMO = ROOT / "demo_images"
 DEMO.mkdir(exist_ok=True)
 for old in DEMO.glob("predictions_*.json"):        # results from a previous run
@@ -168,11 +187,11 @@ if USE_BACKUP and (ROOT / "new_images").exists():
 
 IMAGES = sorted(p.name for p in DEMO.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png"))[:MAX_IMAGES]
 assert IMAGES, f"No images yet: paste links above, or save images into {DEMO}, then rerun."
-print(f"STEP 2/6 done: {len(IMAGES)} images ready in {DEMO.name}/")
+print(f"STEP 2/8 done: {len(IMAGES)} images ready in {DEMO.name}/")
 """)
 
 code(r"""
-print("STEP 3/6: the images the model will see", flush=True)
+print("STEP 3/8: the images the model will see", flush=True)
 n = len(IMAGES); cols = min(n, 3); rows = int(np.ceil(n / cols))
 fig, axes = plt.subplots(rows, cols, figsize=(5 * cols, 4.2 * rows), squeeze=False)
 for ax in axes.flat: ax.axis("off")
@@ -183,52 +202,79 @@ plt.tight_layout(); plt.show()
 """)
 
 md(r"""
-## 4. The model answers  **[GPU]**
+## 4. Moondream2 answers  **[GPU]**
 
-The same five questions the model was fine-tuned on are asked for every image:
+The same five questions the models were fine-tuned on are asked for every image:
 1. incident class (collapsed_building / fire / flood / normal / traffic_incident), 2. damage level (none / low / medium / high),
 3. damaged objects, 4. human presence (none / visible / uncertain), 5. a short scene analysis.
 
-Each precision is loaded in its own process (so GPU memory is freed in between), and progress is streamed below:
-`16-bit` is the fine-tuned model with its adapter; `8-bit` and `4-bit` use the adapter merged into the weights first,
-the best pipelines from our experiments.
+Each version is loaded in its own process, so GPU memory is freed in between. `16-bit` is the fine-tuned model with its
+adapter attached (the baseline); `merge, 8-bit` and `merge, 4-bit` fold the adapter into the weights first and then
+quantize, as recommended by our experiments.
 """)
 
 code(r"""
-print("STEP 4/6: running the model at 16-bit, 8-bit and 4-bit [GPU]", flush=True)
+print("STEP 4/8: running Moondream2 [GPU]", flush=True)
 STEP_T = {}
-for k, p in enumerate(PREC, 1):
-    print(f"\n{'=' * 25} ({k}/3) {PREC_LABEL[p]} {'=' * 25}", flush=True)
+for k, p in enumerate(MD_PREC, 1):
+    r = ("moondream", p)
+    print(f"\n{'=' * 25} ({k}/{len(MD_PREC)}) {LABEL[r]} {'=' * 25}", flush=True)
     t0 = time.time()
     proc = subprocess.Popen([sys.executable, "-u", "quant/predict_images.py", "--images", str(DEMO),
-                             "--precisions", p, "--_child"],
+                             "--model", "moondream", "--precisions", p, "--_child"],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, cwd=ROOT)
     for line in proc.stdout:
         if "Warning" in line or "warnings.warn" in line or "_register_pytree_node" in line:
             continue                                      # hide library deprecation noise
         print(line, end="", flush=True)
     proc.wait()
-    STEP_T[p] = time.time() - t0
-    print(f"--> {PREC_LABEL[p]} finished in {STEP_T[p]:.0f}s (exit code {proc.returncode})", flush=True)
-print("\nSTEP 4/6 done.")
+    STEP_T[r] = time.time() - t0
+    print(f"--> {LABEL[r]} finished in {STEP_T[r]:.0f}s (exit code {proc.returncode})", flush=True)
+print("\nSTEP 4/8 done.")
 """)
 
 md(r"""
-## 5. Answers side by side
+## 5. FastVLM answers  **[GPU, second container]**
+
+FastVLM needs transformers 4.57, which cannot share this container with Moondream2 (transformers 4.36). Run the command
+printed below in a **second PowerShell window**, from the project folder (`C:\Projects\dl_project-main`). It answers the
+same questions at 16-bit and merge-then-4-bit and writes its answers into `demo_images/`. This cell waits for them
+(up to `WAIT_MIN` minutes) and then carries on; if they never arrive, the rest of the demo still runs for Moondream2.
 """)
 
 code(r"""
-print("STEP 5/6: comparing the answers", flush=True)
-RUN = {p: json.loads((DEMO / f"predictions_{p}.json").read_text()) for p in PREC if (DEMO / f"predictions_{p}.json").exists()}
-missing = [p for p in PREC if p not in RUN]
-if missing: print("!!! no results for", missing, "- see the messages in step 4")
+print("STEP 5/8: FastVLM in its own container [GPU]", flush=True)
+WAIT_MIN = 15
+cmd = ('docker run --rm --gpus all --shm-size 8g -v "${PWD}:/work" -v hf_cache:/hf_cache dlproject-fastvlm '
+       f'python quant/predict_images.py --model fastvlm --images {DEMO.name} --precisions {" ".join(FV_PREC)}')
+display(Markdown("**Paste this into a second PowerShell window, in the project folder:**\n\n```powershell\n" + cmd + "\n```"))
+needed = [DEMO / pred_file("fastvlm", p) for p in FV_PREC]
+t0 = time.time(); last = -1
+while not all(f.exists() for f in needed) and time.time() - t0 < WAIT_MIN * 60:
+    done = sum(f.exists() for f in needed)
+    if done != last:
+        print(f"   waiting for FastVLM: {done}/{len(needed)} versions finished", flush=True); last = done
+    time.sleep(5)
+got = [p for p, f in zip(FV_PREC, needed) if f.exists()]
+print(f"STEP 5/8 done: FastVLM versions available: {got or 'none'} ({time.time() - t0:.0f}s)")
+""")
+
+md(r"""
+## 6. All answers side by side
+""")
+
+code(r"""
+print("STEP 6/8: comparing the answers", flush=True)
+RUN = {r: json.loads((DEMO / pred_file(*r)).read_text()) for r in RUNS if (DEMO / pred_file(*r)).exists()}
+missing = [LABEL[r] for r in RUNS if r not in RUN]
+if missing: print("!!! no results for", missing, "- see the messages in steps 4 and 5")
 SHORT = ["incident_class", "damage_level", "human_presence"]
 norm = lambda s: re.sub(r"\s+", " ", re.sub(r"[^a-z0-9_\s]", " ", str(s).lower())).strip()
 
 rows = []
 for name in IMAGES:
     for f in SHORT:
-        vals = {PREC_LABEL[p]: norm(RUN[p]["answers"].get(name, {}).get(f, "-")) for p in RUN}
+        vals = {LABEL[r]: norm(RUN[r]["answers"].get(name, {}).get(f, "-")) for r in RUN}
         rows.append({"image": name, "question": f, **vals, "all agree": len(set(vals.values())) == 1})
 side = pd.DataFrame(rows).set_index(["image", "question"])
 
@@ -236,87 +282,189 @@ def mark(row):
     return ["" if row["all agree"] else "background-color: #fde2e1"] * len(row)
 display(side.style.apply(mark, axis=1))
 agree = side["all agree"].mean() * 100
-print(f"The three precisions give the same short answer in {agree:.0f}% of cases "
+print(f"All {len(RUN)} versions give the same short answer in {agree:.0f}% of cases "
       f"({side['all agree'].sum()} of {len(side)}). Red rows differ.")
+for model in MODEL_NAME:
+    cols = [LABEL[r] for r in RUN if r[0] == model]
+    if len(cols) > 1:
+        same = (side[cols].nunique(axis=1) == 1).mean() * 100
+        print(f"  {MODEL_NAME[model]}: its compressed versions agree with its 16-bit answer in {same:.0f}% of cases")
 """)
 
 code(r"""
-# Every image with all five answers from each precision
+# Every image with all five answers from each version
 for name in IMAGES:
     fig, ax = plt.subplots(figsize=(4.2, 3.4))
     ax.imshow(Image.open(DEMO / name).convert("RGB")); ax.axis("off"); ax.set_title(name, fontsize=9)
     plt.show()
-    t = pd.DataFrame({PREC_LABEL[p]: {f: RUN[p]["answers"].get(name, {}).get(f, "") for f in
+    t = pd.DataFrame({LABEL[r]: {f: RUN[r]["answers"].get(name, {}).get(f, "") for f in
                       ["incident_class", "damage_level", "damaged_objects", "human_presence", "scene_analysis"]}
-                      for p in RUN})
+                      for r in RUN})
     with pd.option_context("display.max_colwidth", 300):
         display(t)
 """)
 
 md(r"""
-## 6. Speed and memory
+## 7. Speed and memory on these images
 
-Measured just now on these images (batch size 1, all five questions per image). For comparison, the last chart shows
-what we measured on the full 257-image validation set in the main experiment.
+Measured just now (batch size 1, all five questions per image). The first image of each run includes some warm-up.
 """)
 
 code(r"""
-print("STEP 6/6: speed and memory", flush=True)
-perf = pd.DataFrame({PREC_LABEL[p]: {
-    "load time s": RUN[p].get("load_s"),
-    "mean s/image": round(np.mean(list(RUN[p]["seconds"].values())), 2),
-    "GPU memory after load MB": RUN[p].get("gpu_after_load_mb"),
-    "peak GPU memory MB": RUN[p]["peak_gpu_mb"]} for p in RUN}).T
-base = perf.iloc[0]
-perf["speed vs 16-bit"] = (base["mean s/image"] / perf["mean s/image"]).map(lambda v: f"{v:.2f}x")
-perf["memory vs 16-bit"] = (perf["peak GPU memory MB"] / base["peak GPU memory MB"]).map(lambda v: f"{v:.2f}x")
+print("STEP 7/8: speed and memory", flush=True)
+perf = pd.DataFrame({LABEL[r]: {
+    "load time s": RUN[r].get("load_s"),
+    "mean s/image": round(np.mean(list(RUN[r]["seconds"].values())), 2),
+    "peak GPU memory MB": RUN[r]["peak_gpu_mb"]} for r in RUN}).T
 display(perf)
 
-fig, axes = plt.subplots(1, 2, figsize=(12, 3.2))
-names = list(perf.index); cols_ = [PREC_COLOR[p] for p in RUN]
+fig, axes = plt.subplots(1, 2, figsize=(12, 0.6 * len(perf) + 1.2))
+names = list(perf.index); cols_ = [COLOR[r] for r in RUN]
 for ax, col, ttl, fmt in [(axes[0], "mean s/image", "Time per image (s), this demo", "{:.1f}"),
                           (axes[1], "peak GPU memory MB", "Peak GPU memory (MB), this demo", "{:,.0f}")]:
     ax.barh(names, perf[col], color=cols_, height=0.6)
     for y, v in enumerate(perf[col]): ax.text(v, y, " " + fmt.format(v), va="center", fontsize=9)
-    ax.invert_yaxis(); ax.set_title(ttl); ax.set_xlim(0, perf[col].max() * 1.25)
+    ax.invert_yaxis(); ax.set_title(ttl, fontweight="bold"); ax.set_xlim(0, perf[col].max() * 1.25)
 plt.tight_layout(); plt.show()
+print("STEP 7/8 done.")
+""")
+
+md(r"""
+## 8. The final project's charts, rebuilt from our saved results
+
+These charts are drawn here from the files in the repository (`results/`, `results_fastvlm/`, `gguf_cpu_check/`), the same
+data as the final report: every setting of both models on the full 257-image validation set, the FastVLM training loss,
+and the CPU runs. Each chart is drawn under the table it comes from.
 """)
 
 code(r"""
-# Context: accuracy of the same three versions on the full 257-image validation set (main experiment)
-S = ROOT / "results" / "summary.json"
-if S.exists():
-    summ = json.loads(S.read_text())
-    tag = {"fp16": "fp16_lora", "int8": "int8_merged", "int4": "int4_merged"}
-    acc = pd.DataFrame({PREC_LABEL[p]: {k: round(100 * summ["runs"][tag[p]]["fields"][k]["strict_acc"], 1)
-                        for k in SHORT} for p in PREC if tag[p] in summ["runs"]}).T
-    acc.columns = ["incident class %", "damage level %", "human presence %"]
-    display(Markdown("**Accuracy on the 257 validation images (main experiment):**")); display(acc)
-    fig, ax = plt.subplots(figsize=(9, 3)); w = 0.25; x = np.arange(3)
-    for i, p in enumerate([p for p in PREC if PREC_LABEL[p] in acc.index]):
-        v = acc.loc[PREC_LABEL[p]].values
-        ax.bar(x + (i - 1) * w, v, w * 0.9, color=PREC_COLOR[p], label=PREC_LABEL[p])
-    ax.set_xticks(x, ["Incident class", "Damage level", "Human presence"]); ax.set_ylim(0, 105)
-    ax.set_ylabel("%"); ax.legend(loc="lower left", fontsize=8.5)
-    ax.set_title("Validation accuracy: compression keeps the fine-tuned accuracy"); plt.tight_layout(); plt.show()
-print("STEP 6/6 done. Demo complete.")
+print("STEP 8/8: final project charts from the saved results", flush=True)
+SET = [("fp16_lora", "16 bit"), ("int8_lora", "8 bit, separate"), ("int8_merged", "Merge, then 8 bit"),
+       ("int4_lora", "4 bit, separate"), ("int4_merged", "Merge, then 4 bit")]
+SET_COLOR = ["#1F3A5F", "#0E8A87", "#3E8558", "#D2603E", "#6E2A5E"]
+FIELDS3 = ["incident_class", "damage_level", "human_presence"]
+DIRS = {"Moondream2 (1.86B)": ROOT / "results", "FastVLM (0.5B)": ROOT / "results_fastvlm"}
+
+def style(ax):
+    ax.set_facecolor("#F6F7F9"); ax.grid(axis="y", ls="--", color="#C9CED6", lw=.8); ax.grid(axis="x", visible=False)
+    ax.set_axisbelow(True)
+
+acc_rows, cost_rows = [], []
+for model, d in DIRS.items():
+    summ = json.loads((d / "summary.json").read_text()) if (d / "summary.json").exists() else {"runs": {}}
+    for tag, nm in SET:
+        run = summ["runs"].get(tag)
+        meta_p = d / f"meta_{tag}.json"
+        if run:
+            acc_rows.append({"model": model, "setting": nm,
+                             **{f: round(100 * run["fields"][f]["strict_acc"], 1) for f in FIELDS3}})
+        if meta_p.exists():
+            m = json.loads(meta_p.read_text())
+            cost_rows.append({"model": model, "setting": nm,
+                              "peak GPU memory GB": round(m["gpu_peak_mem_inference_mb"] / 1000, 2),
+                              "median s/image": round(m["timing"]["median_s_per_image"], 2)})
+ACC = pd.DataFrame(acc_rows); COST = pd.DataFrame(cost_rows)
+
+# --- accuracy: table, then chart
+if len(ACC):
+    display(Markdown("**Exact match accuracy on 257 validation images, %**"))
+    display(ACC.set_index(["model", "setting"]))
+    models = [m for m in DIRS if m in set(ACC["model"])]
+    fig, axes = plt.subplots(1, len(models), figsize=(13, 5.6), sharey=True, squeeze=False)
+    x = np.arange(3); w = .14; sp = .165
+    for ax, model in zip(axes[0], models):
+        style(ax); sub = ACC[ACC.model == model].set_index("setting")
+        for i, (tag, nm) in enumerate(SET):
+            if nm in sub.index:
+                b = ax.bar(x + (i - 2) * sp, sub.loc[nm, FIELDS3].values, w, color=SET_COLOR[i], label=nm)
+                ax.bar_label(b, fmt="%.1f", fontsize=8, rotation=90, padding=3)
+        ax.set_xticks(x, ["Incident class", "Damage level", "Human presence"], fontweight="bold")
+        ax.set_ylim(0, 107); ax.set_title(model, fontweight="bold")
+    axes[0][0].set_ylabel("Accuracy (%)", fontweight="bold")
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=5, frameon=True, edgecolor="#C9CED6")
+    fig.suptitle("Accuracy Across Model Settings (257 Validation Images)", fontweight="bold", fontsize=15)
+    plt.tight_layout(rect=(0, .08, 1, .95)); plt.show()
+
+# --- speed and memory: table, then chart
+if len(COST):
+    display(Markdown("**Peak GPU memory and median time per image, laptop GPU, batch size 1**"))
+    display(COST.set_index(["model", "setting"]))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.6), squeeze=False)
+    models = [m for m in DIRS if m in set(COST["model"])]; x = np.arange(len(models)); w = .14; sp = .165
+    for ax, col, ttl in [(axes[0][0], "median s/image", "Time per Image (lower is faster)"),
+                         (axes[0][1], "peak GPU memory GB", "Peak GPU Memory, GB (lower is smaller)")]:
+        style(ax)
+        for i, (tag, nm) in enumerate(SET):
+            v = [COST[(COST.model == m) & (COST.setting == nm)][col].sum() for m in models]
+            b = ax.bar(x + (i - 2) * sp, v, w, color=SET_COLOR[i], label=nm)
+            ax.bar_label(b, fmt="%.2f", fontsize=8, rotation=90, padding=3)
+        ax.set_xticks(x, models, fontweight="bold"); ax.set_title(ttl, fontweight="bold")
+        ax.set_ylim(0, COST[col].max() * 1.2)
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=5, frameon=True, edgecolor="#C9CED6")
+    fig.suptitle("Every Configuration: Speed and Memory (Laptop GPU)", fontweight="bold", fontsize=15)
+    plt.tight_layout(rect=(0, .08, 1, .95)); plt.show()
+""")
+
+code(r"""
+# --- FastVLM training loss
+log_p = next((p for p in [ROOT / "results_fastvlm" / "train_log.json", ROOT / "checkpoints" / "fastvlm-lora" / "train_log.json"]
+              if p.exists()), None)
+if log_p:
+    log = json.loads(log_p.read_text())
+    lc = pd.DataFrame(log["loss_curve"])
+    a = log["args"]
+    display(Markdown(f"**FastVLM LoRA training:** rank {a['rank']}, alpha {a['alpha']}, lr {a['lr']}, "
+                     f"{a['epochs']} epoch, {log['n_examples_per_epoch']:,} examples, {log['train_minutes']} min"))
+    fig, ax = plt.subplots(figsize=(11, 4.2)); style(ax)
+    ax.plot(lc["example"], lc["mean_loss"], color="#0E8A87", lw=2.2, marker="o", ms=3.5)
+    ax.set_xlabel("Training examples seen", fontweight="bold"); ax.set_ylabel("Mean training loss", fontweight="bold")
+    ax.set_ylim(0, max(4, lc["mean_loss"].max() * 1.05))
+    ax.set_title("FastVLM 0.5B LoRA Training Loss", fontweight="bold", fontsize=14); plt.tight_layout(); plt.show()
+else:
+    print("FastVLM training log not found (results_fastvlm/train_log.json)")
+
+# --- CPU runs (Moondream2, 20 images): table, then chart
+cpu = []
+for f, nm in [("results/cpu_fp32_t16.json", "PyTorch 32-bit"), ("results/cpu_dynint8_t16.json", "PyTorch dynamic 8-bit"),
+              ("gguf_cpu_check/results/result_q4km_t8.json", "llama.cpp GGUF 4-bit")]:
+    p = ROOT / f
+    if p.exists():
+        j = json.loads(p.read_text())
+        cpu.append({"CPU run": nm, "threads": j.get("threads"), "median s/image": round(j["median_s_per_image"], 1),
+                    "peak RAM GB (whole run)": round(j["peak_rss_mb"] / 1000, 1)})
+if cpu:
+    CPU = pd.DataFrame(cpu).set_index("CPU run")
+    display(Markdown("**Moondream2 on the laptop CPU only, 20 validation images**")); display(CPU)
+    fig, ax = plt.subplots(figsize=(9, 0.6 * len(CPU) + 1.4)); style(ax)
+    ax.barh(CPU.index, CPU["median s/image"], color=["#1F3A5F", "#3E8558", "#6E2A5E"][:len(CPU)], height=.6)
+    for y, v in enumerate(CPU["median s/image"]): ax.text(v, y, f" {v:.1f} s", va="center")
+    ax.invert_yaxis(); ax.set_xlim(0, CPU["median s/image"].max() * 1.2); ax.grid(axis="x", ls="--", color="#C9CED6")
+    ax.set_title("CPU only: Time per Image", fontweight="bold"); plt.tight_layout(); plt.show()
+print("STEP 8/8 done. Demo complete.")
 """)
 
 md(r"""
 ## Takeaways
 
-* The fine-tuned model names the disaster type and the damage level in one or two words, at every precision.
-* 8-bit and 4-bit mostly give the **same answers** as 16-bit; where they differ it is usually human presence, where
-  the model is least sure (in our full experiment the compressed versions kept 96 to 100% of the fine-tuning gain).
-* **Merged, then 4-bit** is the best trade-off: about half the memory of 16-bit and no slower.
-* Images chosen by the audience can look quite different from the AIDER training images (angle, resolution, region),
-  so mistakes here are a fair test of how well the model generalises.
+* Fine-tuning is what makes both models usable: untuned, neither names the disaster type in one word.
+* **Merge, then 4-bit** is the best setting for both models: fastest and smallest, with no significant accuracy loss on
+  the 257 validation images. 8-bit (bitsandbytes) saves memory but is *slower* than 16-bit.
+* **FastVLM 0.5B with merge-then-4-bit** has the lowest resource use of everything we tested (about 2.6 s per image and
+  0.9 GB of GPU memory in the main experiment) at accuracy similar to Moondream2, so it is the strongest candidate for edge
+  devices. Caveats: the laptop GPU only stands in for an edge device, and the two adapters were trained differently.
+* Where versions disagree it is usually human presence, the question the models are least sure about. Damage level
+  should not be trusted beyond the incident class.
+* Images chosen by the audience can look quite different from the AIDER training images, so mistakes here are a fair
+  test of how well the models generalise.
 
 ## References
 [1] Vikhyat Korrapati, *Moondream2* (revision 2024-04-02), https://huggingface.co/vikhyatk/moondream2
-[2] T. Dettmers et al., *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, NeurIPS 2022.
-[3] T. Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs* (NF4), NeurIPS 2023.
-[4] C. Kyrkou and T. Theocharides, *EmergencyNet / AIDER dataset*, https://zenodo.org/records/3888300
+[2] P. K. A. Vasu et al., *FastVLM: Efficient Vision Encoding for Vision Language Models*, CVPR 2025.
+[3] T. Dettmers et al., *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, NeurIPS 2022.
+[4] T. Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs* (NF4), NeurIPS 2023.
+[5] C. Kyrkou and T. Theocharides, *EmergencyNet / AIDER dataset*, https://zenodo.org/records/3888300
 Images: Wikimedia Commons; author and licence are shown above each image when available.
 
 ### AI-use declaration
@@ -324,9 +472,6 @@ I used an AI assistant (Claude, Anthropic) to help write the code of this notebo
 ran every cell, checked the outputs and wrote the conclusions.
 """)
 
-nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-      "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
-for i, c in enumerate(nb["cells"]):
-    c["id"] = f"d{i:02d}"
-json.dump(nb, open(sys.argv[1], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
-print("wrote", sys.argv[1], len(cells), "cells")
+nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}, "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
+json.dump(nb, open("notebooks/live_demo.ipynb", "w"), indent=1, ensure_ascii=False)
+print("wrote notebooks/live_demo.ipynb")

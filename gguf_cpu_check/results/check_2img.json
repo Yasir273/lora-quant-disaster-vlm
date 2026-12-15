@@ -1,0 +1,39 @@
+{
+ "config": "gguf_moondream-ft-text-Q4_K_M.gguf",
+ "threads": 16,
+ "n_images": 2,
+ "load_s": 9.0,
+ "peak_rss_mb": 2915.7,
+ "median_s_per_image": 141.72,
+ "mean_s_per_image": 141.72,
+ "model_mb": 876.9,
+ "mmproj_mb": 840.1,
+ "per_image": [
+  {
+   "key": "flood/flood_image0214.jpg",
+   "seconds": 132.561,
+   "tokens": 104
+  },
+  {
+   "key": "flood/flood_image0088.jpg",
+   "seconds": 141.72,
+   "tokens": 116
+  }
+ ],
+ "predictions": {
+  "flood/flood_image0214.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a flooded area with numerous houses, buildings, and infrastructure partially submerged in water. The flooding has caused significant damage to property and likely disrupted the lives of the residents in the affected area.",
+   "human_presence": "visible",
+   "scene_analysis": "The image shows a large-scale flood affecting a residential area. Many houses and buildings are partially submerged in muddy water, indicating significant flooding. The surrounding landscape is heavily inundated, with water spreading over a wide area. The flooding appears to have caused extensive property damage and disruption."
+  },
+  "flood/flood_image0088.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large-scale flooding event in a residential and urban area. Many buildings, roads, and infrastructure appear to be submerged or heavily affected by the floodwaters. The extent of flooding indicates significant property and structural damage to the area.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale flood affecting a residential and urban area. Many buildings are partially submerged, and roads are heavily inundated. The floodwaters have spread across a significant portion of the scene, indicating severe impact. No vehicles are visible, suggesting evacuation or shelter-in-place."
+  }
+ }
+}

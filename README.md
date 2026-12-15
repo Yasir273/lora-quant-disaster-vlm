@@ -46,14 +46,16 @@ project from scratch.
 | `quant/` | Step 5: the 16-bit vs 8-bit vs 4-bit experiment, with its own README. Also `cpu_timing.py` (CPU-only timing) and `predict_images.py` (any folder of images at 16, 8 and 4 bit) |
 | `docker/` | The Dockerfile and step-by-step commands we used to run everything on the laptop GPU |
 | `results/` | Our laptop results: predictions (`preds_*.json`), run details with memory and timing (`meta_*.json`), CPU timing (`cpu_*.json`) and the scored tables (`summary.md`, `summary.json`) |
+| `results_compare/` | FastVLM against Moondream2 on the same images, image by image with McNemar's test (made by `quant/compare_models.py`) |
+| `gguf_cpu_check/` | The llama.cpp GGUF 4-bit CPU side check: scripts, logs and answers on 20 images (no model files), with its own README |
 | `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
-| `notebooks/live_demo.ipynb` | Class demo: runs new images at 16, 8 and 4 bit side by side |
+| `notebooks/live_demo.ipynb` | Class demo: runs new images through Moondream2 (16 bit, merge then 8 and 4 bit) and FastVLM (16 bit, merge then 4 bit) side by side, then redraws the final project charts from the saved results |
 | `new_images/` | Six unseen aerial disaster photos from Wikimedia Commons and the model's answers on them (`predictions_*.json`) |
 | `exploring_moondream.ipynb` | Early tests of Moondream2 on a few images |
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
 | `eda_disasterM3.ipynb` | A look at the DisasterM3 dataset as a possible second data source |
-| `reports/`, `research_notes/` | The literature review and the research notes behind it |
+| `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report (full version, and a short IEEE two-column version with its LaTeX source in `reports/ieee-latex/`), and the research notes behind them |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The local Python environment (see below) |
 
 ## What is not in this repository
@@ -258,8 +260,12 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
   against 3 to 5% for 8-bit, though accuracy barely moves.
 - **A CPU is not enough.** On the laptop CPU one image takes about 2 minutes,
   about 36 times slower than the GPU, so a GPU or accelerator is needed.
-- **FastVLM was not run.** Its scripts are here, but its adapter has not been
-  trained.
+- **FastVLM confirms the result.** FastVLM-0.5B was fine-tuned with
+  `quant/train_fastvlm_lora.py` (Docker image from `docker/Dockerfile.fastvlm`)
+  and scored at 16, 8 and 4 bit; results are in `results_fastvlm/`. As with
+  Moondream2, merging the adapter and then compressing to 4-bit is its fastest
+  and smallest setup (2.55 s per image, 0.87 GB peak GPU memory) with no
+  significant accuracy change. Details are in the final report in `reports/`.
 
 ## Things to be careful about
 

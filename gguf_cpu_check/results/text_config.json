@@ -1,0 +1,18 @@
+{
+ "architectures": [
+  "PhiForCausalLM"
+ ],
+ "model_type": "phi",
+ "vocab_size": 51200,
+ "hidden_size": 2048,
+ "intermediate_size": 8192,
+ "num_hidden_layers": 24,
+ "num_attention_heads": 32,
+ "partial_rotary_factor": 0.5,
+ "rope_theta": 10000.0,
+ "layer_norm_eps": 1e-05,
+ "max_position_embeddings": 2048,
+ "torch_dtype": "float16",
+ "bos_token_id": 50256,
+ "eos_token_id": 50256
+}

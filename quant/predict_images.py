@@ -1,9 +1,14 @@
 """
-Ask the fine-tuned Moondream2 the five project questions about your own images
-(any folder of .jpg/.jpeg/.png files), at one or more precisions, and compare.
+Ask a fine-tuned model (Moondream2 by default, or FastVLM with --model fastvlm)
+the five project questions about your own images (any folder of .jpg/.jpeg/.png
+files), at one or more precisions, and compare.
 
     python quant/predict_images.py --images new_images
     python quant/predict_images.py --images new_images --precisions fp16 int4
+    python quant/predict_images.py --model fastvlm --images new_images --precisions fp16 int4
+
+FastVLM needs its own Docker image (dlproject-fastvlm, newer transformers); the
+FastVLM adapter is read from checkpoints/fastvlm-lora.
 
 Default setups (the best pipeline of each precision):
     fp16  16-bit fine-tuned (adapter attached)          = the baseline
@@ -11,7 +16,8 @@ Default setups (the best pipeline of each precision):
     int4  adapter merged, then 4-bit NF4
 
 Each precision runs in its own process so GPU memory is freed in between.
-Writes <images>/predictions_<precision>.json and prints a side-by-side table of
+Writes <images>/predictions_<precision>.json (Moondream2) or
+<images>/predictions_fastvlm_<precision>.json (FastVLM) and prints a side-by-side table of
 the short answers. There are no labels for new images, so nothing is scored.
 The merged setups need the merged_fp16/ folder (built by the 8-bit merged run).
 """
@@ -28,6 +34,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common  # noqa: E402
 
 DEFAULT_ADAPTER = {"fp16": "lora", "int8": "merged", "int4": "merged"}
+MODELS = ("moondream", "fastvlm")
+
+
+def get_backend(model_name):
+    """common (Moondream2) or fastvlm; both expose load_model and answer_all."""
+    if model_name == "fastvlm":
+        import fastvlm
+        return fastvlm
+    return common
+
+
+def out_name(model_name, precision):
+    prefix = "" if model_name == "moondream" else model_name + "_"
+    return f"predictions_{prefix}{precision}.json"
 SHORT = ["incident_class", "damage_level", "human_presence"]
 
 
@@ -36,39 +56,40 @@ def list_images(folder):
     return sorted(f for f in os.listdir(folder) if f.lower().endswith(exts))
 
 
-def run_one(precision, folder):
+def run_one(precision, folder, model_name="moondream"):
     import torch
+    backend = get_backend(model_name)
     adapter = DEFAULT_ADAPTER[precision]
-    print(f"\n=== {precision} / adapter={adapter} ===")
+    print(f"\n=== {model_name} {precision} / adapter={adapter} ===")
     t0 = time.time()
-    model, tokenizer, _ = common.load_model(precision, adapter, device="cuda", verbose=False)
+    model, tokenizer, _ = backend.load_model(precision, adapter, device="cuda", verbose=False)
     load_s = round(time.time() - t0, 1)
     print(f"model loaded in {load_s}s, GPU memory {torch.cuda.memory_allocated() / 2**20:.0f} MB")
     sys.stdout.flush()
-    out = {"precision": precision, "adapter": adapter, "load_s": load_s,
+    out = {"model": model_name, "precision": precision, "adapter": adapter, "load_s": load_s,
            "gpu_after_load_mb": round(torch.cuda.memory_allocated() / 2**20, 1), "answers": {}, "seconds": {}}
     names = list_images(folder)
     for i, name in enumerate(names, 1):
         img = common.load_image(os.path.join(folder, name))
         t = time.time()
-        ans = common.answer_all(model, tokenizer, img)
+        ans = backend.answer_all(model, tokenizer, img)
         torch.cuda.synchronize()
         out["answers"][name] = ans
         out["seconds"][name] = round(time.time() - t, 2)
-        print(f"\n[{precision} {i}/{len(names)}] {name}  ({out['seconds'][name]}s)")
+        print(f"\n[{model_name} {precision} {i}/{len(names)}] {name}  ({out['seconds'][name]}s)")
         for field, q in zip(common.FIELDS, common.QUESTIONS):
             print(f"  {field:<16} {ans[field]}")
         sys.stdout.flush()
     out["peak_gpu_mb"] = round(torch.cuda.max_memory_allocated() / 2**20, 1)
-    with open(os.path.join(folder, f"predictions_{precision}.json"), "w") as f:
+    with open(os.path.join(folder, out_name(model_name, precision)), "w") as f:
         json.dump(out, f, indent=1)
     return 0
 
 
-def compare(folder, precisions):
+def compare(folder, precisions, model_name="moondream"):
     runs = {}
     for p in precisions:
-        path = os.path.join(folder, f"predictions_{p}.json")
+        path = os.path.join(folder, out_name(model_name, p))
         if os.path.exists(path):
             with open(path) as f:
                 runs[p] = json.load(f)
@@ -94,6 +115,7 @@ def common_norm(text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--images", required=True, help="folder with your images")
+    ap.add_argument("--model", choices=MODELS, default="moondream")
     ap.add_argument("--precisions", nargs="+", choices=("fp16", "int8", "int4"), default=["fp16", "int8", "int4"])
     ap.add_argument("--_child", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -102,16 +124,16 @@ def main():
         print(f"!!! no .jpg/.jpeg/.png images found in {args.images}")
         return 2
     if args._child:
-        return run_one(args.precisions[0], args.images)
+        return run_one(args.precisions[0], args.images, args.model)
 
     print(f"{len(list_images(args.images))} images in {args.images}: {', '.join(list_images(args.images))}")
     failed = []
     for p in args.precisions:
         code = subprocess.call([sys.executable, os.path.abspath(__file__), "--images", args.images,
-                                "--precisions", p, "--_child"])
+                                "--model", args.model, "--precisions", p, "--_child"])
         if code:
             failed.append(p)
-    compare(args.images, args.precisions)
+    compare(args.images, args.precisions, args.model)
     if failed:
         print(f"\n!!! failed: {failed}")
         return 1
