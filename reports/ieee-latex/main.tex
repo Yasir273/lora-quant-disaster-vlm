@@ -39,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-Responders need answers from drone images within seconds, often where power and connectivity are scarce, so the model should run on the device. We test whether a compact vision language model (VLM), fine tuned with LoRA, can answer questions about aerial disaster images from AIDER accurately and cheaply enough for edge use, and whether compression keeps the fine tuning gain. We evaluate Moondream2 (1.86B parameters) and FastVLM (0.5B) at 16, 8 and 4 bits on a small 8\,GB laptop GPU, and Moondream2 on a laptop CPU, as stand ins for edge hardware. On 257 held out images fine tuned Moondream2 reaches 96.1\% on incident class, 88.3\% on damage level and 75.1\% on human presence; FastVLM reaches 95.3\%, 89.5\% and 80.5\%. Compression keeps 96\% to 100\% of the gain with no significant change (McNemar $p \geq 0.18$). Merging the adapter before 4 bit quantization is the fastest and smallest setting for both models, while 8 bit is slower than 16 bit. A rule that uses only the incident class matches both models on damage level, so damage grading is not shown. FastVLM merged then quantized to 4 bits uses the fewest resources (2.55\,s per image, 0.87\,GB) at similar accuracy, making it the strongest edge candidate; on device testing is future work.
+Responders need answers from drone images within seconds, often where power and connectivity are scarce, so the model should run on the device. We test whether a compact vision language model (VLM), fine tuned with LoRA, can answer questions about aerial disaster images from AIDER accurately and cheaply enough for edge use, and whether compression keeps the fine tuning gain. We evaluate Moondream2 (1.86B parameters) and FastVLM (0.5B) at 16, 8 and 4 bits on a small 8\,GB laptop GPU, and Moondream2 on a laptop CPU, as stand ins for edge hardware. On 257 held out images fine tuned Moondream2 reaches 96.1\% on incident class, 88.3\% on damage level and 75.1\% on human presence; FastVLM reaches 95.3\%, 89.5\% and 80.5\%. Compression keeps 96\% to 100\% of the gain with no significant change (McNemar $p \geq 0.18$). Merging the adapter before 4 bit quantization is the fastest and smallest setting for both models, while 8 bit is slower than 16 bit. A rule that uses only the incident class matches both models on damage level, so damage grading is not shown. A human relabelling of all 257 validation images agrees with GPT-5.1 on incident class (Cohen's $\kappa = 0.93$) but less on damage level (0.59) and human presence (0.15); against it both models keep their incident accuracy, score lower on the other two questions, and FastVLM agrees with the annotator significantly more than Moondream2. FastVLM merged then quantized to 4 bits uses the fewest resources (2.55\,s per image, 0.87\,GB) at similar accuracy, making it the strongest edge candidate; on device testing is future work.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -65,7 +65,7 @@ The project was proposed in October 2026 as real time disaster assessment with V
 \textbf{LoRA and quantization.} LoRA trains low rank matrices beside frozen weights \cite{lora}. QLoRA \cite{qlora} and LoftQ \cite{loftq} train the adapter on a 4 bit base, and QA-LoRA reports that merging an adapter and then quantizing loses accuracy \cite{qalora}; all three use text only models. For VLMs, MBQ finds the vision encoder tolerant of quantization \cite{mbq} and SPEED-Q finds 4 bits costs little on a 2B model \cite{speedq}. SmolVLM reports memory only on data centre GPUs \cite{smolvlm}. No reviewed study quantizes a small VLM that carries a task adapter and measures it on a small GPU; this report fills that gap for one dataset.
 
 \section{Dataset and Labels}
-We use 2,578 AIDER drone images \cite{kyrkou2020}: all flood (526), fire (521) and collapsed building (511) images and 1,020 normal images. Ten percent of each class was held out, giving 2,321 training and 257 validation images. GPT-5.1 answered five questions per image: incident class, damage level (none, low, medium, high), damaged objects, human presence (visible, none, uncertain) and a short scene description. The three closed questions are scored. Labels are skewed: damage is high 139, none 97, medium 21; human presence is uncertain 121, none 118, visible 18. The GPT-5.1 incident class agrees with the AIDER folder name on 96.5\% of images. Because AIDER frames come from video, we checked for near duplicates by perceptual hash; four validation images are close to a training image, and removing them moves no accuracy by more than 0.4 points. The planned manual review of the labels was not done, so the scores measure agreement with GPT-5.1.
+We use 2,578 AIDER drone images \cite{kyrkou2020}: all flood (526), fire (521) and collapsed building (511) images and 1,020 normal images. Ten percent of each class was held out, giving 2,321 training and 257 validation images. GPT-5.1 answered five questions per image: incident class, damage level (none, low, medium, high), damaged objects, human presence (visible, none, uncertain) and a short scene description. The three closed questions are scored. Labels are skewed: damage is high 139, none 97, medium 21; human presence is uncertain 121, none 118, visible 18. The GPT-5.1 incident class agrees with the AIDER folder name on 96.5\% of images. Because AIDER frames come from video, we checked for near duplicates by perceptual hash; four validation images are close to a training image, and removing them moves no accuracy by more than 0.4 points. The proposal planned a manual review of the labels; instead one group member labelled the three closed questions of all 257 validation images by hand (Section~\ref{sec:human}). Sections~V-A to V-E score against the GPT-5.1 labels.
 
 \section{Methodology}
 Fig.~\ref{fig:pipeline} summarises the pipeline.
@@ -197,6 +197,39 @@ Merging the adapter and then quantizing to 4 bits is the fastest and smallest se
 \subsection{Images outside the split}
 On unseen AIDER images the 16 bit Moondream2 names 288 of 300 normal scenes (96.0\%) and 428 of 485 traffic incidents (88.2\%), although traffic incident was left out of the dataset; most misses call a crash a collapsed building. Its damage answers are less stable: 55 of the 300 normal images got medium or high damage.
 
+\subsection{Human label check}\label{sec:human}
+One group member labelled the three closed questions of all 257 validation images in Label Studio, which showed no GPT-5.1 or model answers (about 54 minutes, median 8\,s per image). Agreement with GPT-5.1 is high on incident class ($\kappa = 0.93$; the human label matches the AIDER folder on 98.1\% of images) and on whether a person is visible (98.1\%, $\kappa = 0.85$), but lower on damage level (74.3\%, $\kappa = 0.59$; GPT-5.1 says high where the annotator says medium on 47 images) and on the three answer human presence question (51.4\%, $\kappa = 0.15$; GPT-5.1 says uncertain where the annotator says none on 116 images). Both models were fine tuned on GPT-5.1 labels and learned these habits: for 16 bit Moondream2, 55 of 76 damage errors and 89 of 138 human presence errors against the human labels are exactly the GPT-5.1 answer.
+
+Table~\ref{tab:human} and Fig.~\ref{fig:human} give the scores against both label sets. Incident class stays at 96\% to 97\%, damage level drops 14 to 18 points and human presence 21 to 34 points. Both models still find people: Moondream2 calls 18 or 19 of the 19 visible images visible and FastVLM 17 or 18, but Moondream2 answers visible on 44 to 48 images and FastVLM on 29 to 31. On the human labels no compressed setting changes incident class or damage level significantly. For Moondream2, merge then 4 bit (21 lost, 3 gained, $p < 0.001$) and 8 bit with the adapter separate (7 lost, 0 gained, $p = 0.016$) change the three answer human presence significantly, mostly from none to uncertain, while neither loses on visible or not ($p \geq 0.22$); no FastVLM setting changes significantly ($p \geq 0.07$). FastVLM beats Moondream2 in all five settings on damage level ($p \leq 0.015$) and human presence ($p < 0.001$), which was not significant against GPT-5.1. One annotator labelled the images, so agreement between people could not be measured.
+
+\begin{table*}[!t]
+\centering
+\caption{Accuracy against the GPT-5.1 labels / against the human labels, \%, same answers on 257 images. Last column: visible images found (of 19) / images answered visible.}
+\label{tab:human}
+\begin{tabular}{llcccc}
+\toprule
+Model & Setting & Incident class & Damage level & Human presence & Visible found / answered \\
+\midrule
+\multirow{5}{*}{Moondream2 1.86B} & 16 bit fine tuned (baseline) & 96.1 / 97.3 & 88.3 / 70.4 & 75.1 / 46.3 & 18 / 48 \\
+ & 8 bit, adapter separate & 96.1 / 97.3 & 88.3 / 70.4 & 74.3 / 43.6 & 18 / 47 \\
+ & Merge, then 8 bit & 95.7 / 96.9 & 88.3 / 70.4 & 74.3 / 43.6 & 18 / 44 \\
+ & 4 bit, adapter separate & 96.1 / 97.3 & 87.9 / 70.4 & 74.3 / 45.1 & 18 / 46 \\
+ & \textbf{Merge, then 4 bit} & 96.1 / 97.3 & 87.5 / 70.0 & 73.5 / 39.3 & 19 / 46 \\
+\midrule
+\multirow{5}{*}{FastVLM 0.5B} & 16 bit fine tuned (baseline) & 95.3 / 96.5 & 89.5 / 75.5 & 80.5 / 55.3 & 17 / 30 \\
+ & 8 bit, adapter separate & 94.9 / 96.1 & 89.5 / 75.5 & 80.2 / 55.3 & 17 / 31 \\
+ & Merge, then 8 bit & 95.3 / 96.5 & 89.5 / 75.5 & 80.2 / 55.3 & 17 / 31 \\
+ & 4 bit, adapter separate & 95.3 / 96.5 & 89.9 / 75.9 & 80.5 / 54.9 & 18 / 30 \\
+ & \textbf{Merge, then 4 bit} & 94.9 / 96.1 & 90.3 / 75.9 & 78.6 / 57.6 & 17 / 29 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\includegraphics[width=0.75\textwidth]{fig_human_labels.png}
+\figcaption{Accuracy of the 16 bit and merge then 4 bit settings against the GPT-5.1 labels (dark) and the human labels (light), from Table~\ref{tab:human}.}
+\label{fig:human}
+\end{table*}
+
 \subsection{Recommendation}
 Table~\ref{tab:rec} gives the recommended setting per deployment case.
 
@@ -208,8 +241,8 @@ Table~\ref{tab:rec} gives the recommended setting per deployment case.
 \toprule
 Case & Configuration & Why \\
 \midrule
-Any GPU class accelerator & Merge adapter, then 4 bit NF4 & Fastest and smallest for both models, no significant accuracy loss \\
-Most constrained edge device & FastVLM 0.5B, merge then 4 bit & Lowest resource use tested (2.55\,s, 0.87\,GB) at similar accuracy; not yet tested on unseen images or a real board \\
+Any GPU class accelerator & Merge adapter, then 4 bit NF4 & Fastest and smallest for both models, no significant loss against GPT-5.1 labels (human labels: Section~\ref{sec:human}) \\
+Most constrained edge device & FastVLM 0.5B, merge then 4 bit & Lowest resource use tested (2.55\,s, 0.87\,GB) at similar accuracy; agrees better with human labels; not yet tested on unseen images or a real board \\
 CPU only device & llama.cpp GGUF 4 bit, not PyTorch & 7.5\,s against about 2 minutes per image; needs timing on a real edge CPU \\
 Any device & Avoid bitsandbytes 8 bit & Slowest setting, no accuracy benefit \\
 \bottomrule
@@ -221,15 +254,15 @@ Any device & Avoid bitsandbytes 8 bit & Slowest setting, no accuracy benefit \\
 
 \textbf{8 bit was slower than 16 bit.} LLM.int8 is designed to save memory, not time \cite{llmint8}: it splits outlier features into 16 bit at every layer, which costs more than a plain 16 bit product at batch size 1, and a separate adapter adds another 16 bit branch. NF4 instead reads four times less weight memory, which matters because single image decoding is limited by memory reads.
 
-\textbf{Damage level and labels.} In these labels damage is almost a function of incident class, so a claim about damage grading would need labels that vary within a class. All labels come from GPT-5.1; against the human AIDER folder names Moondream2's incident class is right on 99.2\% of images, but human presence has only 18 visible images and the models over report people.
+\textbf{Damage level and labels.} In these labels damage is almost a function of incident class, so a claim about damage grading would need labels that vary within a class. The human check shows GPT-5.1 labels can be trusted for incident class and for whether a person is visible, but not for damage level or the three answer human presence question, where the models copy GPT-5.1's habits; uncertain is also a defensible answer for a distant aerial view, so part of that gap is convention. Only 19 images show a person, and both models over report people.
 
-\textbf{Limitations.} One dataset and split, two models with adapters trained differently, a laptop GPU and CPU instead of an edge board, 20 CPU images, no quantization aware training, and an out of split test on Moondream2 only.
+\textbf{Limitations.} One dataset and split, two models with adapters trained differently, a laptop GPU and CPU instead of an edge board, 20 CPU images, no quantization aware training, an out of split test on Moondream2 only, and a human label check by one annotator.
 
 \section{Conclusion and Future Work}
-A compact fine tuned VLM is practical for disaster question answering on a device with a GPU class accelerator. Fine tuning gives the gain, and merging the adapter before 4 bit quantization keeps it while making both models faster and smaller; 8 bit LLM.int8 saves memory but costs time. Both models answer incident class and human presence well, but neither shows damage grading beyond the incident class. FastVLM merged then quantized to 4 bits is the strongest edge candidate. Future work: human verified labels with real severity variation, quantizing the vision encoder \cite{mbq} or merging image tokens \cite{tome}, quantization aware adapters \cite{qlora,loftq}, FastVLM on unseen images, and timing on a real edge board and a real edge CPU.
+A compact fine tuned VLM is practical for disaster question answering on a device with a GPU class accelerator. Fine tuning gives the gain, and merging the adapter before 4 bit quantization keeps it while making both models faster and smaller; 8 bit LLM.int8 saves memory but costs time. Both models answer incident class and human presence well, but neither shows damage grading beyond the incident class. FastVLM merged then quantized to 4 bits is the strongest edge candidate. Against human labels the incident results hold, damage and human presence scores fall because the models learned GPT-5.1's labelling habits, and FastVLM agrees with people more than Moondream2. Future work: a second annotator and fine tuning on human corrected labels with real severity variation, quantizing the vision encoder \cite{mbq} or merging image tokens \cite{tome}, quantization aware adapters \cite{qlora,loftq}, FastVLM on unseen images, and timing on a real edge board and a real edge CPU.
 
 \section*{Code and Data Availability}
-All code, predictions, logs and both versions of this report are in the group's repository, \url{https://github.com/Yasir273/lora-quant-disaster-vlm}. The live demo, \texttt{notebooks/live\_demo.ipynb}, runs both models on new images and redraws this report's charts from the saved results; the images we tested are in \texttt{new\_images/}. Results are in \texttt{results/} (Moondream2), \texttt{results\_fastvlm/} (FastVLM, with its training log) and \texttt{results\_compare/} (paired comparison); the llama.cpp CPU check is in \texttt{gguf\_cpu\_check/}; the experiment code is in \texttt{quant/} and \texttt{docker/}; the dataset is in \texttt{Disaster\_VQA/}. The fine tuned Moondream2 adapter is at \url{https://huggingface.co/yasir273/moondream-ft-disaster-VQA}.
+All code, predictions, logs and both versions of this report are in the group's repository, \url{https://github.com/Yasir273/lora-quant-disaster-vlm}. The live demo, \texttt{notebooks/live\_demo.ipynb}, runs both models on new images and redraws this report's charts from the saved results; the images we tested are in \texttt{new\_images/}. Results are in \texttt{results/} (Moondream2), \texttt{results\_fastvlm/} (FastVLM, with its training log) and \texttt{results\_compare/} (paired comparison); the llama.cpp CPU check is in \texttt{gguf\_cpu\_check/}; the human labels are in \texttt{human\_labels/}, scored by \texttt{quant/score\_human\_labels.py} into \texttt{results\_human/}; the experiment code is in \texttt{quant/} and \texttt{docker/}; the dataset is in \texttt{Disaster\_VQA/}. The fine tuned Moondream2 adapter is at \url{https://huggingface.co/yasir273/moondream-ft-disaster-VQA}.
 
 \FloatBarrier
 \bibliographystyle{IEEEtran}
@@ -291,7 +324,7 @@ FastVLM & 8 bit, sep. & 1/0 (1.00) & 0/0 (1.00) & 1/0 (1.00) \\
 Planned item & Status \\
 \midrule
 Disaster VQA dataset (proposal) & Done: 2,578 images \\
-Manual review of LLM labels (proposal) & Not done; GPT-5.1 labels only \\
+Manual review of LLM labels (proposal) & Three closed questions of all 257 validation images relabelled by hand \\
 LoRA fine tuning of Moondream2 (proposal) & Existing rank 64 adapter; our own FastVLM LoRA added \\
 Accuracy before and after fine tuning (proposal) & Done for both models \\
 Loss curves (proposal) & FastVLM training loss only \\
@@ -299,7 +332,7 @@ Latency and memory (proposal) & Done on laptop GPU and CPU \\
 Prototype (proposal) & Prediction script and demo notebook \\
 8 and 4 bit quantization (review) & Done for both models \\
 Class only rule, out of split test, CPU timing (review) & Done \\
-Human label check with kappa (review) & Not done \\
+Human label check with kappa (review) & Done, 257 images, one annotator \\
 Second model, FastVLM (review, optional) & Done at 16, 8 and 4 bits \\
 Real edge board or drone & Future work \\
 \bottomrule
