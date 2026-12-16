@@ -35,3 +35,6 @@ main.py
 # macOS clutter
 .DS_Store
 __MACOSX/
+
+# Temporary lock files made by PowerPoint / WPS while a file is open
+~$*
