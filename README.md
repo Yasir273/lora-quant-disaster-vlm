@@ -3,7 +3,10 @@
 This project teaches a small vision-language model, Moondream2, to answer five
 questions about an aerial disaster photo: what the incident is, how bad the
 damage is, what is damaged, whether people are visible, and a short
-description. It then tests whether the fine-tuned model can be compressed from
+description. Only the three questions with fixed answers are scored for
+accuracy: incident type, damage level and human presence. The two free-text
+answers (damaged objects and the description) are still asked, and they count
+in the timing, but they are not part of any accuracy result. It then tests whether the fine-tuned model can be compressed from
 16-bit to 8-bit and 4-bit weights without losing what fine-tuning gained.
 All experiment runs were done on a laptop GPU with Docker; see
 [Hardware and setup](#hardware-and-setup) and [Results](#results-on-the-laptop-gpu).
@@ -59,7 +62,7 @@ project from scratch.
 | `model_pruning_toME/` | Trials with pruning attention heads and weights in the image encoder |
 | `eda_disasterM3.ipynb` | A look at the DisasterM3 dataset as a possible second data source |
 | `reports/`, `research_notes/` | The project proposal (4 Oct 2026), the literature review, the final project report (full version, and a short IEEE two-column version with its LaTeX source in `reports/ieee-latex/`), and the research notes behind them |
-| `Presentation/` | The final presentation, version 3 (41 slides, PowerPoint with the animated cover and speaker notes) and its speaker notes as a PDF |
+| `Presentation/` | `Final/` holds the presentation we gave: the PowerPoint, the slides as a PDF, and one speech PDF per presenter. `Old drafts/` holds earlier versions |
 | `pyproject.toml`, `uv.lock`, `.python-version` | The local Python environment (see below) |
 
 ## What is not in this repository
@@ -232,8 +235,11 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
 
 | Run | Seconds per image | Peak RAM GB | Same answer as GPU 16-bit (incident / damage / human) |
 | --- | --- | --- | --- |
-| 32-bit | 131.9 | 11.3 | 20/20, 19/20, 10/20 |
-| PyTorch dynamic 8-bit | 120.5 | 15.0 | 20/20, 17/20, 12/20 |
+| 32-bit | 131.9 | 11.3 | 20/20, 20/20, 20/20 |
+| PyTorch dynamic 8-bit | 120.5 | 15.0 | 20/20, 18/20, 13/20 |
+| llama.cpp GGUF 4-bit (Q4_K_M), 8 threads | 7.5 | 2.7 (one image) | 20/20, 20/20, 18/20 |
+
+The last row is the side check in `gguf_cpu_check/`.
 
 ## What we know so far
 
@@ -273,8 +279,13 @@ CPU only (Intel Core Ultra 7 255H, 16 threads, 20 images, merged model):
 
 ## Things to be careful about
 
-- **The labels were written by a language model and have not been checked by
-  people.** Scores measure agreement with those labels.
+- **The labels were written by a language model.** Scores measure agreement
+  with those labels. One group member labelled the three scored questions of
+  all 257 validation images by hand (`human_labels/`, `results_human/`).
+  GPT-5.1 and the person agree almost fully on incident type (kappa 0.93),
+  less on damage level (0.59) and little on the three-way human presence
+  answer (0.15), mostly because GPT-5.1 says "uncertain" where the person
+  says "none".
 - **The labels were written by GPT-5.1.** The labeling notebook calls
   `gpt-5.1`; the label file is still named `..._GPT4.json` from an earlier
   version.

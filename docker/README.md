@@ -1,4 +1,4 @@
-# Running the 16-bit vs 8-bit experiment on a laptop GPU with Docker
+# Running the 16-bit vs 8-bit vs 4-bit experiment on a laptop GPU with Docker
 
 Run every command in PowerShell from the project folder:
 
