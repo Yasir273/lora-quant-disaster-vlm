@@ -49,6 +49,7 @@ project from scratch.
 | `human_labels/` | Hand labels for the three scored questions of all 257 validation images by one group member (`human_labels_val.json`), and the raw Label Studio export they came from |
 | `results_human/` | The human label check: agreement of the GPT-5.1 labels with the human labels (Cohen's kappa), and every run scored against both, with paired tests (`summary.md`, `summary.json`, chart). Made by `quant/score_human_labels.py` and `quant/plot_human_labels.py` |
 | `results_compare/` | FastVLM against Moondream2 on the same images, image by image with McNemar's test (made by `quant/compare_models.py`) |
+| `results_ood/` | Images outside the split: the 16-bit fine-tuned Moondream2's answers on 300 unseen `normal` and all 485 `traffic_incident` AIDER images, and the script that picked them (`make_sample.py`) |
 | `gguf_cpu_check/` | The llama.cpp GGUF 4-bit CPU side check: scripts, logs and answers on 20 images (no model files), with its own README |
 | `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
 | `notebooks/live_demo.ipynb` | Class demo: runs new images through Moondream2 (16 bit, merge then 8 and 4 bit) and FastVLM (16 bit, merge then 4 bit) side by side, then redraws the final project charts from the saved results |
