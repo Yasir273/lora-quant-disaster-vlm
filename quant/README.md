@@ -1,7 +1,7 @@
-# Running the 16-bit vs 8-bit experiment
+# Running the 16-bit vs 8-bit vs 4-bit experiment
 
 This folder tests one question: when our fine-tuned Moondream2 model is
-compressed from 16-bit to 8-bit weights, how much of the accuracy gained by
+compressed from 16-bit to 8-bit or 4-bit weights, how much of the accuracy gained by
 fine-tuning does it keep, and how do memory and speed change?
 
 You run three commands on a Google Colab T4 GPU and send back one folder. No
@@ -204,9 +204,11 @@ compressing it as well:
 
 The run is saved as `int8_lora_qvis` and appears as an extra row in step 4.
 
-**Score against human-checked labels.** The expected answers were written by
-GPT-4. Once two of us have checked them, put the corrections in a JSON file
-with the same layout as `val.json` (only changed images are needed) and run:
+**Score against corrected labels.** The expected answers were written by
+GPT-5.1. The human label check we did is scored by `score_human_labels.py`
+(results in `results_human/`). To score against any other corrected labels,
+put them in a JSON file with the same layout as `val.json` (only changed
+images are needed) and run:
 
 ```bash
 !python quant/evaluate_plus.py --labels verified_val.json
@@ -292,8 +294,9 @@ never mix with the Moondream2 results. Send back `results_fastvlm`, the
   not read differences between the two models as caused by the model alone.
 - **These settings are a first guess, not tuned.** If the trained model's
   answers are poor, try `--epochs 2` before changing anything else.
-- **None of the FastVLM code has been run on a GPU yet.** The first trial run
-  in F2 is the real test. If it stops with an error, send the full traceback.
+- **This code has been run.** FastVLM was trained and scored on the laptop GPU
+  with Docker (`docker/Dockerfile.fastvlm`); the results are in
+  `results_fastvlm/`.
 
 ## If something goes wrong
 
@@ -324,7 +327,8 @@ results incomparable with the original run.
 
 - **Retraining an adapter on the 8-bit model.** Both adapters are trained on
   the uncompressed model only.
-- **4-bit.** The loaders still accept it, but it is outside the current plan.
+- **4-bit on Colab.** We ran the 4-bit NF4 runs on the laptop with Docker
+  (`docker/README.md`, "Extra runs"); they are not part of the Colab steps.
 - **Real edge hardware.** Everything here was measured on a laptop GPU, not on edge hardware.
 
 ## Files in this folder
