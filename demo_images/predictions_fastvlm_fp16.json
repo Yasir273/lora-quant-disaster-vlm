@@ -1,0 +1,60 @@
+{
+ "model": "fastvlm",
+ "precision": "fp16",
+ "adapter": "lora",
+ "load_s": 13.1,
+ "gpu_after_load_mb": 1215.9,
+ "answers": {
+  "KatrinaNewOrleansFlooded_edit2.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "roads, vehicles, buildings, infrastructure",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a severe flood incident in a residential area. Streets and houses are submerged under water, indicating significant property damage. The floodwaters have inundated the area, likely causing extensive disruption to transportation and property. No humans are visible in the scene, but the area appears heavily affected."
+  },
+  "fdfsdf.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "roads, buildings, vehicles, infrastructure",
+   "human_presence": "visible",
+   "scene_analysis": "The image shows a severe flood incident in a residential area. Water has inundated streets and reaches up to the lower levels of buildings. Several people are visible in the water, likely trying to navigate through the floodwaters. The flood appears to be widespread, affecting multiple structures and possibly causing significant property damage."
+  },
+  "hukjh.jpg": {
+   "incident_class": "fire",
+   "damage_level": "high",
+   "damaged_objects": "trees, forest vegetation",
+   "human_presence": "none",
+   "scene_analysis": "The image depicts a severe wildfire burning through a forested area. Large flames and thick smoke are visible, indicating high damage to the trees and vegetation. No humans are visible in the scene, and the fire appears to be spreading rapidly. The damage level is high, with significant destruction to the natural environment."
+  },
+  "images.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "building, walls, roof, structural debris",
+   "human_presence": "none",
+   "scene_analysis": "The image shows a significant building collapse, with large amounts of rubble and debris scattered around. The structure appears to have suffered a major earthquake or similar disaster. The surrounding area is also affected, with buildings and vegetation partially destroyed. No humans are visible in the scene."
+  },
+  "imagesewew japan.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "boats, road, signs",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a severe flood event, with water submerging roads, vehicles, and possibly homes. The water has caused significant damage to infrastructure and property. The floodwaters are widespread, indicating a high level of disruption and potential danger to the area. No humans are visible in the scene."
+  },
+  "imageswew.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "house, furniture, walls, roof, electrical poles",
+   "human_presence": "none",
+   "scene_analysis": "The image depicts a severe building collapse, with extensive structural damage to a house and surrounding area. The roof and walls have caved in, and debris is scattered across the ground. The destruction appears to have occurred due to a natural disaster, such as an earthquake or tornado. No humans are visible in the scene."
+  }
+ },
+ "seconds": {
+  "KatrinaNewOrleansFlooded_edit2.jpg": 5.35,
+  "fdfsdf.jpg": 4.15,
+  "hukjh.jpg": 3.76,
+  "images.jpg": 3.54,
+  "imagesewew japan.jpg": 3.76,
+  "imageswew.jpg": 4.19
+ },
+ "peak_gpu_mb": 1464.0
+}

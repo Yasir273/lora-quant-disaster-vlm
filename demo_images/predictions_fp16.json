@@ -1,0 +1,60 @@
+{
+ "model": "moondream",
+ "precision": "fp16",
+ "adapter": "lora",
+ "load_s": 19.3,
+ "gpu_after_load_mb": 3701.9,
+ "answers": {
+  "KatrinaNewOrleansFlooded_edit2.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a significant flooding event with roads, bridges, and surrounding infrastructure submerged under water. Buildings, vehicles, and infrastructure appear to be heavily damaged or partially submerged. The flooding has disrupted transportation and caused extensive property damage throughout the area.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image shows a large-scale flood affecting a city area. Roads are submerged under water, and infrastructure such as bridges and buildings are surrounded by floodwaters. The flood extends across a wide area, indicating significant disruption. Emergency response vehicles are visible, likely assessing the damage and searching for residents."
+  },
+  "fdfsdf.jpg": {
+   "incident_class": "flood",
+   "damage_level": "medium",
+   "damaged_objects": "The street appears flooded, with water levels high enough to partially submerge the road and possibly damage vehicles or infrastructure. There are no visible signs of severe structural damage, but the flooding could disrupt transportation and pose risks to pedestrians and property.",
+   "human_presence": "visible",
+   "scene_analysis": "The image depicts a flooded urban street with water levels high enough to partially submerge the road and lower parts of buildings. Several people are seen wading through the water, possibly seeking safety or moving between locations. The surrounding area appears to be a commercial or residential complex, and infrastructure is heavily impacted."
+  },
+  "hukjh.jpg": {
+   "incident_class": "fire",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a large wildfire burning through a forest area at night. The fire is causing significant damage to the trees and vegetation, with thick smoke and flames visible. The surrounding environment is at risk, and the fire may spread if not controlled soon.",
+   "human_presence": "none",
+   "scene_analysis": "The image depicts a large wildfire consuming a forested area at night. Thick smoke and flames are visible, with several trees burning intensely. The fire appears to be spreading rapidly, threatening the entire forest. The scene is dramatic and dangerous, with significant environmental impact."
+  },
+  "images.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The image shows a severe destruction of buildings and infrastructure, with large sections of buildings collapsed or heavily damaged. Debris and rubble are scattered throughout the scene, indicating a significant disaster such as an earthquake or explosion.",
+   "human_presence": "visible",
+   "scene_analysis": "The image depicts a severe destruction of buildings, with large sections of structures collapsed and debris scattered. The area appears to have suffered a major earthquake or similar disaster, causing significant structural damage. Vegetation is present among the ruins, and the sky is clear, indicating good weather."
+  },
+  "imagesewew japan.jpg": {
+   "incident_class": "flood",
+   "damage_level": "high",
+   "damaged_objects": "Several vehicles, including cars and possibly boats, are damaged or partially submerged in the floodwater. The road and nearby properties are also affected by the severe flooding.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts a severe flooding event with water overflowing onto a road, submerging several vehicles. The road is impassable, and several boats are visible in the background. The surrounding area appears to be at risk, and emergency response may be needed due to the high water levels."
+  },
+  "imageswew.jpg": {
+   "incident_class": "collapsed_building",
+   "damage_level": "high",
+   "damaged_objects": "The damaged objects in the image include buildings, furniture, and possibly some household items. The structures appear to have suffered severe destruction, with walls and roofs caved in or destroyed. There is significant debris scattered around, indicating a recent or severe storm event.",
+   "human_presence": "uncertain",
+   "scene_analysis": "The image depicts the aftermath of a severe storm or tornado, with a building severely damaged and its walls and roof destroyed. Furniture and household items are scattered and broken, indicating significant structural damage. The surrounding area is clear of debris, and the sky is partly clear, suggesting calm after the disaster."
+  }
+ },
+ "seconds": {
+  "KatrinaNewOrleansFlooded_edit2.jpg": 7.31,
+  "fdfsdf.jpg": 5.92,
+  "hukjh.jpg": 5.41,
+  "images.jpg": 5.5,
+  "imagesewew japan.jpg": 4.93,
+  "imageswew.jpg": 5.78
+ },
+ "peak_gpu_mb": 4314.2
+}
