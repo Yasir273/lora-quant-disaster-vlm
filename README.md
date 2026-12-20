@@ -292,8 +292,8 @@ The last row is the side check in `gguf_cpu_check/`.
   `gpt-5.1`; the label file is still named `..._GPT4.json` from an earlier
   version.
 - **AIDER has usage terms.** Its Zenodo page lists CC BY 4.0 and its GitHub
-  page says non-commercial academic use. `Disaster_VQA/` is derived from it,
-  so keep this repository private unless the authors agree otherwise, and cite
-  the two AIDER papers listed on the Zenodo page.
+  page says non-commercial academic use. `Disaster_VQA/` is derived from it
+  and is shared here only for this non-commercial class project. Cite the two
+  AIDER papers listed on the Zenodo page.
 - **Nothing here is measured on an edge device.** All timings come from a
   laptop GPU (RTX PRO 1000, 8 GB) and the laptop's CPU.
