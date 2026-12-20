@@ -535,7 +535,7 @@ md(r"""
 [3] T. Dettmers et al., *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale*, NeurIPS 2022.
 [4] T. Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs* (NF4), NeurIPS 2023.
 [5] C. Kyrkou and T. Theocharides, *EmergencyNet / AIDER dataset*, https://zenodo.org/records/3888300
-Images: Wikimedia Commons; author and licence are shown above each image when available.
+Images: the photos in `demo_images/`, chosen for this run from the web. They are not from AIDER or our training data. When an image is given as a Wikimedia Commons link, its author and licence are shown above it.
 
 ### AI-use declaration
 I used an AI assistant (Claude, Anthropic) to help write the code of this notebook. The group chose the experiments,
