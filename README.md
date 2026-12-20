@@ -25,7 +25,7 @@ It is a course project for CS-878 Deep Learning (NUST SEECS, Fall 2026) by:
 | --- | --- | --- |
 | Run the 16-bit vs 8-bit vs 4-bit experiment on Moondream2 (what we did) | NVIDIA GPU with 8 GB, Docker | [docker/README.md](docker/README.md) |
 | Read our results with charts | A browser | `notebooks/quantization_results.html` |
-| Try the model on new images, or run the class demo | NVIDIA GPU, Docker | `quant/predict_images.py`, `notebooks/live_demo.ipynb` |
+| Try the model on new images, or run the class demo | NVIDIA GPU, Docker | `quant/predict_images.py`, `notebooks/live_demo.ipynb`, `notebooks/demo02.ipynb` |
 | Run the same experiment on Colab instead | Colab T4 GPU | [quant/README.md](quant/README.md) |
 | Fine-tune FastVLM and run the same experiment on it | Colab T4 GPU, separate session | [quant/README.md](quant/README.md), section "The same experiment for FastVLM" |
 | Score saved predictions | Any computer, Python only | Step 4 below |
@@ -56,6 +56,8 @@ project from scratch.
 | `gguf_cpu_check/` | The llama.cpp GGUF 4-bit CPU side check: scripts, logs and answers on 20 images (no model files), with its own README |
 | `notebooks/quantization_results.ipynb` and `.html` | The full results write-up with charts, error analysis and conclusions |
 | `notebooks/live_demo.ipynb` | Class demo: runs new images through Moondream2 (16 bit, merge then 8 and 4 bit) and FastVLM (16 bit, merge then 4 bit) side by side, then redraws the final project charts from the saved results |
+| `notebooks/demo02.ipynb` | Live demo 02, saved with the outputs of our run on the laptop GPU (18 Dec 2026), so it can be read on GitHub without running anything. Six new disaster photos that are not in the dataset, answered by Moondream2 16 bit and FastVLM (16 bit, merge then 8 bit, merge then 4 bit). On these images FastVLM gave the same short answer as Moondream2 in 15 of 18 cases, its 8-bit and 4-bit versions matched its 16-bit answers in all 18, and FastVLM 4 bit ran 1.8x as fast as Moondream2 16 bit in 20% of the GPU memory. Built by `notebooks/.build_demo02.py` |
+| `demo_images/` | The six images used in demo 02 and every version's answers on them, with timing and GPU memory (`predictions_*.json`) |
 | `new_images/` | Six unseen aerial disaster photos from Wikimedia Commons and the model's answers on them (`predictions_*.json`) |
 | `exploring_moondream.ipynb` | Early tests of Moondream2 on a few images |
 | `fastVLM.ipynb`, `finetuning_FastVLM.ipynb` | Trials with Apple's FastVLM as an alternative model |
